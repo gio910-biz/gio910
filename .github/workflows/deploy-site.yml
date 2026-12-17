@@ -19,6 +19,7 @@ jobs:
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - name: Ambil kode (manual — repo SHA-256)
+        working-directory: .
         run: |
           set -e
           git init -b main --object-format=sha256 .
