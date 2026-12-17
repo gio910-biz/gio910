@@ -14,10 +14,16 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
+      - name: Ambil kode (manual — repo SHA-256)
+        run: |
+          set -e
+          git init -b main --object-format=sha256 .
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git fetch --depth=1 origin refs/heads/main
+          git checkout FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Deploy semua fungsi edge
         run: |
           set -e
