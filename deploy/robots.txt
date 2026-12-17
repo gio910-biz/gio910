@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gio910-jv38.vercel.app/sitemap.xml

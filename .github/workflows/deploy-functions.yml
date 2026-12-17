@@ -1,0 +1,30 @@
+name: Deploy Fungsi (Supabase Edge)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - '.github/workflows/deploy-functions.yml'
+  workflow_dispatch:
+
+jobs:
+  functions:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Deploy semua fungsi edge
+        run: |
+          set -e
+          for d in supabase/functions/*/; do
+            name=$(basename "$d")
+            echo "== deploy $name =="
+            npx -y supabase functions deploy "$name" \
+              --project-ref bhgaryezfehvfrhzlgaa \
+              --no-verify-jwt --yes
+          done

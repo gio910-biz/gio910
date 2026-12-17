@@ -1,0 +1,32 @@
+name: Deploy Situs (Vercel)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'deploy/**'
+      - '.github/workflows/deploy-site.yml'
+  workflow_dispatch:
+
+jobs:
+  vercel:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Pasang Vercel CLI
+        run: npm install -g vercel@latest
+      - name: Tautkan proyek
+        run: vercel link --yes --token "${{ secrets.VERCEL_TOKEN }}"
+      - name: Build produksi
+        run: vercel build --target production --yes --token "${{ secrets.VERCEL_TOKEN }}"
+      - name: Deploy produksi
+        run: vercel deploy --prod --prebuilt --yes --token "${{ secrets.VERCEL_TOKEN }}"

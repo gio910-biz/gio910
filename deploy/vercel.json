@@ -1,0 +1,452 @@
+{
+  "framework": null,
+  "buildCommand": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin-allow-popups"
+        },
+        {
+          "key": "X-GIO910-Engine",
+          "value": "rcos-v8.8.0-zero-trust-hardened"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/assets/kai-(security-v46|kyc-v47|config|access|enterprise-v49|unified-entry)\\\\.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/cron/daily",
+      "destination": "/api/cron-daily"
+    },
+    {
+      "source": "/api/gateway",
+      "destination": "/api/gateway"
+    },
+    {
+      "source": "/api/auth/set-password",
+      "destination": "/api/connectors?sub=auth-set-password"
+    },
+    {
+      "source": "/api/auth/zip-issue",
+      "destination": "/api/connectors?sub=auth-zip-issue"
+    },
+    {
+      "source": "/api/auth/login-manual",
+      "destination": "/api/connectors?sub=auth-login-manual"
+    },
+    {
+      "source": "/api/auth/me",
+      "destination": "/api/connectors?sub=auth-me"
+    },
+    {
+      "source": "/api/auth/:path*",
+      "destination": "/api/auth?path=:path*"
+    },
+    {
+      "source": "/api/ops/:path*",
+      "destination": "/api/ops?path=:path*"
+    },
+    {
+      "source": "/api/invest/:path*",
+      "destination": "/api/invest?path=:path*"
+    },
+    {
+      "source": "/api/hub/:path*",
+      "destination": "/api/hub?scope=hub&path=:path*"
+    },
+    {
+      "source": "/api/commerce/:path*",
+      "destination": "/api/hub?scope=commerce&path=:path*"
+    },
+    {
+      "source": "/api/store/:path*",
+      "destination": "/api/hub?scope=store&path=:path*"
+    },
+    {
+      "source": "/api/gerai-trust/:path*",
+      "destination": "/api/hub?scope=gerai-trust&path=:path*"
+    },
+    {
+      "source": "/api/susu/:path*",
+      "destination": "/api/hub?scope=susu&path=:path*"
+    },
+    {
+      "source": "/api/autopilot/:path*",
+      "destination": "/api/hub?scope=autopilot&path=:path*"
+    },
+    {
+      "source": "/api/governance/:path*",
+      "destination": "/api/hub?scope=governance&path=:path*"
+    },
+    {
+      "source": "/api/enterprise/:path*",
+      "destination": "/api/hub?scope=enterprise&path=:path*"
+    },
+    {
+      "source": "/api/corp/:path*",
+      "destination": "/api/hub?scope=corp&path=:path*"
+    },
+    {
+      "source": "/api/decision/:path*",
+      "destination": "/api/hub?scope=decision&path=:path*"
+    },
+    {
+      "source": "/api/brand/:path*",
+      "destination": "/api/hub?scope=brand&path=:path*"
+    },
+    {
+      "source": "/api/career/:path*",
+      "destination": "/api/hub?scope=career&path=:path*"
+    },
+    {
+      "source": "/api/params/:path*",
+      "destination": "/api/hub?scope=params&path=:path*"
+    },
+    {
+      "source": "/api/connectors/action",
+      "destination": "/api/connectors?sub=action"
+    },
+    {
+      "source": "/api/connectors/webhook",
+      "destination": "/api/connectors?sub=webhook"
+    },
+    {
+      "source": "/api/connectors/wordpress-live",
+      "destination": "/api/connectors?sub=wordpress-live"
+    },
+    {
+      "source": "/api/config",
+      "destination": "/api/connectors?sub=config"
+    },
+    {
+      "source": "/api/health",
+      "destination": "/api/connectors?sub=health"
+    },
+    {
+      "source": "/api/system-status",
+      "destination": "/api/connectors?sub=system-status"
+    },
+    {
+      "source": "/api/workspace",
+      "destination": "/api/connectors?sub=workspace"
+    },
+    {
+      "source": "/api/dao/proposals",
+      "destination": "/api/connectors?sub=dao"
+    },
+    {
+      "source": "/api/dao/vote",
+      "destination": "/api/connectors?sub=dao-vote"
+    },
+    {
+      "source": "/api/seo/inquiries",
+      "destination": "/api/connectors?sub=seo"
+    },
+    {
+      "source": "/api/copyhub/schedule",
+      "destination": "/api/connectors?sub=copyhub-schedule"
+    },
+    {
+      "source": "/api/copyhub/params",
+      "destination": "/api/connectors?sub=copyhub-params"
+    },
+    {
+      "source": "/api/copyhub/config",
+      "destination": "/api/connectors?sub=copyhub-config"
+    },
+    {
+      "source": "/api/copyhub/blog",
+      "destination": "/api/connectors?sub=copyhub-blog"
+    },
+    {
+      "source": "/api/absen",
+      "destination": "/api/connectors?sub=absen"
+    },
+    {
+      "source": "/api/attendance/checkin",
+      "destination": "/api/connectors?sub=attendance-checkin"
+    },
+    {
+      "source": "/api/absen/challenge",
+      "destination": "/api/connectors?sub=absen-challenge"
+    },
+    {
+      "source": "/api/kyc/me",
+      "destination": "/api/connectors?sub=kyc-me"
+    },
+    {
+      "source": "/api/kyc/enroll-face",
+      "destination": "/api/connectors?sub=kyc-enroll-face"
+    },
+    {
+      "source": "/api/kyc/enroll-voice",
+      "destination": "/api/connectors?sub=kyc-enroll-voice"
+    },
+    {
+      "source": "/api/kyc/submit-document",
+      "destination": "/api/connectors?sub=kyc-submit-document"
+    },
+    {
+      "source": "/api/kyc/list",
+      "destination": "/api/connectors?sub=kyc-list"
+    },
+    {
+      "source": "/api/kyc/inspect",
+      "destination": "/api/connectors?sub=kyc-inspect"
+    },
+    {
+      "source": "/api/kyc/review",
+      "destination": "/api/connectors?sub=kyc-review"
+    },
+    {
+      "source": "/api/stack/status",
+      "destination": "/api/connectors?sub=stack-status"
+    },
+    {
+      "source": "/api/stack/file",
+      "destination": "/api/connectors?sub=stack-file"
+    },
+    {
+      "source": "/copy-hub.html",
+      "destination": "/api/copy-hub"
+    },
+    {
+      "source": "/copy-hub",
+      "destination": "/api/copy-hub"
+    },
+    {
+      "source": "/rcos.html",
+      "destination": "/api/connectors?sub=asset&name=rcos.html"
+    },
+    {
+      "source": "/investasi.html",
+      "destination": "/api/connectors?sub=asset&name=investasi.html"
+    },
+    {
+      "source": "/iklan.html",
+      "destination": "/api/connectors?sub=asset&name=iklan.html"
+    },
+    {
+      "source": "/zoom.html",
+      "destination": "/api/connectors?sub=asset&name=zoom.html"
+    },
+    {
+      "source": "/member-buku.html",
+      "destination": "/api/connectors?sub=asset&name=member-buku.html"
+    },
+    {
+      "source": "/info.html",
+      "destination": "/api/connectors?sub=asset&name=info.html"
+    },
+    {
+      "source": "/gerai.html",
+      "destination": "/api/connectors?sub=asset&name=gerai.html"
+    },
+    {
+      "source": "/pos.html",
+      "destination": "/api/connectors?sub=asset&name=pos.html"
+    },
+    {
+      "source": "/karir.html",
+      "destination": "/api/connectors?sub=asset&name=karir.html"
+    },
+    {
+      "source": "/parameter.html",
+      "destination": "/api/connectors?sub=asset&name=parameter.html"
+    },
+    {
+      "source": "/portal.html",
+      "destination": "/api/connectors?sub=asset&name=index.html"
+    },
+    {
+      "source": "/index.html",
+      "destination": "/api/connectors?sub=asset&name=index.html"
+    },
+    {
+      "source": "/",
+      "destination": "/api/connectors?sub=asset&name=index.html"
+    },
+    {
+      "source": "/organisasi.html",
+      "destination": "/api/connectors?sub=asset&name=organisasi.html"
+    },
+    {
+      "source": "/lokal.html",
+      "destination": "/api/connectors?sub=asset&name=lokal.html"
+    },
+    {
+      "source": "/login.html",
+      "destination": "/api/connectors?sub=asset&name=index.html"
+    },
+    {
+      "source": "/assets/kai-app.js",
+      "destination": "/api/app-js"
+    },
+    {
+      "source": "/assets/kai-enhancements.js",
+      "destination": "/api/enhancements"
+    },
+    {
+      "source": "/assets/kai-config.js",
+      "destination": "/api/connectors?sub=asset&name=kai-config.js"
+    },
+    {
+      "source": "/assets/kai-access.js",
+      "destination": "/api/connectors?sub=asset&name=kai-access.js"
+    },
+    {
+      "source": "/assets/kai-enterprise-v49.js",
+      "destination": "/api/connectors?sub=asset&name=kai-enterprise-v49.js"
+    },
+    {
+      "source": "/assets/kai-security-v46.js",
+      "destination": "/api/connectors?sub=asset&name=kai-security-v46.js"
+    },
+    {
+      "source": "/assets/kai-unified-entry.js",
+      "destination": "/api/connectors?sub=asset&name=kai-unified-entry.js"
+    },
+    {
+      "source": "/assets/kai-holding-os.js",
+      "destination": "/api/connectors?sub=asset&name=kai-holding-os.js"
+    },
+    {
+      "source": "/assets/kai-holding-os.css",
+      "destination": "/api/connectors?sub=asset&name=kai-holding-os.css"
+    },
+    {
+      "source": "/assets/kai-realtime.js",
+      "destination": "/api/connectors?sub=asset&name=kai-realtime.js"
+    },
+    {
+      "source": "/assets/kai-connectors-hub.js",
+      "destination": "/api/connectors?sub=asset&name=kai-connectors-hub.js"
+    },
+    {
+      "source": "/assets/kai-live-finance.js",
+      "destination": "/api/connectors?sub=asset&name=kai-live-finance.js"
+    },
+    {
+      "source": "/assets/kai-unified-hub.js",
+      "destination": "/api/connectors?sub=asset&name=kai-unified-hub.js"
+    },
+    {
+      "source": "/assets/kai-unified-hub.css",
+      "destination": "/api/connectors?sub=asset&name=kai-unified-hub.css"
+    },
+    {
+      "source": "/assets/kai-supabase-bridge.js",
+      "destination": "/api/connectors?sub=asset&name=kai-supabase-bridge.js"
+    },
+    {
+      "source": "/assets/kai-copyhub-live.js",
+      "destination": "/api/connectors?sub=asset&name=kai-copyhub-live.js"
+    },
+    {
+      "source": "/assets/kai-page-bridge.js",
+      "destination": "/api/connectors?sub=asset&name=kai-page-bridge.js"
+    },
+    {
+      "source": "/pages/unduh.html",
+      "destination": "/api/connectors?sub=asset&name=pages-unduh.html"
+    },
+    {
+      "source": "/ekosistem.html",
+      "destination": "/api/connectors?sub=asset&name=ekosistem.html"
+    },
+    {
+      "source": "/dao/full/dao-full-console.html",
+      "destination": "/api/connectors?sub=asset&name=dao-full-console.html"
+    },
+    {
+      "source": "/dao/hybrid/dao-hybrid-widget.html",
+      "destination": "/api/connectors?sub=asset&name=dao-hybrid-widget.html"
+    },
+    {
+      "source": "/dao/full/dao-web3-adapter.js",
+      "destination": "/api/connectors?sub=asset&name=dao-web3-adapter.js"
+    },
+    {
+      "source": "/seo/widget-ig-freename-kontak.html",
+      "destination": "/api/connectors?sub=asset&name=seo-widget.html"
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "destination": "/api/connectors?sub=asset&name=manifest.webmanifest"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/connectors?sub=asset&name=sitemap.xml"
+    },
+    {
+      "source": "/sw.js",
+      "destination": "/api/connectors?sub=asset&name=sw.js"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "/api/connectors?sub=asset&name=favicon.svg"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/api/connectors?sub=asset&name=favicon.svg"
+    }
+  ]
+}
