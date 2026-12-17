@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Lelang Online · Gerai GIO910</title>
+<style>
+*{box-sizing:border-box}body{background:#071424;color:#ecf4ff;font:16px/1.6 system-ui;margin:0}
+main{max-width:860px;margin:auto;padding:0 5% 70px}nav{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #26425d}
+small,a{color:#7eefd1}small{font:700 12px monospace;letter-spacing:1.2px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.03em;margin:22px 0 8px}
+h2,h3,p{margin:8px 0 12px}p{color:#c2d1e2}
+article{padding:20px;border-radius:17px;background:#10253e;border:1px solid #27445e;margin:18px 0}
+.sched{background:linear-gradient(135deg,#123535,#10253e);border-color:#2c5a52}
+.badge{display:inline-block;font:700 11px monospace;letter-spacing:.1em;padding:4px 10px;border-radius:999px;margin-right:8px}
+.b-live{background:#052f22;color:#5ef2b8;border:1px solid #2fbf83}
+.b-soon{background:#2a2410;color:#ffd97a;border:1px solid #b9902f}
+.b-end{background:#25121f;color:#f7a8c3;border:1px solid #b4547c}
+img{width:100%;max-width:340px;border-radius:13px;display:block;margin:10px 0;background:#081627}
+.top{font-size:26px;font-weight:800;color:#7ef5d5;margin:6px 0}
+.grid{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}
+label{display:block;font-size:12.5px;color:#8fb4d8;margin:8px 0 4px}
+input{font:inherit;padding:11px 13px;border:1px solid #385571;border-radius:9px;background:#071525;color:#fff;width:100%;max-width:260px}
+button{font:inherit;padding:11px 18px;border:0;border-radius:9px;background:#77e9c9;color:#082137;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+#msg{color:#ffdb95;white-space:pre-wrap;min-height:22px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:7px 8px;border-bottom:1px solid #26425d;text-align:left}
+th{color:#8fb4d8;font-size:12px;letter-spacing:.06em}
+.win{border:1px solid #ffd97a;background:#241f0d}
+footer{color:#64748b;font-size:12.5px;padding:26px 0;border-top:1px solid #16233c;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<nav>
+  <b>Lelang Online · Gerai GIO910</b>
+  <a href="/gerai.html">← Kembali ke Gerai</a>
+</nav>
+<header>
+  <small>LELANG PRODUK FISIK · PENAWARAN TERBUKA</small>
+  <h1>Lelang Hot Wheels Limited Edition</h1>
+  <p>Penawaran tertinggi mendapat produk. Jadwal rutin: <b>setiap Rabu pertama bulan · WIB</b>. Produk reguler dijual langsung lewat katalog Gerai tanpa lelang.</p>
+</header>
+
+<article class="sched">
+  <h2 style="margin-top:0">Cara kerja</h2>
+  <p style="margin:4px 0">1 · Isi nama, nomor HP, dan tawaran Anda (minimum tertera). &nbsp; 2 · Tertinggi saat waktu habis = pemenang. &nbsp; 3 · Admin menghubungi pemenang untuk pembayaran & pengiriman — transfer hanya setelah instruksi.</p>
+  <p style="margin:4px 0;color:#9fd8c8">Lelang berikutnya: <b>Rabu pertama bulan berikutnya · 19:00 WIB</b> (dihitung otomatis pada tiap kartu lelang).</p>
+</article>
+
+<div id="list"><p>Memuat lelang…</p></div>
+
+<footer>Penawaran mengikat pada jadwal yang tertera · Data Anda hanya dipakai untuk menghubungi pemenang · Harga belum termasuk ongkir · <a href="/info.html">Ketentuan Gerai</a></footer>
+</main>
+<script>
+(async()=>{
+const FN='https://bhgaryezfehvfrhzlgaa.supabase.co/functions/v1/gio-lelang';
+const rp=n=>'Rp'+Number(n).toLocaleString('id-ID');
+const $=id=>document.getElementById(id);
+const when=x=>new Date(x).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'full',timeStyle:'short'})+' WIB';
+let busy=false;
+async function api(payload){
+  const r=await fetch(FN,{method:'POST',credentials:'omit',cache:'no-store',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok||d.error)throw Error(d.error||'Permintaan gagal');
+  return d;
+}
+function badge(s){return s==='live'?'<span class="badge b-live">● LIVE</span>':s==='scheduled'?'<span class="badge b-soon">SEGERA</span>':'<span class="badge b-end">SELESAI</span>'}
+function card(a){
+  const live=a.status==='live';
+  const soon=a.status==='scheduled';
+  const closed=a.status==='closed';
+  let h='<article>';
+  h+='<div>'+badge(a.status)+'<small>'+when(a.starts_at)+' → '+when(a.ends_at)+'</small></div>';
+  h+='<h2 style="margin-bottom:4px">'+esc(a.title)+'</h2>';
+  if(a.image)h+='<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'">';
+  if(a.description)h+='<p>'+esc(a.description)+'</p>';
+  if(live||soon){
+    h+='<div class="top">'+(a.top_amount!=null?rp(a.top_amount):'Mulai '+rp(a.start_price))+'</div>';
+    h+='<p style="margin:2px 0">'+(a.top_amount!=null?'Tawaran tertinggi · <b>'+esc(a.top_name)+'</b> · '+a.bid_count+' tawaran':'Belum ada tawaran · Minimum berikutnya '+rp(a.next_min))+'</p>';
+  }
+  if(closed){
+    if(a.winner){h+='<div class="win"><b>🏆 Pemenang: '+esc(a.winner.name)+'</b> · '+rp(a.winner.amount)+'</div>'}
+    else{h+='<p>Tidak ada tawaran yang memenuhi harga minimum. Lelang ditutup.</p>'}
+    h+='<p style="color:#8fb4d8">Lelang berikutnya: Rabu pertama bulan berikutnya · 19:00 WIB</p>';
+  }
+  if(live){
+    h+='<div class="grid">'
+      +'<div><label>Nama lengkap</label><input id="n-'+a.id+'" maxlength="40" autocomplete="name"></div>'
+      +'<div><label>Nomor HP (WA)</label><input id="h-'+a.id+'" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>'
+      +'<div><label>Tawaran (min. '+rp(a.next_min)+')</label><input id="b-'+a.id+'" inputmode="numeric" placeholder="'+a.next_min+'"></div>'
+      +'<div><button id="go-'+a.id+'">Ajukan Tawaran</button></div></div>';
+  }
+  h+='<p id="m-'+a.id+'" style="color:#ffdb95;min-height:20px"></p>';
+  if(a.history&&a.history.length){
+    h+='<table><tr><th>Tawaran terakhir</th><th>Penawar</th></tr>';
+    for(const b of a.history)h+='<tr><td>'+rp(b.amount)+'</td><td>'+esc(b.name)+'</td></tr>';
+    h+='</table>';
+  }
+  h+='</article>';
+  return h;
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function refresh(){
+  try{
+    const d=await api({action:'list'});
+    const box=$('list');
+    box.innerHTML=d.auctions.length?d.auctions.map(card).join(''):'<article><p>Belum ada lelang terjadwal. Nantikan pengumuman berikutnya — jadwal rutin setiap Rabu pertama bulan.</p></article>';
+    for(const a of d.auctions){
+      const go=$('go-'+a.id);if(!go)continue;
+      go.onclick=async()=>{
+        if(busy)return;busy=true;go.disabled=true;
+        const msg=$('m-'+a.id);msg.textContent='';
+        try{
+          const amount=Number(String($('b-'+a.id).value).replace(/\D/g,''));
+          await api({action:'bid',id:a.id,name:$('n-'+a.id).value.trim(),contact:$('h-'+a.id).value.trim(),amount});
+          msg.textContent='✓ Tawaran tercatat. Status terbaru:';
+          await refresh();
+        }catch(e){msg.textContent=e.message}
+        finally{busy=false}
+      };
+    }
+  }catch(e){$('list').innerHTML='<article><p>'+esc(e.message)+'</p></article>'}
+}
+refresh();
+setInterval(refresh,30000);
+})();
+</script>
+<script src="/assets/gio-edit.js" defer></script>
+</body>
+</html>
