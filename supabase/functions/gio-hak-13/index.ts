@@ -270,6 +270,30 @@ Deno.serve(async (req) => {
         if (to === 'member' && !String(ord.sku || '').startsWith('GIO910-EB-')) {
           return json({ error: 'Lisensi digital hanya untuk e-book.' }, 403, origin);
         }
+        // ---- produk digital: OTOMATIS & selalu ready ----
+        // 'paid' untuk produk digital langsung: hak (rights) terbit + e-book
+        // langsung status 'member' tanpa langkah admin kedua.
+        if (to === 'paid') {
+          const sku0 = String(ord.sku || '');
+          const { data: prod } = await db.from('gio_store_products')
+            .select('product_type,fulfillment_mode,name').eq('sku', sku0).maybeSingle();
+          const digital = Boolean(prod && (prod.product_type === 'digital' || prod.fulfillment_mode === 'instant_digital'));
+          if (digital) {
+            const lines0: { sku?: string; name?: string }[] =
+              Array.isArray(ord.items) && (ord.items as unknown[]).length
+                ? ord.items as { sku?: string; name?: string }[]
+                : [{ sku: sku0, name: String(prod?.name || sku0) }];
+            for (const l of lines0) {
+              const ls = String(l.sku || sku0);
+              const rid = 'DIG-' + (await sha256Hex(String(ord.id) + ls)).slice(0, 10).toUpperCase();
+              await db.from('gio_store_rights').upsert({
+                id: rid, access_hash: String(ord.access_hash), sku: ls,
+                title: String(l.name || prod?.name || ls), state: 'active', channel: 'store',
+              }, { onConflict: 'id' });
+            }
+            if (sku0.startsWith('GIO910-EB-')) patch.state = 'member';
+          }
+        }
       } else if (to === 'shipped') {
         if (ord.state !== 'production') return json({ error: 'Transisi status tidak diizinkan.' }, 403, origin);
         const serial = String(body.license || '').trim().toUpperCase();
@@ -282,7 +306,9 @@ Deno.serve(async (req) => {
       } else if (to === 'cancelled' || to === 'revoked' || to === 'expired') {
         patch.reason = String(body.reason || '').trim() || patch.reason;
       }
-      patch.history = [...((ord.history as unknown[]) || []), { at: patch.updated_at, to, by: 'admin' }];
+      const hist0 = [...((ord.history as unknown[]) || []), { at: patch.updated_at, to, by: 'admin' }];
+      if (String(patch.state) !== to) hist0.push({ at: patch.updated_at, to: String(patch.state), by: 'auto' });
+      patch.history = hist0;
       const { error } = await db.from('gio_store_orders').update(patch).eq('id', orderId);
       if (error) return json({ error: 'Gagal memperbarui pesanan.' }, 403, origin);
       return json(await loadView(ord.access_hash as string), 200, origin);

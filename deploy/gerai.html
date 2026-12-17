@@ -254,7 +254,7 @@ table, pre, code {
   </div>
 
   <div class="wrap">
-    <section id="depan"><div id="direct"><a href="#store" onclick="showKind('bk');return false">Buku cetak</a><a href="#store" onclick="showKind('eb');return false">E-book</a><a href="/Gerai-GIO910.html">Info e-book · belum dijual</a><a href="#store" onclick="showKind('pro');return false">Terminal Pro</a><a href="#store" onclick="showKind('zoom');return false">Jasa Zoom</a></div></section><div class="hero">
+    <section id="depan"><div id="direct"><a href="#store" onclick="showKind('bk');return false">Buku cetak</a><a href="#store" onclick="showKind('eb');return false">E-book</a><a href="/Gerai-GIO910.html">Info e-book &amp; pratinjau</a><a href="#store" onclick="showKind('pro');return false">Terminal Pro</a><a href="#store" onclick="showKind('zoom');return false">Jasa Zoom</a></div></section><div class="hero">
       <div>
         <h1>Gerai Online GIO910</h1><p>PT Gerai Inovasi Olahan · unit ritel PT GIO910 Holding Investasi. Belanja produk fisik, digital dan jasa. Transfer diperiksa sebelum akses diberikan. Stok mesin dan jam pengambilan mengikuti lokasi.</p>
       </div>
@@ -1809,7 +1809,7 @@ async function copyAffLink(sku){const code=S.myAffiliate?.affiliate_code||localS
               <div class="gt-t6"><span>⭐ Rating Verified</span><b>${t.review_count > 0 ? "★ " + t.avg_rating + "/5 (" + t.verified_review_count + " verif)" : "0 ulasan (Jujur)"}</b></div>
             </div>
 
-            <div class="gt-landed-box"><strong>${esc(labelFor(p))}</strong><p>${p.kind==='partner'?'Tautan affiliate. Harga akhir, ketersediaan & transaksi mengikuti mitra.':p.kind==='demo'?'Produk acuan katalog. Harga dan stok adalah ilustrasi.':isPhys?'Total termasuk ongkir dikonfirmasi sebelum transfer.':'Transfer satu kali setelah konfirmasi admin.'}</p>${p.kind==='pro'?'<a href="/analisa.html?portofolio=1">Portofolio pribadi gratis ↗</a>':''}</div>
+            <div class="gt-landed-box"><strong>${esc(labelFor(p))}</strong><p>${p.kind==='partner'?'Tautan affiliate. Harga akhir, ketersediaan & transaksi mengikuti mitra.':p.kind==='demo'?'Produk acuan katalog. Harga dan stok adalah ilustrasi.':isPhys?'Total termasuk ongkir dikonfirmasi sebelum transfer.':'Transfer satu kali setelah konfirmasi admin.'}</p>${p.kind==='pro'?'<a href="/analisa.html?portofolio=1">Portofolio pribadi gratis ↗</a> · <a href="https://gio910-game.vercel.app/">Preview game Ruang Pasar (gratis) ↗</a>':''}</div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
               ${primaryAction}
             </div>
