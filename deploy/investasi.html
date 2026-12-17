@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GIO910 Investment OS (I-OS · RCOS v9.2.0) — 160 Kategori, Skrining, Valuasi &amp; Komite Investasi</title>
+  <title>GIO910 Investment OS (I-OS · RCOS v9.2.0) — 183 Kategori, Skrining, Valuasi &amp; Komite Investasi</title>
   <meta name="theme-color" content="#070d19" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <style>
@@ -284,7 +284,7 @@ table, pre, code {
       <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0284c7,#14b8a6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px">I·OS</div>
       <div>
         <h1>GIO910 Investment Operating System <span class="pill info">RCOS v9.2.0</span></h1>
-        <small>Holding Investasi · 160 Aset · IPS &amp; Blacklist · Skrining Rubrik A–N · Valuasi Bull/Base/Bear · 5-Pilar DD · Komite Investasi (IC) · Auto-GL PSAK 71</small>
+        <small>Holding Investasi · 183 Aset · IPS &amp; Blacklist · Skrining Rubrik A–N · Valuasi Bull/Base/Bear · 5-Pilar DD · Komite Investasi (IC) · Auto-GL PSAK 71</small>
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
@@ -306,7 +306,7 @@ table, pre, code {
     <p id="fresh38" style="color:#f9d58c;font:13px/1.5 system-ui;padding:12px;border:1px solid #665638;border-radius:12px;background:#282419">Memeriksa umur data…</p><div class="ticker" id="market-ticker">Memuat data pasar (USD/IDR, Emas XAU, IHSG, S&amp;P500, BTC/ETH/USDT, SBN 10Y)…</div>
     <section class="kpis" id="kpi-strip"></section>
     <nav class="tabs" id="main-tabs">
-      <button class="tab active" data-tab="catalog">1 · 160 Aset, IPS &amp; Skrining</button>
+      <button class="tab active" data-tab="catalog">1 · 183 Aset, IPS &amp; Skrining</button>
       <button class="tab" data-tab="valuation">2 · Analisa &amp; Valuasi (Bull/Base/Bear)</button>
       <button class="tab" data-tab="dd">3 · Deal Pipeline &amp; 5-Pilar DD</button>
       <button class="tab" data-tab="ic">4 · Komite Investasi (IC Memo &amp; Voting)</button>
@@ -468,7 +468,7 @@ table, pre, code {
       <div class="kpi"><small>Total NAV Holding (${pos.length} Posisi) · Konsolidasi</small><strong>${rp(totalNav)}</strong><span>Konsolidasi: <b>${rp(totalNav - totalElim)}</b> (Eliminasi IC ${rp(totalElim)})</span></div>
       <div class="kpi"><small>Rekonsiliasi NAV ↔ Buku Besar COA 1401–1407</small><strong style="color:${totalVar === 0 ? "#4ade80" : "#f87171"}">${totalVar === 0 ? "SEIMBANG (Rp 0)" : rp(totalVar)}</strong><span>PSAK 71 OCI 3103 aktif · periksa jurnal per entitas</span></div>
       <div class="kpi"><small>Kinerja Portofolio (TVPI / MOIC + Cash Yield)</small><strong style="color:#38bdf8">${moic}x MOIC</strong><span>Cash Yield: <b>${rp(totalCashYield)}</b> · PnL ${rp(totalNav - totalCost)}</span></div>
-      <div class="kpi"><small>Cakupan Skrining &amp; IPS (160 Aset)</small><strong>${inv.screened_assets_count || 0} / 160 Aset</strong><span>${coreCnt} Core · ${satCnt} Satellite · <b style="color:#fca5a5">${blCnt} Blacklist (N-07..09)</b></span></div>
+      <div class="kpi"><small>Cakupan Skrining &amp; IPS (183 Aset)</small><strong>${inv.screened_assets_count || 0} / 183 Aset</strong><span>${coreCnt} Core · ${satCnt} Satellite · <b style="color:#fca5a5">${blCnt} Blacklist (N-07..09)</b></span></div>
       <div class="kpi"><small>IPS Risk Guardrails &amp; Komite Investasi</small><strong style="color:${breaches.length ? "#f87171" : "#4ade80"}">${breaches.length} Breach · ${openIc} IC Open</strong><span>Engine Maturity: <b>${sc.dimensions?.investment_engine_maturity ?? 100}/100</b> · Platform ${sc.platform_engineering_score}/100</span></div>
       <div class="kpi"><small>Dry Powder (Kas + Grup A) vs Pipeline (6 Deal)</small><strong>${rp(dp.available_cash_idr || 0)}</strong><span>Pipeline: <b>${rp(dp.pipeline_need_idr || 0)}</b> · Gap ${rp(Math.max(0, Number(dp.pipeline_need_idr || 0) - Number(dp.available_cash_idr || 0)))}</span></div>`;
   }
@@ -487,7 +487,7 @@ table, pre, code {
     $("panel-catalog").innerHTML = `
       <div class="card">
         <div class="card-h">
-          <div><h2>Matriks IPS &amp; Skrining 160 Aset Holding (${list.length} / ${(S.data.assets || []).length})</h2><small style="color:var(--mut)">Klik <b>Bedah &amp; Skrining</b> pada salah satu dari 160 aset untuk membuka Dossier 360°, Kalkulator Rubrik Khusus Grup A–N (0–100), &amp; Kontrol IPS/Blacklist.</small></div>
+          <div><h2>Matriks IPS &amp; Skrining 183 Aset Holding (${list.length} / ${(S.data.assets || []).length})</h2><small style="color:var(--mut)">Klik <b>Bedah &amp; Skrining</b> pada salah satu dari 183 aset untuk membuka Dossier 360°, Kalkulator Rubrik Khusus Grup A–N (0–100), &amp; Kontrol IPS/Blacklist.</small></div>
           <div class="frow">
             <select id="f-grp" class="sel" style="width:120px">${groups.map((g) => `<option value="${g}" ${S.fGrp === g ? "selected" : ""}>${g === "ALL" ? "Grup A–N" : "Grup " + g}</option>`).join("")}</select>
             <select id="f-ips" class="sel" style="width:140px">${["ALL", "CORE", "SATELLITE", "WATCHLIST", "CONDITIONAL", "BLACKLIST"].map((x) => `<option value="${x}" ${S.fIps === x ? "selected" : ""}>${x === "ALL" ? "Semua IPS" : x}</option>`).join("")}</select>
@@ -647,7 +647,7 @@ table, pre, code {
     $("panel-dd").innerHTML = `
       <div class="g2">
         <div class="card">
-          <div class="card-h"><h2>Deal Pipeline Terhubung 160 Aset (${deals.length} Deal)</h2></div>
+          <div class="card-h"><h2>Deal Pipeline Terhubung 183 Aset (${deals.length} Deal)</h2></div>
           <div class="tbl-wrap"><table>
             <thead><tr><th>Deal &amp; Aset</th><th>Entitas / Sumber Dana</th><th class="num">Nilai &amp; IRR</th><th>Tahap &amp; Progres 5-Pilar DD</th></tr></thead>
             <tbody>${deals.map((d) => {
