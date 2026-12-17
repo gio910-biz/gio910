@@ -311,7 +311,7 @@ table, pre, code {
       <button class="tab" data-tab="dd">3 · Deal Pipeline &amp; 5-Pilar DD</button>
       <button class="tab" data-tab="ic">4 · Komite Investasi (IC Memo &amp; Voting)</button>
       <button class="tab" data-tab="trade">5 · Eksekusi Trade &amp; Rekonsiliasi NAV↔GL</button>
-      <button class="tab" data-tab="risk">6 · Risiko IPS, MOIC/Exit &amp; 18 Agent AI</button>
+      <button class="tab" data-tab="risk">6 · Risiko IPS, MOIC/Exit &amp; 30 Agent AI</button>
     </nav>
     <section id="panel-catalog"></section>
     <section id="panel-valuation" class="hidden"></section>
@@ -698,7 +698,7 @@ table, pre, code {
               <div style="font-size:11.5px;color:#7dd3fc;margin-top:2px"><b>Rencana Exit:</b> ${esc(m.exit_plan)} ${m.conditions_precedent ? `· <b>CP:</b> ${esc(m.conditions_precedent)}` : ""}</div>
               <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px"><b>Riwayat Suara (${mv.length}):</b>${mv.map((v) => `<div style="margin-top:3px">• <b>${esc(v.voter_name)}</b> (${esc(v.voter_role)}) → ${statusBadge(v.vote)}: ${esc(v.rationale)}${v.conditions ? ` <small style="color:#fbbf24">[Syarat: ${esc(v.conditions)}]</small>` : ""}</div>`).join("") || "<span style='color:var(--mut)'>Belum ada suara.</span>"}</div>
               <div class="frow" style="margin-top:8px">
-                <select class="sel" style="width:155px" data-v-role="${m.id}"><option value="CIO_FOUNDER">Komisaris Utama / Dirut</option><option value="CFO">Direktur Keuangan</option><option value="HEAD_OF_RISK_LEGAL">Head of Risk/Legal</option><option value="HEAD_OF_DESK">Head of Desk</option><option value="PORTFOLIO_STRATEGIST">Portfolio Strategist</option></select>
+                <select class="sel" style="width:155px" data-v-role="${m.id}"><option value="CIO_FOUNDER">Komisaris Utama / CEO</option><option value="CFO">CFO</option><option value="HEAD_OF_RISK_LEGAL">Head of Risk/Legal</option><option value="HEAD_OF_DESK">Head of Desk</option><option value="PORTFOLIO_STRATEGIST">Portfolio Strategist</option></select>
                 <select class="sel" style="width:145px" data-v-vote="${m.id}"><option value="APPROVE">APPROVE</option><option value="APPROVE_WITH_CP">APPROVE + CP</option><option value="REJECT">REJECT / VETO</option><option value="ABSTAIN">ABSTAIN</option></select>
                 <input class="inp" style="flex:1;min-width:160px" data-v-rat="${m.id}" placeholder="Alasan / dissenting opinion / syarat CP…" />
                 <button class="btn sm prim" data-v-cast="${m.id}" ${canEdit ? "" : "disabled"}>🗳️ Kirim Suara IC</button>
@@ -805,7 +805,7 @@ table, pre, code {
     $("panel-risk").innerHTML = `
       <div class="g2e">
         <div class="card">
-          <div class="card-h"><h2>Guardrails Batas Risiko IPS (Editable oleh Komisaris Utama / Direktur Utama)</h2></div>
+          <div class="card-h"><h2>Guardrails Batas Risiko IPS (Editable oleh Komisaris Utama / CEO)</h2></div>
           <div class="tbl-wrap" style="max-height:360px"><table>
             <thead><tr><th>Kebijakan IPS</th><th class="num">Aktual</th><th class="num">Batas</th><th>Status</th><th>Ubah</th></tr></thead>
             <tbody>${breaches.map((b) => `

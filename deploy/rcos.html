@@ -277,7 +277,7 @@ table, pre, code {
         <button class="tab-btn" data-tab="tax">🧾 Pajak CoreTax</button>
         <button class="tab-btn" data-tab="procurement">📦 P2P &amp; BAST 3-Way</button>
         <button class="tab-btn" data-tab="property">🏙️ Properti 900 Unit</button>
-        <button class="tab-btn" data-tab="hr">👥 HR 17 posisi SDM · 18 agen AI (17 posisi · kapasitas 259 meja SDM) &amp; Payroll</button>
+        <button class="tab-btn" data-tab="hr">👥 HR 183 posisi SDM · 30 agen AI (183 posisi · kapasitas 259 meja SDM) &amp; Payroll</button>
         <button class="tab-btn" data-tab="pos">🛒 Gerai POS</button>
         <button class="tab-btn" data-tab="dms">🗄️ Brankas DMS</button>
         <button class="tab-btn" data-tab="copyhub">🔑 Copy Hub &amp; Notif</button>
@@ -365,7 +365,7 @@ table, pre, code {
           <h3>🧾 Ekspor CSV Pajak Format DJP CoreTax</h3>
           <div style="max-width:240px;margin-bottom:12px;"><label>Periode Masa Pajak (YYYY-MM)</label><input id="tax-per" value="2026-11" /></div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button class="btn" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph21&periode='+val('tax-per'),'GIO910-CoreTax-PPh21.csv')">⬇ CSV PPh 21 TER (17 posisi SDM · 18 agen AI)</button>
+            <button class="btn" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph21&periode='+val('tax-per'),'GIO910-CoreTax-PPh21.csv')">⬇ CSV PPh 21 TER (183 posisi SDM · 30 agen AI)</button>
             <button class="btn teal" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph23&periode='+val('tax-per'),'GIO910-CoreTax-PPh23-BAST.csv')">⬇ CSV PPh 23 &amp; PPN Masukan (BAST)</button>
             <button class="btn amber" onclick="downloadCsv('/api/ops/tax/coretax-export?type=efaktur&periode='+val('tax-per'),'GIO910-CoreTax-eFaktur.csv')">⬇ CSV e-Faktur PPN (Non-PKP 0% / PKP 11%) &amp; PPh 4(2)</button>
           </div>
@@ -475,7 +475,7 @@ table, pre, code {
             <div class="scroll-x" style="margin-top:10px;"><table><thead><tr><th>Kode</th><th>Lokasi Geofence</th><th>Radius</th><th>WFA</th></tr></thead><tbody id="locs-tbody"></tbody></table></div>
           </div>
           <div class="card">
-            <h3>📧 Batch Email Asli 17 posisi SDM · 18 agen AI + SPL Lembur</h3>
+            <h3>📧 Batch Email Asli 183 posisi SDM · 30 agen AI + SPL Lembur</h3>
             <label>CSV: <code>email_lama,email_kerja_asli,entity_code,shift_code</code></label>
             <textarea id="hr-onboard-csv" rows="3" placeholder="ops-001.ops@onboarding.gio910.local,andi@gio910-biz.vercel.app,ENT-PROP,OPS-S1"></textarea>
             <button id="btn-hr-onboard" class="btn sm" style="margin-top:8px;" type="button">Jalankan Batch Update Email</button>
@@ -574,7 +574,7 @@ table, pre, code {
               <li>Pasang <code>RESEND_API_KEY</code> &amp; <code>WHATSAPP_WEBHOOK_URL</code> di Supabase Secrets.</li>
               <li>Arahkan DNS <code>gio910-biz.vercel.app</code> di Citrahost ke Vercel (Rank-1: <code>A 216.198.79.1</code> / <code>CNAME aa4d68462c0ea314.vercel-dns-017.com.</code>).</li>
               <li>Reconnect OAuth Admin WordPress &amp; aktifkan Dropbox di Arena.</li>
-              <li>Lengkapi Excel <code>GIO910-Import-Templates.xlsx</code> &amp; impor data riil 7 PT / 17 posisi SDM · 18 agen AI / 900 Unit / SKU Gerai.</li>
+              <li>Lengkapi Excel <code>GIO910-Import-Templates.xlsx</code> &amp; impor data riil 7 PT / 183 posisi SDM · 30 agen AI / 900 Unit / SKU Gerai.</li>
             </ol>
           </div>
         </div>
@@ -742,7 +742,7 @@ table, pre, code {
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
             <div>
               <h3 style="margin:0;">🌐 Direktori Ekosistem Stakeholder 360° (12 Klaster · Seluruh Pihak Eksternal &amp; Internal)</h3>
-              <p style="font-size:12px;color:var(--muted);margin:3px 0 0;">Bukan hanya Investor, Bursa, Bank &amp; Pemerintah — mencakup Profesi Penunjang, Rantai Pasok, Pelanggan/Tenant, 17 posisi SDM · 18 agen AI &amp; Komisaris Independen, Masyarakat/ESG, Media/Asosiasi, Mitra Digital/AI/Payment hingga Arbitrase/HKI.</p>
+              <p style="font-size:12px;color:var(--muted);margin:3px 0 0;">Bukan hanya Investor, Bursa, Bank &amp; Pemerintah — mencakup Profesi Penunjang, Rantai Pasok, Pelanggan/Tenant, 183 posisi SDM · 30 agen AI &amp; Komisaris Independen, Masyarakat/ESG, Media/Asosiasi, Mitra Digital/AI/Payment hingga Arbitrase/HKI.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <select id="gov-stk-cluster" style="min-width:210px;"><option value="">Semua 12 Klaster</option></select>
@@ -921,7 +921,7 @@ table, pre, code {
       { label: "🧾 Tab 3: Pajak CoreTax (e-Faktur/PPh21/23)", hint: "Tab", run: () => switchTab("tax") },
       { label: "📦 Tab 4: Procure-to-Pay & BAST 3-Way", hint: "Tab", run: () => switchTab("procurement") },
       { label: "🏙️ Tab 5: Properti 900 Unit & AR Aging PSAK", hint: "Tab", run: () => switchTab("property") },
-      { label: "👥 Tab 6: HR 17 posisi SDM · 18 agen AI, Shift & Payroll", hint: "Tab", run: () => switchTab("hr") },
+      { label: "👥 Tab 6: HR 183 posisi SDM · 30 agen AI, Shift & Payroll", hint: "Tab", run: () => switchTab("hr") },
       { label: "🛒 Tab 7: Gerai POS, Z-Report & Stock Opname", hint: "Tab", run: () => switchTab("pos") },
       { label: "🗄️ Tab 8: Brankas DMS (6 Bucket Storage RLS)", hint: "Tab", run: () => switchTab("dms") },
       { label: "🔑 Tab 9: Copy Hub HMAC Token & Notifikasi", hint: "Tab", run: () => switchTab("copyhub") },
@@ -933,7 +933,7 @@ table, pre, code {
       { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("/api/ops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
       { label: "⬇ Unduh Snapshot Eksekutif (JSON)", hint: "Export", run: () => exportSnapshotJson() },
       { label: "🖨️ Cetak / Simpan Executive PDF", hint: "Print", run: () => window.print() },
-      { label: "📊 Buka Investment OS v7.0 (160 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/gerai.html" },
+      { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/gerai.html" },
       { label: "🌐 Buka Pusat Ekosistem Terpadu v6.0", hint: "App", run: () => location.href = "/ekosistem.html" },
       { label: "🏛️ Kembali ke Portal Kantor AI (B1–Lt.7)", hint: "App", run: () => location.href = "/" }
     ];

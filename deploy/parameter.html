@@ -234,7 +234,7 @@
       <button class="tab" data-tab="governance" onclick="if(!GOV_STATE.data)loadGovernanceOverview()">8. Tata Naskah, Kepatuhan, GovRel &amp; ESG</button>
       <button class="tab" data-tab="enterprise" onclick="if(!ENT_STATE.data)loadEnterpriseOverview()">9. Operasi 8-Pilar 7-PT (Kas, Pengadaan, CLM, ERM, AI &amp; CRM)</button>
       <button class="tab" data-tab="corp" onclick="if(!CORP_STATE.data)loadCorpFunctionsOverview()">10. R&amp;D, Marketing, Legal, CX, IR, Vendor &amp; Academy</button>
-      <button class="tab" data-tab="decision" onclick="if(!DEC_STATE.data)loadDecisionOverview()">11. Skrining, Keputusan IC, Mitigasi &amp; Seleksi Vendor (160 Aset + 7 PT)</button>
+      <button class="tab" data-tab="decision" onclick="if(!DEC_STATE.data)loadDecisionOverview()">11. Skrining, Keputusan IC, Mitigasi &amp; Seleksi Vendor (183 Aset + 7 PT)</button>
       <button class="tab" data-tab="brand" onclick="if(window.loadBrandSuite)window.loadBrandSuite()">12. Branding 7-Lapis (Corporate, Owner, Manajemen, Produk, BA/KOL &amp; Employer)</button>
 
     </div>
@@ -448,7 +448,7 @@
 
       <div class="card">
         <h2>🚨 Radar Management by Exception (Lampu Merah / Kuning Live)</h2>
-        <p style="color:var(--muted);font-size:12px;margin-top:0">Selama indikator hijau, sistem berjalan otomatis oleh G1–G6 + 18 Agen AI tanpa mengganggu Pemilik. Pemilik hanya turun tangan pada eskalasi merah/strategis.</p>
+        <p style="color:var(--muted);font-size:12px;margin-top:0">Selama indikator hijau, sistem berjalan otomatis oleh G1–G6 + 30 Agen AI tanpa mengganggu Pemilik. Pemilik hanya turun tangan pada eskalasi merah/strategis.</p>
         <div id="apExceptionList"></div>
       </div>
 
@@ -630,7 +630,7 @@
           <div class="field"><label>Perihal / Judul Surat *</label><input id="gdSubject" value="Penyampaian Paket Laporan Keuangan Audit-Ready & Profil Tata Kelola" onchange="generateDraftDoc()" /></div>
           <div class="field"><label>Lampiran</label><input id="gdAttach" value="1 (satu) berkas Laporan Keuangan PSAK & Legalitas" onchange="generateDraftDoc()" /></div>
           <div class="field"><label>Nama Penanda Tangan</label><input id="gdSignName" value="Slamet Sugiono" onchange="generateDraftDoc()" /></div>
-          <div class="field"><label>Jabatan Penanda Tangan</label><input id="gdSignTitle" value="Direktur Utama" onchange="generateDraftDoc()" /></div>
+          <div class="field"><label>Jabatan Penanda Tangan</label><input id="gdSignTitle" value="CEO" onchange="generateDraftDoc()" /></div>
           <div class="field" style="display:flex;align-items:flex-end"><button class="btn pri" style="width:100%" onclick="generateDraftDoc()">🔍 Susun Naskah &amp; Audit Diksi</button></div>
         </div>
         <div class="field"><label>Ringkasan Konteks / Isi Utama (coba uji diksi formal vs informal)</label><textarea id="gdContext" rows="2" onchange="generateDraftDoc()">penyampaian laporan keuangan audit-ready kuartal IV 2026 beserta struktur tata kelola 7 entitas holding</textarea></div>
@@ -1123,7 +1123,7 @@
           <div>
             <span class="badge ok">UNIVERSAL HOLDING SCREENING, IC DECISION &amp; MITIGATION ENGINE · v8.7.0</span>
             <h2 style="margin:8px 0 4px">Skrining, Pengambilan Keputusan (IC/DoA/DAO), Pre-Mortem Mitigasi &amp; Seleksi Vendor/Deal</h2>
-            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:920px">Satu otak pengambilan keputusan objektif untuk seluruh ekosistem PT GIO910: <b>160 Kategori Aset Investasi (IPS)</b>, <b>Suntikan Modal 7 Anak Usaha</b>, <b>Bisnis Baru / M&amp;A</b>, <b>Seleksi Vendor 3-RFQ</b>, <b>Capex &amp; Lokasi Vending/PUDO</b>, <b>Mitra B2B</b>, lengkap dengan <b>Hard Knockout Veto</b>, <b>10 Playbook Mitigasi</b> &amp; <b>8 Kill-Switch Stop-Loss Otomatis</b>.</p>
+            <p style="margin:0;color:var(--muted);font-size:12.5px;max-width:920px">Satu otak pengambilan keputusan objektif untuk seluruh ekosistem PT GIO910: <b>183 Kategori Aset Investasi (IPS)</b>, <b>Suntikan Modal 7 Anak Usaha</b>, <b>Bisnis Baru / M&amp;A</b>, <b>Seleksi Vendor 3-RFQ</b>, <b>Capex &amp; Lokasi Vending/PUDO</b>, <b>Mitra B2B</b>, lengkap dengan <b>Hard Knockout Veto</b>, <b>10 Playbook Mitigasi</b> &amp; <b>8 Kill-Switch Stop-Loss Otomatis</b>.</p>
           </div>
           <button class="btn pri sm" onclick="loadDecisionOverview()">🔄 Segarkan Mesin Keputusan</button>
         </div>
@@ -1135,7 +1135,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn sm pri dec-subbtn" data-sub="d1" onclick="switchDecSub('d1')">1. 🧭 Mesin Skrining &amp; Memo IC (Go/No-Go)</button>
           <button class="btn sm dec-subbtn" data-sub="d2" onclick="switchDecSub('d2')">2. 🏆 Beauty Contest Vendor / Deal (3 Pembanding)</button>
-          <button class="btn sm dec-subbtn" data-sub="d3" onclick="switchDecSub('d3')">3. 📊 Explorer 160 Aset Investasi (IPS Live)</button>
+          <button class="btn sm dec-subbtn" data-sub="d3" onclick="switchDecSub('d3')">3. 📊 Explorer 183 Aset Investasi (IPS Live)</button>
           <button class="btn sm dec-subbtn" data-sub="d4" onclick="switchDecSub('d4')">4. 📋 8 Rubrik Skrining &amp; Knockout Gate</button>
           <button class="btn sm dec-subbtn" data-sub="d5" onclick="switchDecSub('d5')">5. 🛡️ 10 Playbook Mitigasi &amp; 8 Kill-Switch</button>
         </div>
@@ -1236,11 +1236,11 @@
       <!-- SUB 3: 160 HOLDING ASSETS IPS EXPLORER -->
       <div id="dec-sub-d3" class="dec-subpane hidden">
         <div class="card">
-          <h2>📊 Explorer Skrining 160 Kategori Aset Investasi Holding (Terhubung Live ke holding_asset_categories &amp; asset_screenings)</h2>
+          <h2>📊 Explorer Skrining 183 Kategori Aset Investasi Holding (Terhubung Live ke holding_asset_categories &amp; asset_screenings)</h2>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
             <input id="decAssetSearch" placeholder="Cari nama aset, kode, entitas, atau kelas aset..." oninput="renderAssetsUniverse()" style="flex:1;min-width:220px" />
             <select id="decAssetVerdict" onchange="renderAssetsUniverse()" style="min-width:210px">
-              <option value="">Semua Verdict (160 Aset)</option>
+              <option value="">Semua Verdict (183 Aset)</option>
               <option value="PASS_CORE">PASS_CORE (Inti Portofolio)</option>
               <option value="PASS_SATELLITE">PASS_SATELLITE (Satelit Terukur)</option>
               <option value="WATCHLIST">WATCHLIST (Pantau)</option>
@@ -1248,7 +1248,7 @@
               <option value="BLACKLISTED">BLACKLISTED (Dilarang Mutlak)</option>
             </select>
           </div>
-          <div class="tblwrap"><table><thead><tr><th>Kode, Grup &amp; Entitas</th><th>Nama Aset, Kelas &amp; Metode Valuasi</th><th>Batas IPS (Max Weight &amp; Hurdle)</th><th>Verdict &amp; Skor Skrining</th></tr></thead><tbody id="decAssetsBody"><tr><td colspan="4">Memuat 160 aset...</td></tr></tbody></table></div>
+          <div class="tblwrap"><table><thead><tr><th>Kode, Grup &amp; Entitas</th><th>Nama Aset, Kelas &amp; Metode Valuasi</th><th>Batas IPS (Max Weight &amp; Hurdle)</th><th>Verdict &amp; Skor Skrining</th></tr></thead><tbody id="decAssetsBody"><tr><td colspan="4">Memuat 183 aset...</td></tr></tbody></table></div>
         </div>
       </div>
 
@@ -2409,7 +2409,7 @@
         attachment: (document.getElementById("gdAttach") && document.getElementById("gdAttach").value.trim()) || "1 (satu) berkas Laporan Keuangan & Legalitas",
         context_summary: (document.getElementById("gdContext") && document.getElementById("gdContext").value.trim()) || "penyampaian laporan keuangan audit-ready kuartal IV 2026 beserta struktur tata kelola 7 entitas",
         signatory_name: (document.getElementById("gdSignName") && document.getElementById("gdSignName").value.trim()) || "Slamet Sugiono",
-        signatory_title: (document.getElementById("gdSignTitle") && document.getElementById("gdSignTitle").value.trim()) || "Direktur Utama",
+        signatory_title: (document.getElementById("gdSignTitle") && document.getElementById("gdSignTitle").value.trim()) || "CEO",
       };
       try {
         const r = await fetch(GOV_API + "/draft-document", {
