@@ -390,6 +390,77 @@ table {
 
 </head>
 <body>
+<!-- GIO910 UNIFIED ECOSYSTEM NAVBAR: Holding + Gerai + Pusat Kendali -->
+<style>
+#gio-unified-nav{position:sticky;top:0;z-index:99990;background:rgba(9,14,28,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(56,189,248,.22);font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e6eefc;line-height:1.4}
+#gio-unified-nav *{box-sizing:border-box}
+.gun-inner{display:flex;align-items:center;gap:8px;padding:6px 14px;flex-wrap:wrap;max-width:1400px;margin:0 auto}
+.gun-brand{display:flex;align-items:center;gap:7px;text-decoration:none;white-space:nowrap}
+.gun-brand img{width:30px;height:30px;object-fit:contain;background:#fff;border-radius:7px;flex:none}
+.gun-brand b{color:#38bdf8;font-weight:800;font-size:13px}
+.gun-ctx{font-size:10px;padding:2px 6px;border-radius:99px;background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.3);color:#7dd3fc;white-space:nowrap;font-weight:700;letter-spacing:.4px}
+.gun-sep{width:1px;height:14px;background:rgba(255,255,255,.15);flex:none}
+.gun-quick{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:6px;background:linear-gradient(135deg,#0284c7,#0369a1);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(2,132,199,.3)}
+.gun-quick:hover{filter:brightness(1.15)}
+.gun-groups{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 auto;min-width:0}
+.gun-group{position:relative}
+.gun-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:rgba(24,40,69,.7);border:1px solid rgba(56,189,248,.25);color:#cbd5e1;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.gun-btn:hover,.gun-group.open>.gun-btn{background:rgba(56,189,248,.14);border-color:#38bdf8;color:#fff}
+.gun-btn i{font-style:normal;font-size:8px;transition:transform .15s;opacity:.75}
+.gun-group.open>.gun-btn i{transform:rotate(180deg)}
+.gun-link{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:7px;background:rgba(24,40,69,.7);border:1px solid rgba(56,189,248,.25);color:#cbd5e1;font-weight:700;text-decoration:none;white-space:nowrap}
+.gun-link:hover{background:rgba(56,189,248,.14);border-color:#38bdf8;color:#fff}
+.gun-panel{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:60;background:#0c1526;border:1px solid rgba(56,189,248,.3);border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:14px 16px;gap:14px 26px}
+.gun-panel::before{content:"";position:absolute;left:0;right:0;top:-6px;height:6px}
+.gun-group.open>.gun-panel{display:grid}
+.gun-p4{grid-template-columns:repeat(4,minmax(170px,1fr))}
+.gun-p3{grid-template-columns:repeat(3,minmax(180px,1fr))}
+.gun-sec h5{margin:0 0 6px;font-size:9.5px;letter-spacing:1.3px;text-transform:uppercase;color:#64748b;font-weight:800}
+.gun-sec a{display:block;padding:4px 8px;border-radius:6px;font-size:12.5px;color:#cbd5e1;text-decoration:none;white-space:nowrap}
+.gun-sec a:hover{background:rgba(56,189,248,.12);color:#fff}
+.gun-sec a.gun-active{color:#38bdf8;background:rgba(56,189,248,.1);font-weight:700}
+.gun-sec a.gun-ext::after{content:" \2197";font-size:9px;opacity:.6}
+.gun-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){
+.gun-inner{padding:6px 10px}
+.gun-ctx,.gun-sep{display:none}
+.gun-groups{width:100%;order:9}
+.gun-panel{position:static;max-height:60vh;overflow-y:auto;margin-top:6px}
+.gun-p4,.gun-p3{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.gun-quick{font-size:11px;padding:4px 7px}
+.gun-sec a{white-space:normal}
+}
+</style>
+<div id="gio-unified-nav" role="navigation" aria-label="Navigasi Ekosistem GIO910">
+<div class="gun-inner">
+  <a class="gun-brand" href="/index.html"><img src="/assets/identitas/1_20261216_053537_0000.png" alt="Lambang GIO910" width="30" height="30"><b>GIO910</b><span class="gun-ctx">PUSAT KENDALI</span></a>
+  <span class="gun-sep"></span>
+  <a class="gun-quick" href="/index.html#kantor">🏢 Kantor AI</a>
+  <div class="gun-groups">
+    <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🏢 Ekosistem Holding <i>▾</i></button><div class="gun-panel gun-p4"><div class="gun-sec"><h5>Portal</h5><a href="/index.html">🏠 Portal Utama</a><a href="/go/">🗺️ Peta Layanan</a></div><div class="gun-sec"><h5>Kantor AI</h5><a href="/pages/ringkas.html">📊 Ringkasan</a><a href="/pages/tugas.html">✅ Pembagian Tugas</a><a href="/pages/org.html">🏢 Organisasi</a><a href="/pages/inv.html">📈 Struktur Investasi</a><a href="/pages/aset.html">🗂️ Katalog Aset</a><a href="/pages/dokumen.html">📄 Dokumen &amp; Arsip</a><a href="/pages/alur.html">🔄 Alur Kerja</a><a href="/pages/vendor.html">🧾 Vendor &amp; Biaya</a><a href="/pages/unduh.html">⬇️ Unduh</a></div><div class="gun-sec"><h5>Perusahaan</h5><a class="gio-private-nav" href="/ekosistem.html">🌐 Pusat Ekosistem</a><a class="gio-private-nav" href="/organisasi.html">👥 Organisasi 183</a><a class="gio-private-nav" href="/rcos.html">🧭 RCOS Center</a><a class="gio-private-nav" href="/investasi.html">📈 Investasi</a><a class="gio-private-nav" href="/pos.html">🧾 Multi-POS</a><a href="/karir.html">💼 Karir &amp; Rekrutmen</a><a href="/parameter.html">⚙️ Pusat Parameter</a><a href="/info.html">ℹ️ Info</a></div><div class="gun-sec"><h5>Alat & Layanan</h5><a href="/analisa.html">🧪 Analisa Pribadi</a><a href="/pages-unduh.html">📱 Unduh Aplikasi</a><a href="/copy-hub.html">🌐 Investasi Website</a><a href="/dao-full-console.html">🏛️ Konsol DAO</a><a href="/seo-widget.html">🔍 Widget SEO</a><a href="/edit.html">✏️ Mode Edit</a><a href="/layar.html">🖥️ Pemutar Layar</a></div></div></div>
+    <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🛍️ Ekosistem Gerai <i>▾</i></button><div class="gun-panel gun-p3"><div class="gun-sec"><h5>Toko</h5><a href="/gerai.html">🛍️ Beranda Gerai</a><a href="/gerai.html#store">🛒 Katalog &amp; Belanja</a><a href="/gerai.html#vending">🤖 Vending &amp; PUDO</a><a href="/gerai.html#membership">⭐ Membership</a><a href="/gerai.html#affiliate">🤝 Affiliate</a><a href="/gerai.html#orders">📦 Pesanan</a></div><div class="gun-sec"><h5>Halaman Gerai</h5><a href="/Menu-Kasir-GIO910.html">🧾 Menu Kasir</a><a href="/Gerai-GIO910.html">📘 Info E-book</a><a href="/lelang.html">🔨 Lelang Online</a><a href="/lokal.html">📍 Di Sekitar Anda</a><a href="/iklan.html">📢 Jaringan Iklan</a><a href="/zoom.html">🎥 Jasa Zoom</a><a href="/vending.html">🥤 Vending</a><a href="/kit-cetak.html">🖨️ Kit Cetak</a><a href="/kit-cetak-layanan.html">🔠 Kit Cetak &amp; QR</a><a href="/member-buku.html">📖 Member Buku</a></div><div class="gun-sec"><h5>Terhubung</h5><a href="/karir.html">💼 Karir</a><a class="gun-ext" href="https://wa.me/6285195516910" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gun-ext" href="https://gio910gerai.wordpress.com/" target="_blank" rel="noopener">📰 WordPress</a></div></div></div>
+    <a class="gun-link gio-private-nav" href="/kendali.html">⚙️ Pusat Kendali</a>
+  </div>
+<div class="gun-right"></div>
+</div>
+<script>(function(){
+var nav=document.getElementById('gio-unified-nav');if(!nav)return;
+var groups=[].slice.call(nav.querySelectorAll('.gun-group'));
+function closeAll(except){for(var i=0;i<groups.length;i++){var g=groups[i];if(g===except)continue;g.classList.remove('open');var b=g.querySelector('.gun-btn');if(b)b.setAttribute('aria-expanded','false');}}
+for(var i=0;i<groups.length;i++){(function(g){
+var btn=g.querySelector('.gun-btn');if(!btn)return;
+btn.addEventListener('click',function(e){e.stopPropagation();var open=g.classList.contains('open');closeAll();if(!open){g.classList.add('open');btn.setAttribute('aria-expanded','true');}});
+g.addEventListener('mouseenter',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){closeAll(g);g.classList.add('open');btn.setAttribute('aria-expanded','true');}});
+g.addEventListener('mouseleave',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){g.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+})(groups[i]);}
+document.addEventListener('click',function(){closeAll();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
+try{var p=location.pathname||'/';if(p==='/'||p==='')p='/index.html';var as=nav.querySelectorAll('a[href]');for(var j=0;j<as.length;j++){var h=as[j].getAttribute('href')||'';if(h.charAt(0)!=='/'||h.indexOf('#')>-1)continue;if(h.split('?')[0]===p)as[j].classList.add('gun-active');}}catch(e){}
+})();</script>
+</div>
+
 
 <!-- ============================================================== -->
 <!-- GIO910 PUSAT KENDALI - DEDICATED AIR-GAPPED ZERO-TRUST GATE -->
@@ -967,7 +1038,7 @@ const BUKA_UTAMA=[
  {n:'Pusat Kendali',u:'https://gio910-pusat-kendali.vercel.app/',ic:'🛰️',sb:'Kendali penuh · gio910-biz.vercel.app/kendali.html',alt:false},
  {n:'Portal Ekosistem',u:'/',ic:'🌐',sb:'Domain sendiri · wajah publik',alt:true},
  {n:'Blog & SEO',u:'https://gio910gerai.wordpress.com/',ic:'📝',sb:'183 artikel terbit · live',alt:true},
- {n:'Cermin Portal',u:'https://gio910-portal-cermin-xi.vercel.app/',ic:'🪞',sb:'Proyek cermin terpisah · HTTP 200 live',alt:true}
+ {n:'Cermin Portal',u:'https://gio910-portal-cermin.vercel.app/',ic:'🪞',sb:'Proyek cermin terpisah · HTTP 200 live',alt:true}
 ];
 function bilahBuka(){
  return '<div class="launchbar">'+BUKA_UTAMA.map(function(x){
@@ -6876,7 +6947,7 @@ const ALAMAT_PORTAL = [
  {tier:'T1', nama:'Domain sendiri', url:'',
   http:200, ms:346, render:true, peran:'Alamat utama portal ekosistem (holding-primary).',
   catatan:'Cloudflare meneruskan ke proyek gio910-jv38. arsip 231/231 FORCE RLS · 20/20 aset.'},
- {tier:'T1-Cermin', nama:'Cermin Portal (holding-mirror)', url:'https://gio910-portal-cermin-xi.vercel.app',
+ {tier:'T1-Cermin', nama:'Cermin Portal (holding-mirror)', url:'https://gio910-portal-cermin.vercel.app',
   http:200, ms:142, render:true, peran:'Proyek Vercel cermin terpisah (prj_BGE95fCw6NHkCq69DbrCSnnWDjan).',
   catatan:'Terbuka publik HTTP 200 tanpa login SSO; identik dengan gio910-biz.vercel.app.'},
  {tier:'T1', nama:'Gerai lama · bukan portal utama', url:'https://gio910gerai.vercel.app',
