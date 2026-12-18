@@ -44,7 +44,7 @@ module.exports = async function handler(req, res) {
       'logAct("Sistem siap · mode " + (IS_GAS ? "Apps Script" : "demo lokal"), "ok");',
       'logAct("Sistem siap · Supabase + Vercel + 13 Konektor", "ok");'
     );
-    js = js.replace('["Payroll 26 FTE"', '["Payroll 259 SDM"');
+    js = js.replace('["Payroll 26 FTE"', '["Payroll 183 SDM"');
     js = js.replace('["Sewa 3 lantai"', '["Sewa 4 lantai"');
     js = js.replace(
       '    const addHint = (wrap) => {\n      let hint = wrap.previousElementSibling;\n      if (hint && hint.classList && hint.classList.contains("kai-table-hint")) hint.remove();\n      if (wrap.scrollWidth > wrap.clientWidth + 2) {\n        hint = document.createElement("div");\n        hint.className = "kai-table-hint";\n        hint.textContent = "Geser tabel horizontal →";\n        wrap.parentNode.insertBefore(hint, wrap);\n      }\n    };',

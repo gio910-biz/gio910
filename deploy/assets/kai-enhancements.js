@@ -18,7 +18,7 @@
     { id: "org", label: "Organisasi" },
     { id: "tugas", label: "Pembagian Tugas" },
     { id: "inv", label: "Struktur Investasi" },
-    { id: "aset", label: "Katalog 160 Aset" },
+    { id: "aset", label: "Katalog 183 Aset" },
     { id: "dokumen", label: "Dokumen & Arsip" },
     { id: "alur", label: "Alur Kerja" },
     { id: "vendor", label: "Pihak Ketiga & Biaya" },
@@ -919,7 +919,7 @@
       "- B-10/B-11 Mode luring dan cadangan lokal.",
       "",
       "## L16 — kejujuran label",
-      "- N-04 Badge 18 Agen AI ditandai 'mode demo'.",
+      "- N-04 Badge 30 Agen AI ditandai 'mode demo'.",
       "- N-05 'Audit Log Server' menjadi 'Jejak Audit (lokal)'.",
       "- N-06 Absensi ditandai 'mode demo'.",
       "- N-08 'Live via tautan' menjadi 'Tautan keluar · bukan live feed'.",
@@ -1505,7 +1505,7 @@
     ["Tahunan", "Review kebijakan (D-xx) & LoA", "S5", "kebijakan basi"],
     ["Tahunan", "Penilaian kinerja & skema gaji", "S6", "turnover"],
     ["Tahunan", "Top-up DCPT (120× biaya tetap)", "S3", "cadangan tidak cukup"],
-    ["Tahunan", "Review strategi 160 aset & alokasi", "S1", "alokasi menyimpang"],
+    ["Tahunan", "Review strategi 183 aset & alokasi", "S1", "alokasi menyimpang"],
     ["Tahunan", "Rencana TI & anggaran tahun berikut", "S10", "biaya tak terkendali"]
   ];
 
@@ -1536,7 +1536,7 @@
   ];
 
   const BIAYA = [
-    ["Payroll 259 SDM", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
+    ["Payroll 183 SDM", "tidak ada di sistem", "input skenario 3 tingkat", "angka tunggal di semua halaman"],
     ["BPJS + THR", "tidak ada", "hitung +11% & 1 bulan gaji", "masuk struktur biaya"],
     ["Sewa 4 lantai", "tidak ada", "masukkan angka sewa nyata", "biaya per m2 tercatat"],
     ["Utilitas & internet", "tidak ada", "rata-rata 3 bulan tagihan", "anggaran vs realisasi"],
@@ -2174,7 +2174,7 @@
     ["K-36", "Tahunan", "Review kebijakan (D-xx) & LoA", "S5"],
     ["K-37", "Tahunan", "Penilaian kinerja & skema gaji", "S6"],
     ["K-38", "Tahunan", "Top-up DCPT (120× biaya tetap)", "S3"],
-    ["K-39", "Tahunan", "Review strategi 160 aset & alokasi", "S1"],
+    ["K-39", "Tahunan", "Review strategi 183 aset & alokasi", "S1"],
     ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
   ];
 
@@ -2390,7 +2390,7 @@
   }
   function tabAgen() {
     const rows = AGEN.map((r) => "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td>" + esc(r[2]) + "</td><td>" + sel(r[0], ["Belum aktif", "Uji coba", "Produktif"], st(r[0])) + "</td><td><button type='button' class='kai-mini' data-agent='" + esc(r[1]) + "'>Uji</button></td></tr>");
-    return '<p class="kai-reg-note">L11 · 18 agen. Tombol Uji mengirim satu permintaan ke rute <code>ai.assist</code> (mode demo atau Gemini bila kunci diisi).</p>' + table(["ID", "Agen", "Tugas", "Status", "Aksi"], rows);
+    return '<p class="kai-reg-note">L11 · 30 agen. Tombol Uji mengirim satu permintaan ke rute <code>ai.assist</code> (mode demo atau Gemini bila kunci diisi).</p>' + table(["ID", "Agen", "Tugas", "Status", "Aksi"], rows);
   }
   function tabKontrak() {
     const saved = read("kai-kontrak-v1", {});
@@ -2703,7 +2703,7 @@
      1 · GERBANG AKSES PER HALAMAN (L01 · H-02…H-50)
      ============================================================ */
   const PAGE_TIER = window.__KAI_PAGE_TIER__ || {}; // kebijakan tunggal (lihat #kai-access-policy)
-  const PAGE_NAME = { kantor: "Kantor AI & Sistem Kerja", ringkas: "Ringkasan", org: "Organisasi", tugas: "Pembagian Tugas", inv: "Struktur Investasi", aset: "Katalog 160 Aset", dokumen: "Dokumen & Arsip", alur: "Alur Kerja", vendor: "Pihak Ketiga & Biaya" };
+  const PAGE_NAME = { kantor: "Kantor AI & Sistem Kerja", ringkas: "Ringkasan", org: "Organisasi", tugas: "Pembagian Tugas", inv: "Struktur Investasi", aset: "Katalog 183 Aset", dokumen: "Dokumen & Arsip", alur: "Alur Kerja", vendor: "Pihak Ketiga & Biaya" };
 
   function currentPageId() {
     const btn = $('nav[aria-label="Navigasi utama portal"] button[aria-current="page"]');
@@ -2833,7 +2833,7 @@
     ["K-33", "Tahunan", "Audit KAP & laporan auditor", "S9"], ["K-34", "Tahunan", "Perpanjangan izin & NIB", "S5"],
     ["K-35", "Tahunan", "Perpanjangan asuransi & sertifikat", "S12"], ["K-36", "Tahunan", "Review kebijakan (D-xx) & LoA", "S5"],
     ["K-37", "Tahunan", "Penilaian kinerja & skema gaji", "S6"], ["K-38", "Tahunan", "Top-up DCPT (120× biaya tetap)", "S3"],
-    ["K-39", "Tahunan", "Review strategi 160 aset & alokasi", "S1"], ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
+    ["K-39", "Tahunan", "Review strategi 183 aset & alokasi", "S1"], ["K-40", "Tahunan", "Rencana TI & anggaran tahun berikut", "S10"]
   ];
   const RRULE = { Harian: "FREQ=DAILY", Mingguan: "FREQ=WEEKLY", Bulanan: "FREQ=MONTHLY", Triwulanan: "FREQ=MONTHLY;INTERVAL=3", Semesteran: "FREQ=MONTHLY;INTERVAL=6", Tahunan: "FREQ=YEARLY" };
   function icsDate(d) {

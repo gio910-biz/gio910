@@ -19,8 +19,8 @@
       'CAM-01': { floor: 'Lantai 1', room: 'Lobby Utama & Resepsionis', zone: 'Publik · Akses Kartu' },
       'CAM-02': { floor: 'Lantai 1', room: 'Koridor Verifikasi e-KYC', zone: 'Keamanan Biometrik' },
       'CAM-03': { floor: 'Lantai 2', room: 'Operasional & Akuntansi 3101', zone: 'Buku Besar & Treasury' },
-      'CAM-04': { floor: 'Lantai 2', room: 'Command Center Kantor AI', zone: 'Monitoring 18 Agent & 14 Konektor' },
-      'CAM-05': { floor: 'Lantai 3', room: 'Lab Quant & Risiko Portofolio', zone: '160 Aset Holding' },
+      'CAM-04': { floor: 'Lantai 2', room: 'Command Center Kantor AI', zone: 'Monitoring 30 Agent & 14 Konektor' },
+      'CAM-05': { floor: 'Lantai 3', room: 'Lab Quant & Risiko Portofolio', zone: '183 Aset Holding' },
       'CAM-06': { floor: 'Lantai 3', room: 'Node Web3 & DAO Governance', zone: '16 Chain · Safe Multisig' },
       'CAM-07': { floor: 'Lantai 4', room: 'Executive Boardroom Pendiri', zone: 'Akses Tier-1 Terbatas' },
       'CAM-08': { floor: 'Lantai 4', room: 'Vault Audit SHA-256 & Arsip', zone: 'Compliance & Legal' }

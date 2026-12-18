@@ -335,7 +335,7 @@
           '<a class="gad-link" href="/pages/org.html">👥 Organisasi</a>' +
           '<a class="gad-link" href="/pages/tugas.html">✅ Tugas</a>' +
           '<a class="gad-link" href="/pages/inv.html">💎 Investasi 3101</a>' +
-          '<a class="gad-link" href="/pages/aset.html">🏛️ 160 Aset</a>' +
+          '<a class="gad-link" href="/pages/aset.html">🏛️ 183 Aset</a>' +
           '<a class="gad-link" href="/pages/dokumen.html">📂 Dokumen</a>' +
           '<a class="gad-link" href="/pages/alur.html">🔄 Alur Kerja</a>' +
           '<a class="gad-link" href="/pages/vendor.html">🤝 Vendor &amp; PO</a>' +

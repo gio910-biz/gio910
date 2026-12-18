@@ -1,4 +1,4 @@
-/* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 171/171 FORCE RLS · 82 Migrasi · 16 Edge Functions · 160 Aset · 259 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
+/* Konfigurasi Proyek Terpadu GIO910 — RCOS v8.8.0 Full Integrated Ecosystem (7 PT · 51 COA PSAK 65/71 · 171/171 FORCE RLS · 82 Migrasi · 16 Edge Functions · 183 Aset · 183 SDM · 11 Multi-Geofence · 4-Mode POS · Period Lock · 7-Layer Brand · 1-Pintu API & SSO) */
 window.__KAI_UNIFIED_VERSION__ = '2026.12.01-v880-full-integrated';
 window.__KAI_GATEWAY_BASE__ = '/api';
 window.__KAI_AUTH_API__ = '/api/auth';
@@ -120,9 +120,9 @@ window.__KAI_HUB_PARAMS__ = window.__KAI_HUB_PARAMS__ || {
 };
 window.__GAS_MAPS_KEY__ = window.__GAS_MAPS_KEY__ || window.__KAI_HUB_PARAMS__.mapsKey || '';
 window.__KAI_UNIFIED_MODULES__ = [
-  { id: 'portal', label: 'Portal Kantor AI', path: 'portal.html', desc: 'Portal utama 4 Lantai (42 Ruang · 277 Meja), 14 layar kerja & Pusat Akuntansi Live' },
-  { id: 'rcos', label: 'RCOS v8.8.0 Command Center', path: 'rcos.html', desc: 'Pusat Kendali Enterprise: 7 PT, 51 COA, Kunci Periode Akuntansi, Ops 4 Anak Usaha, 11 Multi-Geofence GPS & HR 259 SDM' },
-  { id: 'investasi', label: 'Investment OS (160 Aset)', path: 'investasi.html', desc: 'IPS Engine, Skrining 160 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi & NAV↔GL PSAK 71' },
+  { id: 'portal', label: 'Portal Kantor AI', path: 'portal.html', desc: 'Portal utama 4 Lantai (42 Ruang · 213 Meja), 14 layar kerja & Pusat Akuntansi Live' },
+  { id: 'rcos', label: 'RCOS v8.8.0 Command Center', path: 'rcos.html', desc: 'Pusat Kendali Enterprise: 7 PT, 51 COA, Kunci Periode Akuntansi, Ops 4 Anak Usaha, 11 Multi-Geofence GPS & HR 183 SDM' },
+  { id: 'investasi', label: 'Investment OS (183 Aset)', path: 'investasi.html', desc: 'IPS Engine, Skrining 183 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi & NAV↔GL PSAK 71' },
   { id: 'pos', label: 'Multi-Outlet POS v8.8.0 (4 Mode)', path: '/pos.html', desc: 'Terminal Kasir Internal Ritel, F&B Meja/Split-Pay, Jasa/Booking, Grosir/B2B + Shift Kasir + Void + Transfer Multi-Gudang' },
   { id: 'parameter', label: 'Pusat Parameter 1-Pintu (12 Tab)', path: 'parameter.html', desc: 'Shared Env Vercel, Konfigurasi Pajak, SUSU 8-Grade, Autopilot, Governance, 7-PT Enterprise, Decision Engine & 7-Layer Brand' },
   { id: 'ekosistem', label: 'Pusat Ekosistem Terpadu', path: 'ekosistem.html', desc: 'Diagnostik Unified Gateway, 3-Project Fleet Vercel, 171/171 FORCE RLS & Matriks 14 Konektor' },
@@ -138,7 +138,7 @@ window.__KAI_UNIFIED_MODULES__ = [
 window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
   appVersion: 'v2026.12.01-v880-full-integrated',
   appName: 'Portal Kantor AI — Holding Investasi GIO910 (RCOS v8.8.0 Unified Ecosystem)',
-  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.8.0 Unified Ecosystem', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', desc: 'Tur operasional Kantor AI 4 Lantai, RCOS v8.8.0, Investment OS 160 Aset, Multi-Outlet POS, PT Gerai Store & Parameter 1-Pintu 12 Tab.' }],
+  youtubeVideos: [{ title: 'Panduan Portal Kantor AI & RCOS v8.8.0 Unified Ecosystem', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ', desc: 'Tur operasional Kantor AI 4 Lantai, RCOS v8.8.0, Investment OS 183 Aset, Multi-Outlet POS, PT Gerai Store & Parameter 1-Pintu 12 Tab.' }],
   installers: {
     android: { label: 'Android (APK / PWA)', note: 'Install langsung via Chrome -> Tambahkan ke Layar Utama (PWA Offline v8.8.0)' },
     ios: { label: 'iOS / iPadOS (PWA)', note: 'Safari -> Bagikan -> Tambah ke Layar Utama' },
