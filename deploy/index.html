@@ -1034,6 +1034,27 @@ table, pre, code {
 <meta name="gio-release" content="gio-group-49"></head>
   <body>
 
+<!-- GIO910 SHELL IFRAME: semua halaman ekosistem terbuka di dalam navbar -->
+<style>
+#gio-shell{position:fixed;inset:0;z-index:99985;background:#0b1220;display:none;flex-direction:column;padding-top:58px}
+#gio-shell.on{display:flex}
+.gs-bar{display:flex;align-items:center;gap:10px;padding:7px 14px;background:#0c1526;border-bottom:1px solid rgba(56,189,248,.25);flex-wrap:wrap}
+.gs-back{font:inherit;font-size:12.5px;font-weight:700;color:#0b1220;background:linear-gradient(135deg,#38bdf8,#818cf8);border:0;border-radius:8px;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.gs-back:hover{filter:brightness(1.12)}
+.gs-title{font-size:13px;font-weight:700;color:#e6eefc;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.gs-ext{font-size:12px;color:#7dd3fc;text-decoration:none;border:1px solid rgba(56,189,248,.35);border-radius:8px;padding:5px 10px;white-space:nowrap}
+.gs-ext:hover{background:rgba(56,189,248,.12)}
+.gs-stage{position:relative;flex:1;min-height:0}
+#gio-shell-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b1220;display:block}
+.gs-spin{position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(56,189,248,.25);border-top-color:#38bdf8;animation:gspin .8s linear infinite;z-index:1}
+#gio-shell.loaded .gs-spin{display:none}
+@keyframes gspin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.gs-back{padding:6px 9px;font-size:11.5px}.gs-ext{display:none}}
+</style>
+<div id="gio-shell" aria-hidden="true">
+  <div class="gs-bar"><button type="button" class="gs-back">← Kembali</button><span class="gs-title">Memuat…</span><a class="gs-ext" href="#" target="_blank" rel="noopener" hidden>↗ Tab baru</a></div>
+  <div class="gs-stage"><div class="gs-spin"></div><iframe id="gio-shell-frame" title="Halaman Ekosistem GIO910"></iframe></div>
+</div>
 <!-- GIO910 UNIFIED ECOSYSTEM NAVBAR: Holding + Gerai + Pusat Kendali -->
 <style>
 #gio-unified-nav{position:sticky;top:0;z-index:99990;background:rgba(9,14,28,.96);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(56,189,248,.22);font-family:system-ui,-apple-system,sans-serif;font-size:12px;color:#e6eefc;line-height:1.4}
@@ -1083,7 +1104,7 @@ table, pre, code {
   <span class="gun-sep"></span>
   <a class="gun-quick" href="/index.html#kantor">🏢 Kantor AI</a>
   <div class="gun-groups">
-    <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🏢 Ekosistem Holding <i>▾</i></button><div class="gun-panel gun-p4"><div class="gun-sec"><h5>Portal</h5><a href="/index.html">🏠 Portal Utama</a><a href="/go/">🗺️ Peta Layanan</a></div><div class="gun-sec"><h5>Kantor AI</h5><a href="/pages/ringkas.html">📊 Ringkasan</a><a href="/pages/tugas.html">✅ Pembagian Tugas</a><a href="/pages/org.html">🏢 Organisasi</a><a href="/pages/inv.html">📈 Struktur Investasi</a><a href="/pages/aset.html">🗂️ Katalog Aset</a><a href="/pages/dokumen.html">📄 Dokumen &amp; Arsip</a><a href="/pages/alur.html">🔄 Alur Kerja</a><a href="/pages/vendor.html">🧾 Vendor &amp; Biaya</a><a href="/pages/unduh.html">⬇️ Unduh</a></div><div class="gun-sec"><h5>Perusahaan</h5><a class="gio-private-nav" href="/ekosistem.html" style="display:none">🌐 Pusat Ekosistem</a><a class="gio-private-nav" href="/organisasi.html" style="display:none">👥 Organisasi 183</a><a class="gio-private-nav" href="/rcos.html" style="display:none">🧭 RCOS Center</a><a class="gio-private-nav" href="/investasi.html" style="display:none">📈 Investasi</a><a class="gio-private-nav" href="/pos.html" style="display:none">🧾 Multi-POS</a><a href="/karir.html">💼 Karir &amp; Rekrutmen</a><a href="/parameter.html">⚙️ Pusat Parameter</a><a href="/info.html">ℹ️ Info</a></div><div class="gun-sec"><h5>Alat & Layanan</h5><a href="/analisa.html">🧪 Analisa Pribadi</a><a href="/pages-unduh.html">📱 Unduh Aplikasi</a><a href="/copy-hub.html">🌐 Investasi Website</a><a href="/dao-full-console.html">🏛️ Konsol DAO</a><a href="/seo-widget.html">🔍 Widget SEO</a><a href="/edit.html">✏️ Mode Edit</a><a href="/layar.html">🖥️ Pemutar Layar</a></div></div></div>
+    <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🏢 Ekosistem Holding <i>▾</i></button><div class="gun-panel gun-p4"><div class="gun-sec"><h5>Portal</h5><a href="/index.html">🏠 Portal Utama</a><a href="/go/">🗺️ Peta Layanan</a></div><div class="gun-sec"><h5>Kantor AI</h5><a href="/index.html#ringkas">📊 Ringkasan</a><a href="/index.html#tugas">✅ Pembagian Tugas</a><a href="/index.html#org">🏢 Organisasi</a><a href="/index.html#inv">📈 Struktur Investasi</a><a href="/index.html#aset">🗂️ Katalog Aset</a><a href="/index.html#dokumen">📄 Dokumen &amp; Arsip</a><a href="/index.html#alur">🔄 Alur Kerja</a><a href="/index.html#vendor">🧾 Vendor &amp; Biaya</a><a href="/index.html#unduh">⬇️ Unduh</a></div><div class="gun-sec"><h5>Perusahaan</h5><a class="gio-private-nav" href="/ekosistem.html" style="display:none">🌐 Pusat Ekosistem</a><a class="gio-private-nav" href="/organisasi.html" style="display:none">👥 Organisasi 183</a><a class="gio-private-nav" href="/rcos.html" style="display:none">🧭 RCOS Center</a><a class="gio-private-nav" href="/investasi.html" style="display:none">📈 Investasi</a><a class="gio-private-nav" href="/pos.html" style="display:none">🧾 Multi-POS</a><a href="/karir.html">💼 Karir &amp; Rekrutmen</a><a href="/parameter.html">⚙️ Pusat Parameter</a><a href="/info.html">ℹ️ Info</a></div><div class="gun-sec"><h5>Alat & Layanan</h5><a href="/analisa.html">🧪 Analisa Pribadi</a><a href="/pages-unduh.html">📱 Unduh Aplikasi</a><a href="/copy-hub.html">🌐 Investasi Website</a><a href="/dao-full-console.html">🏛️ Konsol DAO</a><a href="/seo-widget.html">🔍 Widget SEO</a><a href="/edit.html">✏️ Mode Edit</a><a href="/layar.html">🖥️ Pemutar Layar</a></div></div></div>
     <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🛍️ Ekosistem Gerai <i>▾</i></button><div class="gun-panel gun-p3"><div class="gun-sec"><h5>Toko</h5><a href="/gerai.html">🛍️ Beranda Gerai</a><a href="/gerai.html#store">🛒 Katalog &amp; Belanja</a><a href="/gerai.html#vending">🤖 Vending &amp; PUDO</a><a href="/gerai.html#membership">⭐ Membership</a><a href="/gerai.html#affiliate">🤝 Affiliate</a><a href="/gerai.html#orders">📦 Pesanan</a></div><div class="gun-sec"><h5>Halaman Gerai</h5><a href="/Menu-Kasir-GIO910.html">🧾 Menu Kasir</a><a href="/Gerai-GIO910.html">📘 Info E-book</a><a href="/lelang.html">🔨 Lelang Online</a><a href="/lokal.html">📍 Di Sekitar Anda</a><a href="/iklan.html">📢 Jaringan Iklan</a><a href="/zoom.html">🎥 Jasa Zoom</a><a href="/vending.html">🥤 Vending</a><a href="/kit-cetak.html">🖨️ Kit Cetak</a><a href="/kit-cetak-layanan.html">🔠 Kit Cetak &amp; QR</a><a href="/member-buku.html">📖 Member Buku</a></div><div class="gun-sec"><h5>Terhubung</h5><a href="/karir.html">💼 Karir</a><a class="gun-ext" href="https://wa.me/6285195516910" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gun-ext" href="https://gio910gerai.wordpress.com/" target="_blank" rel="noopener">📰 WordPress</a></div></div></div>
     <a class="gun-link gio-private-nav" href="/kendali.html" style="display:none">⚙️ Pusat Kendali</a>
   </div>
@@ -1100,6 +1121,7 @@ table, pre, code {
 </div>
 <script>(function(){
 var nav=document.getElementById('gio-unified-nav');if(!nav)return;
+if(window.top!==window.self){nav.style.display='none';var shF=document.getElementById('gio-shell');if(shF)shF.style.display='none';return;}
 var groups=[].slice.call(nav.querySelectorAll('.gun-group'));
 function closeAll(except){for(var i=0;i<groups.length;i++){var g=groups[i];if(g===except)continue;g.classList.remove('open');var b=g.querySelector('.gun-btn');if(b)b.setAttribute('aria-expanded','false');}}
 for(var i=0;i<groups.length;i++){(function(g){
@@ -1111,13 +1133,54 @@ g.addEventListener('mouseleave',function(){if(window.matchMedia&&window.matchMed
 document.addEventListener('click',function(){closeAll();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 try{var p=location.pathname||'/';if(p==='/'||p==='')p='/index.html';var as=nav.querySelectorAll('a[href]');for(var j=0;j<as.length;j++){var h=as[j].getAttribute('href')||'';if(h.charAt(0)!=='/'||h.indexOf('#')>-1)continue;if(h.split('?')[0]===p)as[j].classList.add('gun-active');}}catch(e){}
+var shell=document.getElementById('gio-shell');
+var frame=document.getElementById('gio-shell-frame');
+if(shell&&frame){
+var titleEl=shell.querySelector('.gs-title'),extEl=shell.querySelector('.gs-ext'),backBtn=shell.querySelector('.gs-back');
+var savedOverflow='',locked=false,lastUrl='';
+function gsOpen(url){
+shell.style.paddingTop=(nav.offsetHeight||58)+'px';
+shell.classList.add('on');shell.classList.remove('loaded');shell.setAttribute('aria-hidden','false');
+titleEl.textContent='Memuat\u2026';extEl.href=url;extEl.hidden=false;
+if(!locked){savedOverflow=document.body.style.overflow;document.body.style.overflow='hidden';locked=true;}
+lastUrl=url;frame.src=url;}
+function gsClose(){
+shell.classList.remove('on','loaded');shell.setAttribute('aria-hidden','true');
+frame.src='about:blank';
+if(locked){document.body.style.overflow=savedOverflow;locked=false;}}
+backBtn.addEventListener('click',gsClose);
+frame.addEventListener('load',function(){
+shell.classList.add('loaded');
+try{var t=frame.contentDocument&&frame.contentDocument.title;if(t)titleEl.textContent=t.slice(0,90);}catch(e){}
+try{
+var m=lastUrl.match(/^\/index\.html#(kantor|ringkas|org|tugas|inv|aset|dokumen|alur|vendor|unduh)$/);
+if(m&&frame.contentWindow&&typeof frame.contentWindow.__kaiNavigateTo==='function'){
+frame.contentWindow.__kaiNavigateTo(m[1]);
+var hub=frame.contentDocument.getElementById('kai-unified-hub');
+if(hub)hub.scrollIntoView();}
+}catch(e){}
+});
+window.addEventListener('resize',function(){if(shell.classList.contains('on'))shell.style.paddingTop=(nav.offsetHeight||58)+'px';});
+nav.addEventListener('click',function(e){
+var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+if(!a||!nav.contains(a))return;
+var href=a.getAttribute('href')||'';
+if(!href||href.charAt(0)!=='/'||a.target==='_blank')return;
+var path=href.split('#')[0].split('?')[0]||'/';
+var cur=location.pathname||'/';if(cur==='/')cur='/index.html';
+if(path===cur){
+var hi=href.indexOf('#');
+if(hi>-1){if(shell.classList.contains('on')){e.preventDefault();gsClose();location.hash=href.slice(hi+1);}return;}
+e.preventDefault();if(shell.classList.contains('on'))gsClose();return;}
+e.preventDefault();gsOpen(href);});
+}
 })();</script>
 </div>
 
 <!-- Visual layanan dari aset asli GIO910; gambar ilustrasi, bukan foto produk -->
 <section aria-label="Jelajahi layanan GIO910" style="max-width:1240px;margin:14px auto;padding:0 12px;font-family:system-ui,sans-serif;">
   <div style="display:flex;gap:10px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x proximity;">
-    <a href="/pages/aset.html" style="position:relative;flex:1 0 230px;height:112px;overflow:hidden;border-radius:12px;border:1px solid #30506a;color:white;text-decoration:none;scroll-snap-align:start;background:#0b1220;">
+    <a href="/index.html#aset" style="position:relative;flex:1 0 230px;height:112px;overflow:hidden;border-radius:12px;border:1px solid #30506a;color:white;text-decoration:none;scroll-snap-align:start;background:#0b1220;">
       <img src="/assets/hero-aset-digital.jpg" alt="Ilustrasi aset digital" width="1080" height="589" style="width:100%;height:100%;object-fit:cover;display:block;">
       <span style="position:absolute;inset:auto 0 0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(4,12,24,.95));font-weight:700;font-size:14px;">Aset digital</span>
     </a>
