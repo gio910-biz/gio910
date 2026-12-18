@@ -200,10 +200,10 @@
         ],
       },
       org: {
-        title: "Notion Directory · Payroll 259 Personel",
-        desc: "Sinkronkan direktori unit kerja & rekap payroll 259 personel.",
+        title: "Notion Directory · Payroll 183 Personel",
+        desc: "Sinkronkan direktori unit kerja & rekap payroll 183 personel.",
         buttons: [
-          { label: "Ekspor Payroll 259 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
+          { label: "Ekspor Payroll 183 → Sheets", cls: "prim", slug: "google_sheets", action: "sync_ledger", payload: { module: "payroll" } },
           { label: "Catat Pembaruan ke Notion", cls: "", promptTitle: "Judul Pembaruan Organisasi:", slug: "notion", action: "add_entry" },
         ],
       },
@@ -530,7 +530,7 @@
           <div class="gch-kpis" style="margin-bottom:0">
             <div class="gch-kpi"><small>Pendapatan 2026-11</small><strong>${rp(dk.pendapatanOperasional)}</strong></div>
             <div class="gch-kpi"><small>Ekuitas / Surplus 3101</small><strong style="color:#34d399">${rp(dk.ekuitas3101)}</strong></div>
-            <div class="gch-kpi"><small>Payroll · e-Faktur · DAO</small><strong>${dk.payrollCount || 259} · ${dk.fakturCount || 7} · ${dk.daoProposals || 2}</strong></div>
+            <div class="gch-kpi"><small>Payroll · e-Faktur · DAO</small><strong>${dk.payrollCount || 183} · ${dk.fakturCount || 7} · ${dk.daoProposals || 2}</strong></div>
             <div class="gch-kpi"><small>Rantai Audit SHA-256</small><strong style="color:#6ee7b7">${dk.auditRows || 0} baris (putus: ${dk.auditBroken || 0})</strong></div>
           </div>
         </div>
@@ -542,7 +542,7 @@
               <select id="gch-sh-mod" class="gch-sel">
                 <option value="gl">Google Sheets: Neraca Saldo &amp; Closing 3101</option>
                 <option value="pajak">Google Sheets: PPN &amp; e-Faktur</option>
-                <option value="payroll">Google Sheets: Payroll 259 Personel</option>
+                <option value="payroll">Google Sheets: Payroll 183 Personel</option>
                 <option value="deposits">Google Sheets: Deposit Tenant 2101</option>
                 <option value="po">Google Sheets: Procurement PO Vendor</option>
                 <option value="copyhub">Google Sheets: Transaksi Copy Hub MEMBER30</option>

@@ -229,7 +229,7 @@ function buildLayoutV43(backendJs) {
   });
 
   const floors = [
-    { nama: `Semua Divisi · ${mRooms.length} Ruang (213 Meja)`, sub: "24 Divisi Investasi & Pendukung + 3 Unit Ops Gedung + Direksi + Audit + 6 Ruang AI (183 SDM + 18 AI)", cols: mw, rows: md, rooms: mRooms, furn: mFurn, meet: [{ x: mRooms[13].x + 2.5, y: mRooms[13].y + 3.3 }, { x: mRooms[29].x + 2.5, y: mRooms[29].y + 3.3 }], pantry: [{ x: mRooms[15].x + 2.0, y: mRooms[15].y + 2.2 }] },
+    { nama: `Semua Divisi · ${mRooms.length} Ruang (213 Meja)`, sub: "29 unit kerja (7 unit usaha + 10 SM + 12 fungsi) + 6 Ruang AI (183 SDM + 30 AI)", cols: mw, rows: md, rooms: mRooms, furn: mFurn, meet: [{ x: mRooms[13].x + 2.5, y: mRooms[13].y + 3.3 }, { x: mRooms[29].x + 2.5, y: mRooms[29].y + 3.3 }], pantry: [{ x: mRooms[15].x + 2.0, y: mRooms[15].y + 2.2 }] },
     { nama: "Lantai 1 — 12 Divisi Investasi (82 Meja)", sub: "D1–D12 (75 FTE + 7 Freelancer) + Direksi + Rapat IC + Lobby", cols: f1.totalW, rows: f1.totalD, rooms: f1.rooms, furn: f1.furn, meet: [{ x: f1.rooms[13].x + 2.5, y: f1.rooms[13].y + 3.3 }], pantry: [{ x: f1.rooms[15].x + 2.0, y: f1.rooms[15].y + 2.2 }] },
     { nama: "Lantai 2 — 12 Divisi Pendukung & Audit (88 Meja)", sub: "S1–S12 (81 FTE + 5 Freelancer) + Audit & Eksternal (2)", cols: f2.totalW, rows: f2.totalD, rooms: f2.rooms, furn: f2.furn, meet: [{ x: f2.rooms[13].x + 2.5, y: f2.rooms[13].y + 3.3 }], pantry: [{ x: f2.rooms[15].x + 1.5, y: f2.rooms[15].y + 2.2 }] },
     { nama: "Lantai 3 — 3 Unit Ops Gedung & Alih Daya (89 Meja)", sub: "OPS1 Kantor AI (30) + OPS2 PT Properti (30) + OPS3 PT Aset Produktif & Agri (29)", cols: f3.totalW, rows: f3.totalD, rooms: f3.rooms, furn: f3.furn },

@@ -34,7 +34,7 @@
       <div class="kfin-tabs" id="kfin-tabs">
         <button class="kfin-tab is-active" data-tab="gl">1 \xB7 Closing 3101 &amp; COA</button>
         <button class="kfin-tab" data-tab="pajak">2 \xB7 PPN &amp; e-Faktur</button>
-        <button class="kfin-tab" data-tab="payroll">3 \xB7 Payroll 259</button>
+        <button class="kfin-tab" data-tab="payroll">3 \xB7 Payroll 183</button>
         <button class="kfin-tab" data-tab="deposit">4 \xB7 Deposit 2101 &amp; Rekon</button>
         <button class="kfin-tab" data-tab="po">5 \xB7 Procurement PO</button>
         <button class="kfin-tab" data-tab="audit">6 \xB7 Audit, RBAC &amp; CopyHub</button>
@@ -45,7 +45,7 @@
   `,document.body.appendChild(p);let k="gl";function w(s){s.innerHTML=`
       <div style="max-width:460px;margin:20px auto;background:#131f36;border:1px solid #22365c;border-radius:12px;padding:18px">
         <strong style="color:#7dd3fc;font-size:15px">Masuk Sesi Supabase Diperlukan</strong>
-        <p style="color:#9fb0d0;font-size:12.5px">Data keuangan 3101, e-Faktur, Payroll 259, dan Audit RBAC dilindungi sesi Postgres. Masuk di Portal utama atau gunakan ID/OTP cepat di bawah:</p>
+        <p style="color:#9fb0d0;font-size:12.5px">Data keuangan 3101, e-Faktur, Payroll 183, dan Audit RBAC dilindungi sesi Postgres. Masuk di Portal utama atau gunakan ID/OTP cepat di bawah:</p>
         <div style="display:grid;gap:8px;margin-top:10px">
           <input id="kfin-q-id" class="kfin-inp" placeholder="ID / Email (mis. OWN1, M5, D1-02, M8)" value="OWN1" />
           <div style="display:flex;gap:8px">
@@ -130,7 +130,7 @@ Kurang Bayar: ${d(a.pajak.ppnKurangBayar)}`}},n);e.style.color="#6ee7b7",e.inner
           <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap">
             <span style="color:#9fb0d0;font-size:12px">${a.restricted?"Mode Staf: hanya menampilkan slip milik Anda.":"Menampilkan "+(a.rows||[]).length+" baris payroll periode 2026-11."}</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button id="pay-sheets-btn" class="kfin-btn" type="button">\u{1F4CA} Ekspor 259 Payroll \u2192 Sheets + CSV</button>
+              <button id="pay-sheets-btn" class="kfin-btn" type="button">\u{1F4CA} Ekspor 183 Payroll \u2192 Sheets + CSV</button>
               <button id="pay-appr-btn" class="kfin-btn prim" type="button">Approve / Finalisasi Payroll Batch</button>
             </div>
           </div>
@@ -187,7 +187,7 @@ Kurang Bayar: ${d(a.pajak.ppnKurangBayar)}`}},n);e.style.color="#6ee7b7",e.inner
           </tbody></table>
         `,document.getElementById("aud-copyhub-sheets").onclick=()=>m("copyhub",document.getElementById("aud-sync-msg"),n),document.getElementById("aud-drive-bkp").onclick=async()=>{const t=document.getElementById("aud-sync-msg");t.style.color="#93c5fd",t.textContent="Menyimpan snapshot Postgres + Google Drive Hub\u2026";try{const r=await c("POST","/api/workspace",{op:"backup.toDrive",payload:{}},n);t.style.color="#6ee7b7",t.innerHTML=`\u2713 Tersimpan (${o(r.data?.name||"Snapshot")}) <a href="${o(r.data?.driveUrl||"#")}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;font-weight:700">Buka Drive \u2197</a>`}catch(r){t.style.color="#fca5a5",t.textContent=r.message}}}else s==="ai"&&(l.innerHTML=`
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-            <input id="kai-ai-prompt" class="kfin-inp" style="flex:1;min-width:240px" value="Ringkas status closing 3101, PPN kurang bayar, payroll 259, dan rekonsiliasi bank" />
+            <input id="kai-ai-prompt" class="kfin-inp" style="flex:1;min-width:240px" value="Ringkas status closing 3101, PPN kurang bayar, payroll 183, dan rekonsiliasi bank" />
             <button id="kai-ai-run" class="kfin-btn prim" type="button">Tanya Analis Live Postgres</button>
           </div>
           <pre id="kai-ai-out" style="white-space:pre-wrap;background:#09111f;border:1px solid #22365c;border-radius:10px;padding:12px;color:#dbeafe;font:12.5px/1.6 ui-monospace,monospace">Klik tombol untuk menjalankan analisis langsung dari Postgres\u2026</pre>

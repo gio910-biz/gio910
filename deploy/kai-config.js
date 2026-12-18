@@ -36,7 +36,7 @@ window.__KAI_RCOS_FLAGS__ = {
   entitiesCount: 7,
   coaCount: 51,
   assetsUniverseCount: 160,
-  headcountProvisioned: 259,
+  headcountProvisioned: 183,
   divisionsQuotaTracked: 25,
   geofencePointsCount: 11,
   rlsCoveragePct: 100,
