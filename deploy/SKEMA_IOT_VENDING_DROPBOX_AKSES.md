@@ -111,7 +111,7 @@ CREATE TABLE iot_devices (
 CREATE TABLE iot_door_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     device_id VARCHAR(32) REFERENCES iot_devices(id),
-    user_id VARCHAR(20), -- 'DIR1', 'KOM1', 'AG-01', dll.
+    user_id VARCHAR(20), -- 'CLEVEL1', 'KOM1', 'AG-01', dll.
     auth_method VARCHAR(20) NOT NULL, -- 'rfid_card', 'biometric_face', 'mobile_app', 'emergency_pin'
     access_status VARCHAR(20) NOT NULL, -- 'GRANTED', 'DENIED', 'FORCED_OPEN'
     reason VARCHAR(100),
