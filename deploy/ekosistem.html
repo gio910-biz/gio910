@@ -273,7 +273,7 @@ table, pre, code {
         <table>
           <thead><tr><th>Proyek</th><th>Peran</th><th>URL Produksi</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td><code>gio910-portal-cermin</code></td><td>Holding Primary + RCOS</td><td><a style="color:#7dd3fc" href="/rcos.html" target="_blank" rel="noopener">gio910-biz.vercel.app/rcos.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910-portal-cermin-xi</code></td><td>Holding Primary + RCOS</td><td><a style="color:#7dd3fc" href="/rcos.html" target="_blank" rel="noopener">gio910-biz.vercel.app/rcos.html</a></td><td><span class="pill info">Tautan</span></td></tr>
             <tr><td><code>gio910-pusat-kendali</code></td><td>Pusat Kendali HA &amp; BCP (83 Rantai)</td><td><a style="color:#7dd3fc" href="/kendali.html" target="_blank" rel="noopener">gio910-biz.vercel.app/kendali.html</a></td><td><span class="pill info">Tautan</span></td></tr>
             <tr><td><code>gio910gerai</code></td><td>PT Gerai Storefront &amp; POS</td><td><a style="color:#7dd3fc" href="/gerai.html" target="_blank" rel="noopener">gio910-biz.vercel.app/gerai.html</a></td><td><span class="pill info">Tautan</span></td></tr>
             <tr><td><code>gio910-biz.vercel.app</code></td><td>Custom Domain</td><td><code>A 216.198.79.1</code> / <code>CNAME vercel-dns-017</code></td><td><span class="pill warn">DNS Citrahost</span></td></tr>
@@ -319,7 +319,7 @@ table, pre, code {
     async function loadTelemetry(){const tb=document.getElementById('conn-tbody');try{let r=await fetch('/api/ops/public/scorecard',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();let j=await r.json();if(!Array.isArray(j.connectors)||!j.connectors.length)throw Error();tb.replaceChildren();for(const x of j.connectors){let tr=tb.insertRow();for(let v of [x.name,x.category,x.arena_status,x.runtime_mode,x.summary])tr.insertCell().textContent=v??'—'}}catch{tb.innerHTML='<tr><td colspan="5">Rincian konektor tidak tersedia untuk sesi ini.</td></tr>'}}
     (function setupCrossDomainSso(){
       const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-      const GIO_HOSTS=new Set(["gio910-portal-cermin.vercel.app","salimslametin.vercel.app","gio910.vercel.app","gio910gerai.vercel.app","gio910-biz.vercel.app","www.gio910-biz.vercel.app","gio910-biz.vercel.app/kendali.html"]);
+      const GIO_HOSTS=new Set(["gio910-portal-cermin-xi.vercel.app","salimslametin.vercel.app","gio910.vercel.app","gio910gerai.vercel.app","gio910-biz.vercel.app","www.gio910-biz.vercel.app","gio910-biz.vercel.app/kendali.html"]);
       function getTok(){
         try{const h=JSON.parse(sessionStorage.getItem("hi_session_v1")||"null");if(h&&h.token&&UUID_RE.test(h.token))return h.token;}catch(_){}
         try{const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");const k=Object.keys(m);if(k.length&&UUID_RE.test(k[k.length-1]))return k[k.length-1];}catch(_){}
