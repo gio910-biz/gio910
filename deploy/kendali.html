@@ -453,8 +453,11 @@ table {
 .gun-quick{font-size:11px;padding:4px 7px}
 .gun-sec a{white-space:normal}
 }
+.gun-backdrop{position:fixed;inset:0;z-index:-1;background:rgba(3,7,15,.55);opacity:0;pointer-events:none;transition:opacity .16s ease}
+.gun-backdrop.on{opacity:1;pointer-events:auto}
 </style>
 <div id="gio-unified-nav" role="navigation" aria-label="Navigasi Ekosistem GIO910">
+<div class="gun-backdrop" aria-hidden="true"></div>
 <div class="gun-inner">
   <a class="gun-brand" href="/index.html"><img src="/assets/identitas/1_20261216_053537_0000.png" alt="Lambang GIO910" width="30" height="30"><b>GIO910</b><span class="gun-ctx">PUSAT KENDALI</span></a>
   <span class="gun-sep"></span>
@@ -470,13 +473,16 @@ table {
 var nav=document.getElementById('gio-unified-nav');if(!nav)return;
 if(window.top!==window.self){nav.style.display='none';var shF=document.getElementById('gio-shell');if(shF)shF.style.display='none';return;}
 var groups=[].slice.call(nav.querySelectorAll('.gun-group'));
-function closeAll(except){for(var i=0;i<groups.length;i++){var g=groups[i];if(g===except)continue;g.classList.remove('open');var b=g.querySelector('.gun-btn');if(b)b.setAttribute('aria-expanded','false');}}
+var bd=nav.querySelector('.gun-backdrop');
+function syncBd(){if(!bd)return;var any=false;for(var i=0;i<groups.length;i++){if(groups[i].classList.contains('open')){any=true;break;}}bd.classList.toggle('on',any);}
+function closeAll(except){for(var i=0;i<groups.length;i++){var g=groups[i];if(g===except)continue;g.classList.remove('open');var b=g.querySelector('.gun-btn');if(b)b.setAttribute('aria-expanded','false');}syncBd();}
 for(var i=0;i<groups.length;i++){(function(g){
 var btn=g.querySelector('.gun-btn');if(!btn)return;
-btn.addEventListener('click',function(e){e.stopPropagation();var open=g.classList.contains('open');closeAll();if(!open){g.classList.add('open');btn.setAttribute('aria-expanded','true');}});
-g.addEventListener('mouseenter',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){closeAll(g);g.classList.add('open');btn.setAttribute('aria-expanded','true');}});
-g.addEventListener('mouseleave',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){g.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
+btn.addEventListener('click',function(e){e.stopPropagation();var open=g.classList.contains('open');closeAll();if(!open){g.classList.add('open');btn.setAttribute('aria-expanded','true');}syncBd();});
+g.addEventListener('mouseenter',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){closeAll(g);g.classList.add('open');btn.setAttribute('aria-expanded','true');syncBd();}});
+g.addEventListener('mouseleave',function(){if(window.matchMedia&&window.matchMedia('(hover:hover) and (min-width:901px)').matches){g.classList.remove('open');btn.setAttribute('aria-expanded','false');syncBd();}});
 })(groups[i]);}
+if(bd)bd.addEventListener('click',function(){closeAll();});
 document.addEventListener('click',function(){closeAll();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll();});
 try{var p=location.pathname||'/';if(p==='/'||p==='')p='/index.html';var as=nav.querySelectorAll('a[href]');for(var j=0;j<as.length;j++){var h=as[j].getAttribute('href')||'';if(h.charAt(0)!=='/'||h.indexOf('#')>-1)continue;if(h.split('?')[0]===p)as[j].classList.add('gun-active');}}catch(e){}
