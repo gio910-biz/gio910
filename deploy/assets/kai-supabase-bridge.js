@@ -501,7 +501,7 @@
         const payload = (p && (p.sig || p.card || p.kode)) ? p : { card: p };
         const res = await apiFetch("POST", "/api/auth/login-file", payload);
         if (res && res.token && UUID_RE.test(res.token)) {
-          const profile = res.user || { ID: "OWN1", Nama: "Pemilik Utama", Tier: "Pemilik" };
+          const profile = res.user || { ID: "OWN1", Nama: "Slamet Sugiono", Tier: "Pemilik" };
           saveSupaSession(res.token, profile);
           setModeNote("Supabase Live Postgres (Kartu Akses)");
           return { token: res.token, user: profile, authMethod: res.authMethod || "supabase-card" };

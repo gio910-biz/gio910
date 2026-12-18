@@ -27,7 +27,7 @@ const UNIT_META = {
   D10: ["D10 · Koleksi & Gaya Hidup", "#ea580c", "carpet"],
   D11: ["D11 · Asuransi & Pensiun", "#e11d48", "carpet"],
   D12: ["D12 · Bisnis Langsung", "#c026d3", "wood"],
-  S1: ["S1 · CIO Office & IC", "#6366f1", "carpet"],
+  S1: ["S1 · CEO Office & IC", "#6366f1", "carpet"],
   S2: ["S2 · Risk & Compliance", "#dc2626", "carpet"],
   S3: ["S3 · Finance & Tax", "#2563eb", "carpet"],
   S4: ["S4 · Ops & Custody", "#1d4ed8", "carpet"],
