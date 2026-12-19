@@ -418,17 +418,11 @@
   }
 
   function mountUi() {
-    if (!document.body || document.getElementById("gio-access-launcher")) return;
+    if (!document.body || document.getElementById("gio-access-drawer-bg")) return;
     try { if (window.self !== window.top) return; } catch (_) {}
     injectCss();
 
-    var launcher = document.createElement("button");
-    launcher.id = "gio-access-launcher";
-    launcher.type = "button";
-    launcher.setAttribute("aria-label", "Pusat Akses Biometrik e-KYC, Absensi & Navigasi GIO910");
-    launcher.onclick = openDrawer;
-    document.body.appendChild(launcher);
-
+    /* GIO21-PILL-HAPUS: bar melayang #gio-access-launcher dihapus (silang user) — Mode Pengunjung Umum & tombol Masuk tetap; drawer via KAI_ACCESS_HUB.openDrawer */
     var bg = document.createElement("div");
     bg.id = "gio-access-drawer-bg";
     bg.innerHTML =
