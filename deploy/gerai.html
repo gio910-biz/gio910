@@ -336,6 +336,9 @@ html body{padding-top:56px}
 #gio-unified-nav .gun-panel{display:grid!important;grid-template-columns:1fr!important}
 #gio-unified-nav .gun-btn i{display:none!important}
 #gio-unified-nav .gun-btn{pointer-events:none!important}
+/*GIO16-NOWRAP*/
+#gio-unified-nav .gun-inner{flex-wrap:nowrap!important}
+#gio-unified-nav .gun-groups{order:0!important}
 /*GIO14-SIDEBAR-END*/</style>
 <div id="gun-mobile-bar"><button class="gm-burger" aria-label="Buka menu" aria-expanded="false">☰</button><a class="gm-brand" href="/index.html">GIO910</a></div>
 <div id="gio-unified-nav" role="navigation" aria-label="Navigasi Ekosistem GIO910">
@@ -345,7 +348,7 @@ html body{padding-top:56px}
   <span class="gun-sep"></span>
   <a class="gun-quick" href="/index.html#kantor">🏢 Kantor AI</a>
   <div class="gun-groups"><a class="gun-link gun-eco-entry" href="/index.html">🏢 Ekosistem Holding</a>
-<div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🛍️ Ekosistem Gerai <i>▾</i></button><div class="gun-panel gun-p3"><div class="gun-sec"><h5>Toko</h5><a href="/gerai.html">🛍️ Beranda Gerai</a><a href="/gerai.html#store">🛒 Katalog &amp; Belanja</a><a href="/gerai.html#vending">🤖 Vending &amp; PUDO</a><a href="/gerai.html#membership">⭐ Membership</a><a href="/gerai.html#affiliate">🤝 Affiliate</a><a href="/gerai.html#orders">📦 Pesanan</a></div><div class="gun-sec"><h5>Halaman Gerai</h5><a href="/Menu-Kasir-GIO910.html">🧾 Menu Kasir</a><a href="/Gerai-GIO910.html">📘 Info E-book</a><a href="/lelang.html">🔨 Lelang Online</a><a href="/lokal.html">📍 Di Sekitar Anda</a><a href="/iklan.html">📢 Jaringan Iklan</a><a href="/zoom.html">🎥 Jasa Zoom</a><a href="/vending.html">🥤 Vending</a><a href="/kit-cetak.html">🖨️ Kit Cetak</a><a href="/kit-cetak-layanan.html">🔠 Kit Cetak &amp; QR</a><a href="/member-buku.html">📖 Member Buku</a></div><div class="gun-sec"><h5>Terhubung</h5><a class="gun-ext" href="https://wa.me/6285195516910" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gun-ext" href="https://gio910gerai.wordpress.com/" target="_blank" rel="noopener">📰 WordPress</a></div></div></div>
+<div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🛍️ Ekosistem Gerai <i>▾</i></button><div class="gun-panel gun-p3"><div class="gun-sec"><h5>Toko</h5><a href="/gerai.html">🛍️ Beranda Gerai</a><a href="/gerai.html#store">🛒 Katalog &amp; Belanja</a><a href="/gerai.html#vending">🤖 Vending &amp; PUDO</a><a href="/gerai.html#membership">⭐ Membership</a><a href="/gerai.html#affiliate">🤝 Affiliate</a><a href="/gerai.html#orders">📦 Pesanan</a></div><div class="gun-sec"><h5>Halaman Gerai</h5><a href="/Menu-Kasir-GIO910.html">🧾 Menu Kasir</a><a href="/Gerai-GIO910.html">📘 Info E-book</a><a href="/lelang.html">🔨 Lelang Online</a><a href="/lokal.html">📍 Di Sekitar Anda</a><a href="/iklan.html">📢 Jaringan Iklan</a><a href="/zoom.html">🎥 Jasa Zoom</a><a href="/vending.html">🥤 Vending</a><a href="/kit-cetak.html">🖨️ Kit Cetak</a><a href="/kit-cetak-layanan.html">🔠 Kit Cetak &amp; QR</a><a href="/member-buku.html">📖 Member Buku</a></div><div class="gun-sec"><h5>Terhubung</h5><a class="gun-ext" href="https://wa.me/6285195516910" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gun-ext" href="https://gio9102.wordpress.com/" target="_blank" rel="noopener">📰 WordPress</a></div></div></div>
 <a class="gun-link gio-private-nav" href="/kendali.html">⚙️ Pusat Kendali</a>
 </div>
 <div class="gun-right"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -411,7 +414,7 @@ e.preventDefault();gsOpen(href);});
 
 
   <div class="wrap">
-    <section id="depan"><div id="direct"><a href="#store" onclick="showKind('bk');return false">Buku cetak</a><a href="#store" onclick="showKind('eb');return false">E-book</a><a href="/Gerai-GIO910.html">Info e-book &amp; pratinjau</a><a href="#store" onclick="showKind('pro');return false">Terminal Pro</a><a href="#store" onclick="showKind('zoom');return false">Jasa Zoom</a><a href="/lelang.html">Lelang HW Limited</a></div></section><div class="hero">
+    <div class="hero">
       <div>
         <h1>Gerai Online GIO910</h1><p>PT Gerai Inovasi Olahan · unit ritel PT GIO910 Holding Investasi. Belanja produk fisik, digital dan jasa. Transfer diperiksa sebelum akses diberikan. Stok mesin dan jam pengambilan mengikuti lokasi.</p>
       </div>
@@ -448,7 +451,7 @@ e.preventDefault();gsOpen(href);});
             <div style="font-size:12px;color:var(--muted)">Artikel dibaca dari WordPress. Untuk harga, stok dan lokasi gunakan katalog serta direktori Gerai.</div>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="btn pri sm" href="https://gio910gerai.wordpress.com/" target="_blank" rel="noopener">🌐 Buka WordPress Gerai ↗</a>
+            <a class="btn pri sm" href="https://gio9102.wordpress.com/" target="_blank" rel="noopener">🌐 Buka WordPress Gerai ↗</a>
             <a class="btn sm" href="/dao/hybrid/dao-hybrid-widget.html">🗳️ Uji Hybrid DAO</a>
             <a class="btn sm" href="/dao/full/dao-full-console.html">⛓️ Uji Full DAO</a>
           </div>
@@ -1073,7 +1076,7 @@ function openSku(){if(initialized)return;initialized=true;loadBasket();const sku
       }
     }
 
-    const WP_GERAI_API = "https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts?per_page=6";
+    const WP_GERAI_API = "https://public-api.wordpress.com/wp/v2/sites/gio9102.wordpress.com/posts?per_page=6";
     let _wpPostsLoaded = false;
     function _stripHtml(s) {
       const d = document.createElement("div");
@@ -1094,9 +1097,9 @@ function openSku(){if(initialized)return;initialized=true;loadBasket();const sku
           title: _stripHtml(p.title && p.title.rendered),
           excerpt: _stripHtml(p.excerpt && p.excerpt.rendered).slice(0, 220),
           content: _stripHtml(p.content && p.content.rendered),
-          author_name: "WordPress · gio910gerai.wordpress.com",
+          author_name: "WordPress · gio9102.wordpress.com",
           published_at: p.date || "",
-          external_url: p.link || "https://gio910gerai.wordpress.com/",
+          external_url: p.link || "https://gio9102.wordpress.com/",
         }));
         const existing = Array.isArray(S.blogs) ? S.blogs.filter((b) => !String(b.id || "").startsWith("wp-")) : [];
         S.blogs = wpMapped.concat(existing);
@@ -1120,7 +1123,7 @@ function openSku(){if(initialized)return;initialized=true;loadBasket();const sku
             <span>${b.external_url ? "Baca / WordPress ↗" : "Baca Selengkapnya →"}</span>
           </div>
         </div>
-      `).join("") || '<div style="color:var(--muted)"><a href="https://gio910gerai.wordpress.com/">Baca artikel langsung di WordPress</a></div>';
+      `).join("") || '<div style="color:var(--muted)"><a href="https://gio9102.wordpress.com/">Baca artikel langsung di WordPress</a></div>';
     }
     function openBlog(idx) {
       const b = S.blogs[idx];
@@ -1142,7 +1145,7 @@ function openSku(){if(initialized)return;initialized=true;loadBasket();const sku
         }
       }
       if (wpBtn) {
-        wpBtn.href = b.external_url || "https://gio910gerai.wordpress.com/";
+        wpBtn.href = b.external_url || "https://gio9102.wordpress.com/";
         wpBtn.textContent = "🌐 Buka di WordPress ↗";
       }
       document.getElementById("blogModal").classList.add("show");

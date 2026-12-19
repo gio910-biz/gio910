@@ -73,7 +73,7 @@ window.__KAI_RCOS_FLAGS__ = {
   careerPortalPath: '/karir.html',
   parameterHubPath: '/parameter.html',
   primaryDomain: '',
-  fleetDomains: ['', 'https://gio910-portal-cermin-xi.vercel.app', 'https://gio910.vercel.app', 'https://gio910gerai.vercel.app'],
+  fleetDomains: ['', 'https://gio910-portal-cermin.vercel.app', 'https://gio910.vercel.app', 'https://gio910gerai.vercel.app'],
   wordpressSites: {
     gerai: 'https://gio910gerai.wordpress.com',
     restApiGerai: 'https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts'
@@ -178,6 +178,7 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
     var p = (location.pathname || '/').toLowerCase();
     if (/\/pos\.html$|\/dao\/(hybrid|full)\//.test(p)) return;
     function mountDaoBar() {
+      if (document.getElementById('gio-unified-nav')) return;
       if (!document.body || document.getElementById('gioDaoV851TopBar')) return;
       var bar = document.createElement('div');
       bar.id = 'gioDaoV851TopBar';

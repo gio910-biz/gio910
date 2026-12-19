@@ -178,6 +178,7 @@ window.__KAI_MEDIA_CONFIG__ = window.__KAI_MEDIA_CONFIG__ || {
     var p = (location.pathname || '/').toLowerCase();
     if (/\/pos\.html$|\/dao\/(hybrid|full)\//.test(p)) return;
     function mountDaoBar() {
+      if (document.getElementById('gio-unified-nav')) return;
       if (!document.body || document.getElementById('gioDaoV851TopBar')) return;
       var bar = document.createElement('div');
       bar.id = 'gioDaoV851TopBar';
