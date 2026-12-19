@@ -351,7 +351,7 @@ html body{padding-top:56px}
   <a class="gun-quick" href="/index.html#kantor">🏢 Kantor AI</a>
   <div class="gun-groups"><a class="gun-link gun-eco-entry" href="/index.html">🏢 Ekosistem Holding</a>
 <div class="gun-group"><button type="button" class="gun-btn" aria-expanded="false" aria-haspopup="true">🛍️ Ekosistem Gerai <i>▾</i></button><div class="gun-panel gun-p3"><div class="gun-sec"><h5>Toko</h5><a href="/gerai.html">🛍️ Beranda Gerai</a><a href="/gerai.html#store">🛒 Katalog &amp; Belanja</a><a href="/gerai.html#vending">🤖 Vending &amp; PUDO</a><a href="/gerai.html#membership">⭐ Membership</a><a href="/gerai.html#affiliate">🤝 Affiliate</a><a href="/gerai.html#orders">📦 Pesanan</a></div><div class="gun-sec"><h5>Halaman Gerai</h5><a href="/Menu-Kasir-GIO910.html">🧾 Menu Kasir</a><a href="/Gerai-GIO910.html">📘 Info E-book</a><a href="/lelang.html">🔨 Lelang Online</a><a href="/lokal.html">📍 Di Sekitar Anda</a><a href="/iklan.html">📢 Jaringan Iklan</a><a href="/zoom.html">🎥 Jasa Zoom</a><a href="/vending.html">🥤 Vending</a><a href="/kit-cetak.html">🖨️ Kit Cetak</a><a href="/kit-cetak-layanan.html">🔠 Kit Cetak &amp; QR</a><a href="/member-buku.html">📖 Member Buku</a></div><div class="gun-sec"><h5>Terhubung</h5><a class="gun-ext" href="https://wa.me/6285195516910" target="_blank" rel="noopener">💬 WhatsApp</a><a class="gun-ext" href="https://gio9102.wordpress.com/" target="_blank" rel="noopener">📰 WordPress</a></div></div></div>
-<a class="gun-link gio-private-nav" href="/kendali.html">⚙️ Pusat Kendali</a>
+<a class="gun-link gio-private-nav" href="/kendali.html" style="display:none">⚙️ Pusat Kendali</a>
 </div>
 <div class="gun-right"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span id="refBadge" class="badge vio hidden"></span>
@@ -2138,6 +2138,84 @@ by('refresh').onclick=load35;load35();setInterval(()=>{let pos=JSON.stringify(lo
 })();</script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
 <script src="/assets/gio-edit.js" defer></script>
+<script>
+(function(){
+  function updateTopbarAuth(){
+    var isAuthed = false;
+    try {
+      if (window.KAI_UNIFIED_AUTH && window.KAI_UNIFIED_AUTH.isAuthenticated && window.KAI_UNIFIED_AUTH.isAuthenticated()) {
+        isAuthed = true;
+      } else {
+        var sess = sessionStorage.getItem('hi_session_v1') || localStorage.getItem('gio910_shared_session_v1') || localStorage.getItem('rcos_session_token');
+        if (sess && sess.length > 10) isAuthed = true;
+      }
+    } catch(e){}
+
+    // KONTROL AKSES BERBEDA-BEDA SESUAI PERAN / TIER (RBAC MATRIX)
+    var userRole = '';
+    try {
+      if (window.KAI_UNIFIED_AUTH && window.KAI_UNIFIED_AUTH.getRole) {
+        userRole = window.KAI_UNIFIED_AUTH.getRole();
+      } else {
+        var sessRaw = sessionStorage.getItem('hi_session_v1') || localStorage.getItem('gio910_shared_session_v1');
+        if (sessRaw) {
+          var p = JSON.parse(sessRaw);
+          userRole = (p && p.user && (p.user.Tier || p.user.role || p.user.Jabatan)) || '';
+        }
+      }
+    } catch(e){}
+
+    var badge = document.getElementById('gio-auth-badge');
+    var isPemilik = /pemilik|komisaris/i.test(userRole);
+    var isManajemen = /direksi|direktur|manajemen|general manager/i.test(userRole);
+    var isStaf = /staf|staff|operator|kasir/i.test(userRole);
+    var isMitra = /mitra|partner|investor/i.test(userRole);
+
+    if (isAuthed) {
+      // 1. Ekosistem Hub (Semua personel holding & manajemen)
+      var navEko = document.querySelector('a[href="/ekosistem.html"]');
+      if (navEko) navEko.style.display = (isPemilik || isManajemen) ? 'inline-flex' : 'none';
+
+      // 2. Organisasi & SDM (Pemilik & Manajemen)
+      var navOrg = document.querySelector('a[href="/organisasi.html"]');
+      if (navOrg) navOrg.style.display = (isPemilik || isManajemen) ? 'inline-flex' : 'none';
+
+      // 3. RCOS Operasional (Pemilik, Manajemen, Staf)
+      var navRcos = document.querySelector('a[href="/rcos.html"]');
+      if (navRcos) navRcos.style.display = (isPemilik || isManajemen || isStaf) ? 'inline-flex' : 'none';
+
+      // 4. Investasi 183 Aset (Pemilik, Direksi Keuangan & Mitra Tertentu)
+      var navInv = document.querySelector('a[href="/investasi.html"]');
+      if (navInv) navInv.style.display = (isPemilik || isManajemen || isMitra) ? 'inline-flex' : 'none';
+
+      // 5. Multi-POS Kasir (Khusus Staf, Kasir, Pemilik, Manajemen)
+      var navPos = document.querySelector('a[href="/pos.html"]');
+      if (navPos) navPos.style.display = (isPemilik || isManajemen || isStaf) ? 'inline-flex' : 'none';
+
+      // 6. Pusat Kendali Inti (HANYA PEMILIK & C-SUITE)
+      var navKendali = document.querySelector('a[href="/kendali.html"]');
+      if (navKendali) navKendali.style.display = (isPemilik || isManajemen) ? 'inline-flex' : 'none';
+
+      if (badge) {
+        var badgeColor = isPemilik ? '#38bdf8' : (isManajemen ? '#34d399' : '#fbbf24');
+        var badgeBg = isPemilik ? 'rgba(2,132,199,0.15)' : (isManajemen ? 'rgba(16,185,129,0.15)' : 'rgba(245,158,11,0.15)');
+        badge.innerHTML = '<span style="color:' + badgeColor + ';border:1px solid ' + badgeColor + ';background:' + badgeBg + ';padding:3px 10px;border-radius:99px;cursor:pointer;" onclick="window.openPortalAuthModal()">🔓 ' + (userRole || 'Akses Aktif') + '</span>';
+      }
+    } else {
+      var privateLinks = document.querySelectorAll('.gio-private-nav');
+      privateLinks.forEach(function(el){ el.style.display = 'none'; });
+      if (badge) {
+        badge.innerHTML = '<span style="color:#94a3b8;border:1px solid #334155;background:#1e293b;padding:3px 8px;border-radius:99px;cursor:pointer;" onclick="window.openPortalAuthModal()">🔒 Ekosistem Terkunci</span>';
+      }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', updateTopbarAuth);
+  window.addEventListener('kai-auth-changed', updateTopbarAuth);
+  window.addEventListener('kai-session-change', updateTopbarAuth);
+  setInterval(updateTopbarAuth, 1000);
+})();
+</script>
 </body>
 </html>
 <!-- align39 -->
