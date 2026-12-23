@@ -266,7 +266,7 @@ export function Modal({ title, children, tutup }: { title: string; children: Rea
 export function SearchInput({ value, onChange, placeholder }: { value: string; onChange: (v: string) => void; placeholder: string }) {
   return <label className="portal-search-input"><Search size={15} /><input value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} /></label>;
 }
-export function SourceNote({ children }: { children?: ReactNode }) { return <p className="portal-source">Sumber acuan: <a href={SUMBER.url} target="_blank" rel="noreferrer">{SUMBER.nama}</a>, dibaca {SUMBER.dibaca}. {children ?? "Data dan transaksi di halaman ini berjalan lokal; bukan klaim sinkronisasi langsung."}</p>; }
+export function SourceNote({ children }: { children?: ReactNode }) { return <p className="portal-source">Acuan data: {SUMBER.nama}, dibaca {SUMBER.dibaca} — kini tercopy penuh ke situs ini (tanpa tautan keluar). {children ?? "Data dan transaksi di halaman ini berjalan lokal; bukan klaim sinkronisasi langsung."}</p>; }
 export function useLocal<T>(kunci: string, awal: T) {
   const [v, setV] = useState<T>(() => { try { return JSON.parse(localStorage.getItem(kunci) ?? "null") ?? awal; } catch { return awal; } });
   useEffect(() => { try { localStorage.setItem(kunci, JSON.stringify(v)); } catch { /* */ } }, [kunci, v]);

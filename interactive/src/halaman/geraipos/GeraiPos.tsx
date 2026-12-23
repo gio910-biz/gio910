@@ -42,7 +42,7 @@ const barisProduk = (cart: Baris[]) => cart.map((b) => ({ ...b, p: PRODUK.find((
 const total = (cart: Baris[]) => barisProduk(cart).reduce((n, b) => n + (b.p.harga ?? 0) * b.qty, 0);
 const struk = (o: Order) => `GIO910 - GERAI INOVASI OLAHAN\n${o.no} · ${new Date(o.dibuat).toLocaleString("id-ID")}\n${o.channel} · ${o.metode}\n${"-".repeat(34)}\n${o.items.map((i) => `${i.nama}\n  ${i.qty} x ${rupiah(i.harga)} = ${rupiah(i.qty * i.harga)}`).join("\n")}\n${"-".repeat(34)}\nSubtotal ${rupiah(o.subtotal)}\nDiskon ${rupiah(o.diskon)}\nTOTAL ${rupiah(o.total)}\nStatus ${o.status}\n`;
 
-const lokalGambar = (url: string) => url.replace(/^https?:\/\/(?:gio910\.biz\.id|gio910-biz\.vercel\.app)\//, "");
+const lokalGambar = (url: string) => url.replace(/^https?:\/\/(?:gio910\.biz\.id|gio910-biz\.vercel\.app)\//, "/aset/");
 function kandidatGambar(p: ProdukGerai): string[] {
   return [...new Set([
     p.gambar ? lokalGambar(p.gambar) : "",

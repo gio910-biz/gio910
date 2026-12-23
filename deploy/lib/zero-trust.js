@@ -12,6 +12,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://gio910-jv38.vercel.app",
   "https://gio910.vercel.app",
   "https://gio910gerai.vercel.app",
+  "https://gio910-biz.vercel.app",
+  "https://gio910.biz.id",
   "https://slam691410.github.io",
 ]);
 

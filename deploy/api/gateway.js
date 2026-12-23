@@ -147,8 +147,8 @@ module.exports = async function handler(req, res) {
     serverless_functions: "12/12 (Vercel Hobby Max — RCOS v8.8.0 Unified Hub · 16 Supabase Edge Functions)",
     fleet_domains: [
       "",
-      "https://gio910gerai.vercel.app",
-      "https://gio910-jv38.vercel.app",
+      "https://gio910-biz.vercel.app",
+      "https://gio910.biz.id",
     ],
     time_wib: nowWibIso(),
   });

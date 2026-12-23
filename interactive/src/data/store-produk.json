@@ -17,7 +17,7 @@
   "category": "Affiliate Program Kita",
   "subcategory": "Own Affiliate Flagship",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-AFO-001.webp"
+   "/aset/gerai-img17/GER-AFO-001.webp"
   ],
   "stock_quantity": 1000,
   "unit": "paket",
@@ -60,7 +60,7 @@
   "category": "Affiliate Program Kita",
   "subcategory": "Own Affiliate Digital",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-AFO-002.webp"
+   "/aset/gerai-img17/GER-AFO-002.webp"
   ],
   "stock_quantity": 0,
   "unit": "akses",
@@ -100,7 +100,7 @@
   "category": "Affiliate Mitra",
   "subcategory": "Domain & Web3 Partner",
   "images": [
-   "https://gio910.biz.id/foto20/GER-AFP-001.webp"
+   "/aset/foto20/GER-AFP-001.webp"
   ],
   "stock_quantity": 9999,
   "unit": "domain",
@@ -140,7 +140,7 @@
   "category": "Affiliate Mitra",
   "subcategory": "Cloud & Hosting Partner",
   "images": [
-   "https://gio910.biz.id/foto20/GER-AFP-002.webp"
+   "/aset/foto20/GER-AFP-002.webp"
   ],
   "stock_quantity": 9999,
   "unit": "tahun",
@@ -180,7 +180,7 @@
   "category": "Affiliate Mitra",
   "subcategory": "Hardware POS Partner",
   "images": [
-   "https://gio910.biz.id/foto20/GER-AFP-003.webp"
+   "/aset/foto20/GER-AFP-003.webp"
   ],
   "stock_quantity": 9999,
   "unit": "unit",
@@ -222,7 +222,7 @@
   "category": "Produk Digital",
   "subcategory": "Finance & Accounting Kit",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-DIG-001.webp"
+   "/aset/gerai-img17/GER-DIG-001.webp"
   ],
   "stock_quantity": 9999,
   "unit": "lisensi",
@@ -264,7 +264,7 @@
   "category": "Produk Digital",
   "subcategory": "Investment & Trading Kit",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-DIG-002.webp"
+   "/aset/gerai-img17/GER-DIG-002.webp"
   ],
   "stock_quantity": 9999,
   "unit": "lisensi",
@@ -306,7 +306,7 @@
   "category": "Produk Digital",
   "subcategory": "Web & SaaS Blueprint",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-DIG-003.webp"
+   "/aset/gerai-img17/GER-DIG-003.webp"
   ],
   "stock_quantity": 9999,
   "unit": "lisensi",
@@ -337,7 +337,7 @@
   "description": "Akses baca 35 bab melalui Member Buku. Sekali beli, 20 skrip dan generator konfigurasi. Tanpa file master.",
   "specifications": {
    "bab": 35,
-   "portal": "https://gio910.biz.id/member-buku.html",
+   "portal": "/halaman/member-buku/member-buku.html",
    "status_rilis": "Member Buku",
    "halaman_master": 472,
    "checkout_channel": "gio_buku",
@@ -349,7 +349,7 @@
   "category": "Buku",
   "subcategory": "E-book",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GIO910-EB-001.webp"
+   "/aset/gerai-img17/GIO910-EB-001.webp"
   ],
   "stock_quantity": 0,
   "unit": "lisensi",
@@ -375,7 +375,7 @@
   "category": "Digital",
   "subcategory": "Langganan",
   "images": [
-   "https://gio910.biz.id/foto20/GIO910-PRO-M.webp"
+   "/aset/foto20/GIO910-PRO-M.webp"
   ],
   "stock_quantity": 0,
   "unit": "bulan",
@@ -401,7 +401,7 @@
   "category": "Digital",
   "subcategory": "Langganan",
   "images": [
-   "https://gio910.biz.id/foto20/GIO910-PRO-Y.webp"
+   "/aset/foto20/GIO910-PRO-Y.webp"
   ],
   "stock_quantity": 0,
   "unit": "tahun",
@@ -421,7 +421,7 @@
   "category": "Elektronik & Kerja",
   "subcategory": "Aksesoris Kerja",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-FIS-003.webp"
+   "/aset/gerai-img17/GER-FIS-003.webp"
   ],
   "stock_quantity": 1000,
   "unit": "set",
@@ -433,7 +433,7 @@
   "name": "Arsitektur Website Anti-Mati — Buku Cetak",
   "description": "Pre-order buku 418 halaman. Harga per eksemplar di luar ongkir. Estimasi jadwal sebelum transfer. Bonus skrip dengan seri dan PIN.",
   "specifications": {
-   "portal": "https://gio910.biz.id/member-buku.html",
+   "portal": "/halaman/member-buku/member-buku.html",
    "halaman": 418,
    "status_rilis": "Pre-order",
    "checkout_channel": "gio_buku",
@@ -444,7 +444,7 @@
   "category": "Buku",
   "subcategory": "Buku Cetak",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GIO910-BK-001.webp"
+   "/aset/gerai-img17/GIO910-BK-001.webp"
   ],
   "stock_quantity": 0,
   "unit": "eksemplar",
@@ -467,7 +467,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/produk19/twizo.jpeg"
+   "/aset/produk19/twizo.jpeg"
   ],
   "stock_quantity": 1000,
   "unit": "tutup",
@@ -487,7 +487,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-AME.webp"
+   "/aset/menu23/POS-FNB-AME.webp"
   ],
   "stock_quantity": 100,
   "unit": "gelas",
@@ -507,7 +507,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-AQU.webp"
+   "/aset/menu23/POS-FNB-AQU.webp"
   ],
   "stock_quantity": 100,
   "unit": "botol",
@@ -527,7 +527,7 @@
   "product_type": "physical",
   "category": "Makanan",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-BAY.webp"
+   "/aset/menu23/POS-FNB-BAY.webp"
   ],
   "stock_quantity": 100,
   "unit": "porsi",
@@ -547,7 +547,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-CLD.webp"
+   "/aset/menu23/POS-FNB-CLD.webp"
   ],
   "stock_quantity": 100,
   "unit": "gelas",
@@ -567,7 +567,7 @@
   "product_type": "physical",
   "category": "Makanan",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-IBG.webp"
+   "/aset/menu23/POS-FNB-IBG.webp"
   ],
   "stock_quantity": 100,
   "unit": "porsi",
@@ -587,7 +587,7 @@
   "product_type": "physical",
   "category": "Makanan",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-KTS.webp"
+   "/aset/menu23/POS-FNB-KTS.webp"
   ],
   "stock_quantity": 100,
   "unit": "porsi",
@@ -607,7 +607,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-MTC.webp"
+   "/aset/menu23/POS-FNB-MTC.webp"
   ],
   "stock_quantity": 100,
   "unit": "gelas",
@@ -627,7 +627,7 @@
   "product_type": "physical",
   "category": "Makanan",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-RTB.webp"
+   "/aset/menu23/POS-FNB-RTB.webp"
   ],
   "stock_quantity": 100,
   "unit": "porsi",
@@ -647,7 +647,7 @@
   "product_type": "physical",
   "category": "Makanan",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-SAT.webp"
+   "/aset/menu23/POS-FNB-SAT.webp"
   ],
   "stock_quantity": 100,
   "unit": "porsi",
@@ -667,7 +667,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-SOS.webp"
+   "/aset/menu23/POS-FNB-SOS.webp"
   ],
   "stock_quantity": 100,
   "unit": "botol",
@@ -687,7 +687,7 @@
   "product_type": "physical",
   "category": "Minuman",
   "images": [
-   "https://gio910.biz.id/menu23/POS-FNB-TRK.webp"
+   "/aset/menu23/POS-FNB-TRK.webp"
   ],
   "stock_quantity": 100,
   "unit": "cangkir",
@@ -710,7 +710,7 @@
   "category": "Produk Jasa",
   "subcategory": "IT & Digital Agency",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-JAS-001.webp"
+   "/aset/gerai-img17/GER-JAS-001.webp"
   ],
   "stock_quantity": 20,
   "unit": "paket",
@@ -752,7 +752,7 @@
   "category": "Produk Jasa",
   "subcategory": "Finance & Tax Advisory",
   "images": [
-   "https://gio910.biz.id/gerai-img17/GER-JAS-002.webp"
+   "/aset/gerai-img17/GER-JAS-002.webp"
   ],
   "stock_quantity": 30,
   "unit": "sesi",
@@ -791,7 +791,7 @@
   "product_type": "service",
   "category": "Produk Jasa",
   "images": [
-   "https://gio910.biz.id/foto20/GIO910-ZM-1H.webp"
+   "/aset/foto20/GIO910-ZM-1H.webp"
   ],
   "stock_quantity": 0,
   "employee_discount_pct": 0,
@@ -811,7 +811,7 @@
   "product_type": "service",
   "category": "Produk Jasa",
   "images": [
-   "https://gio910.biz.id/foto20/GIO910-ZM-2H.webp"
+   "/aset/foto20/GIO910-ZM-2H.webp"
   ],
   "stock_quantity": 0,
   "employee_discount_pct": 0,
@@ -831,7 +831,7 @@
   "product_type": "service",
   "category": "Produk Jasa",
   "images": [
-   "https://gio910.biz.id/foto20/GIO910-ZM-6H.webp"
+   "/aset/foto20/GIO910-ZM-6H.webp"
   ],
   "stock_quantity": 0,
   "employee_discount_pct": 0,

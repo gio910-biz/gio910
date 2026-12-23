@@ -11,7 +11,7 @@ const LINK = [
   ["Figma", "https://figma.com/"], ["Notion", "https://notion.so/"], ["Linear", "https://linear.app/"], ["WordPress", "https://gio910gerai.wordpress.com/"],
   ["Dropbox", "https://dropbox.com/"], ["GitHub", "https://github.com/"], ["Freename", "https://freename.com/home?ref=workshops-stored-textiles"],
   ["WhatsApp Admin", "https://wa.me/6285195516910"], ["TikTok Shop / Tokopedia", "https://vt.tokopedia.com/t/ZS9PHfbJ6QRN9-eWOtc/"], ["TikTok", "https://www.tiktok.com/@slametsugiono910.myid"],
-  ["Instagram Reel", "https://www.instagram.com/reel/CxOIye6P2OU/"], ["Google Maps", "https://maps.app.goo.gl/VSkBEYvRMTRcWDJo7"], ["Portal produksi", SUMBER.url], ["Investment OS", `${SUMBER.url}investasi.html`], ["RCOS", `${SUMBER.url}rcos.html`], ["Gerai", `${SUMBER.url}gerai.html`],
+  ["Instagram Reel", "https://www.instagram.com/reel/CxOIye6P2OU/"], ["Google Maps", "https://maps.app.goo.gl/VSkBEYvRMTRcWDJo7"], ["Portal produksi", "https://gio910-biz.vercel.app/"], ["Investment OS", "https://gio910-biz.vercel.app/#investasi"], ["RCOS", "https://gio910-biz.vercel.app/#rcos"], ["Gerai", "https://gio910-biz.vercel.app/#gerai"],
 ] as const;
 
 export function CopyHub() {

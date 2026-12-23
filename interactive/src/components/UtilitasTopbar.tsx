@@ -340,7 +340,7 @@ export function FooterPortal({ bukaUtilitas }: { bukaUtilitas: (u: JenisUtilitas
       </div>
       <div className="portal-footer-bottom">
         <span>Versi terpadu: Portal KAI v9.2.0 · RCOS v9.2.0 · Holding OS v4.0 · Denah 3D B1–Lt.7 (213 meja/dok)</span>
-        <a href={SUMBER.url} target="_blank" rel="noreferrer" className="portal-link">Sumber: {SUMBER.url} ↗</a>
+        <span className="portal-link" title="Data tercopy penuh ke situs ini">Acuan: {SUMBER.nama}</span>
       </div>
     </footer>
   );

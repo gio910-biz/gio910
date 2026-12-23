@@ -72,8 +72,8 @@ window.__KAI_RCOS_FLAGS__ = {
   geraiStorePath: '/halaman/gerai/gerai.html',
   careerPortalPath: '/halaman/karir/karir.html',
   parameterHubPath: '/halaman/parameter/parameter.html',
-  primaryDomain: '',
-  fleetDomains: ['', 'https://gio910gerai.vercel.app', 'https://gio910-jv38.vercel.app'],
+  primaryDomain: 'https://gio910-biz.vercel.app',
+  fleetDomains: ['', 'https://gio910-biz.vercel.app', 'https://gio910.biz.id'],
   wordpressSites: {
     gerai: 'https://gio910gerai.wordpress.com',
     restApiGerai: 'https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts'
@@ -99,7 +99,7 @@ window.__KAI_HUB_PARAMS__ = window.__KAI_HUB_PARAMS__ || {
   supabaseHubUrl: window.__KAI_SUPABASE_HUB_URL__,
   supabaseAnonKey: '',
   vercelUrl: window.__KAI_VERCEL_URL__,
-  primaryDomain: '',
+  primaryDomain: 'https://gio910-biz.vercel.app',
   wordpressUrl: 'https://gio910gerai.wordpress.com',
   shortlinkUrl: 'https://s.id/gio910?s=qr',
   qrAssetPath: '/aset/assets/qr-gio910.png',
