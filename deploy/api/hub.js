@@ -111,6 +111,27 @@ module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store, must-revalidate");
   if (req.method === "OPTIONS") return res.status(204).end();
 
+  // —— Analisa GIO910: modul lokal (bukan proxy) ——
+  const qAnalisa = req.query || {};
+  if (qAnalisa.scope === "analisa") {
+    const modul = String(qAnalisa.modul || "");
+    const PETA = {
+      market: () => import("../lib/analisa/market.mjs"),
+      company: () => import("../lib/analisa/company.mjs"),
+      flow: () => import("../lib/analisa/flow.mjs"),
+      income: () => import("../lib/analisa/income.mjs"),
+      intel: () => import("../lib/analisa/intel.mjs"),
+      kelas: () => import("../lib/analisa/kelas.mjs"),
+    };
+    if (!PETA[modul]) return res.status(404).json({ error: "modul analisa tak dikenal" });
+    try {
+      const mod = await PETA[modul]();
+      return await mod.default(req, res);
+    } catch (err) {
+      return res.status(503).json({ error: err && err.message ? err.message : String(err) });
+    }
+  }
+
   try {
     const headers = {
       apikey: SUPABASE_ANON,

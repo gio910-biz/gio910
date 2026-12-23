@@ -73,6 +73,30 @@
   ],
   "rewrites": [
     {
+      "source": "/api/market",
+      "destination": "/api/hub?scope=analisa&modul=market"
+    },
+    {
+      "source": "/api/company",
+      "destination": "/api/hub?scope=analisa&modul=company"
+    },
+    {
+      "source": "/api/flow",
+      "destination": "/api/hub?scope=analisa&modul=flow"
+    },
+    {
+      "source": "/api/income",
+      "destination": "/api/hub?scope=analisa&modul=income"
+    },
+    {
+      "source": "/api/intel",
+      "destination": "/api/hub?scope=analisa&modul=intel"
+    },
+    {
+      "source": "/api/kelas",
+      "destination": "/api/hub?scope=analisa&modul=kelas"
+    },
+    {
       "source": "/saran.js",
       "destination": "/halaman/analisa/saran.js"
     },
