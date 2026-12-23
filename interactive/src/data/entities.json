@@ -1,0 +1,86 @@
+[
+ {
+  "code": "ENT-HOLD",
+  "name": "PT GIO910 Holding Investasi",
+  "short_name": "HOLD",
+  "role_summary": "Induk usaha, kebijakan modal, konsolidasi & 18 Agen AI",
+  "tax_status": "Non-PKP",
+  "entity_type": "Induk",
+  "parent_code": null,
+  "gm_label": "Dewan & Direksi",
+  "color": "#38bdf8",
+  "sort_order": 1
+ },
+ {
+  "code": "ENT-AGRI",
+  "name": "PT Aset Produktif & Agri",
+  "short_name": "AGRI",
+  "role_summary": "Perkebunan, pangan, lot, mutu dan pasokan produktif",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 1",
+  "color": "#34d399",
+  "sort_order": 2
+ },
+ {
+  "code": "ENT-DIGIP",
+  "name": "PT Digital & IP",
+  "short_name": "DIGIP",
+  "role_summary": "SaaS, HKI, lisensi, dan konten media komersial",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 2",
+  "color": "#a78bfa",
+  "sort_order": 3
+ },
+ {
+  "code": "ENT-GERAI",
+  "name": "PT Gerai Inovasi Olahan",
+  "short_name": "GERAI",
+  "role_summary": "Ritel, F&B, Smart Vending IoT, PUDO & media",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 3",
+  "color": "#fbbf24",
+  "sort_order": 4
+ },
+ {
+  "code": "ENT-KOLEK",
+  "name": "PT Koleksi & Kustodian",
+  "short_name": "KOLEK",
+  "role_summary": "Barang berharga, inventaris koleksi, penilaian & vault",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 4",
+  "color": "#f472b6",
+  "sort_order": 5
+ },
+ {
+  "code": "ENT-PROP",
+  "name": "PT Properti",
+  "short_name": "PROP",
+  "role_summary": "Manajemen lahan, unit properti & sewa ruang",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 5",
+  "color": "#fb923c",
+  "sort_order": 6
+ },
+ {
+  "code": "ENT-SSKAI",
+  "name": "PT Sentra Sistem & Layanan Terpadu",
+  "short_name": "SSKAI",
+  "role_summary": "Infrastruktur TI, Kantor AI, shared services & SDM",
+  "tax_status": "Non-PKP",
+  "entity_type": "Anak Usaha",
+  "parent_code": "ENT-HOLD",
+  "gm_label": "GM 6",
+  "color": "#22d3ee",
+  "sort_order": 7
+ }
+]

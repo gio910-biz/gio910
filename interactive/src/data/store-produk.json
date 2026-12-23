@@ -1,0 +1,840 @@
+[
+ {
+  "sku": "GER-AFO-001",
+  "name": "Paket Kemitraan Reseller & Affiliate Produk Olahan GIO910 (Komisi 12%)",
+  "description": "Produk unggulan program Affiliate GIO910: bagikan link referral Anda dan raih komisi 12% otomatis + bonus tier Member setiap transaksi berhasil.",
+  "specifications": {
+   "komisi": "12% per transaksi lunas + Bonus Tier Member",
+   "payout": "Transfer Bank / Saldo",
+   "program": "GIO910 Own Affiliate",
+   "isi_paket": "Starter Kit Produk Olahan GIO910 + Materi Promosi + Kode Affiliate 12%",
+   "pencairan": "Transfer Bank / Saldo Dompet Gerai",
+   "cookie_hari": 30,
+   "cookie_atribusi": "30 Hari · Ledger Transparan Real-Time"
+  },
+  "price": 890000,
+  "product_type": "affiliate_own",
+  "category": "Affiliate Program Kita",
+  "subcategory": "Own Affiliate Flagship",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-AFO-001.webp"
+  ],
+  "stock_quantity": 1000,
+  "unit": "paket",
+  "employee_discount_pct": 10,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#0a2c22",
+    "bg2": "#0f172a",
+    "tag": "Komisi 12%",
+    "icon": "🤝",
+    "accent": "#10b981"
+   },
+   "return_policy": "Retur barang rusak dalam 7 hari dengan bukti unboxing",
+   "co_bought_skus": [
+    "GER-FIS-001",
+    "GER-FIS-002",
+    "GER-AFO-002"
+   ],
+   "warranty_summary": "Produk starter kit bergaransi segar + dashboard pelacakan komisi real-time",
+   "expiry_or_version": "Program Affiliate 2026 · Cookie 30 Hari",
+   "honest_price_note": "Tanpa biaya bulanan wajib setelah aktivasi paket",
+   "sla_dispatch_hours": 6
+  }
+ },
+ {
+  "sku": "GER-AFO-002",
+  "name": "Akademi Trading & Manajemen Portofolio Risiko IPS (Komisi Affiliate 20%)",
+  "description": "Kelas intensif + akses simulator trading nyata GIO910. Program affiliate terbuka bagi umum & karyawan dengan komisi tinggi 20% per pendaftaran.",
+  "specifications": {
+   "akses": "Instan Digital + Sertifikat Penyelesaian",
+   "materi": "Manajemen Risiko IPS, Position Sizing, Drawdown Control & Live Simulator",
+   "program": "GIO910 Own Affiliate",
+   "dukungan": "Akses materi selamanya + Q&A berkala",
+   "bonus_vip": "+5%",
+   "komisi_dasar": "20%",
+   "komisi_affiliate": "20% Dasar (+5% Bonus VIP Member)"
+  },
+  "price": 1490000,
+  "product_type": "affiliate_own",
+  "category": "Affiliate Program Kita",
+  "subcategory": "Own Affiliate Digital",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-AFO-002.webp"
+  ],
+  "stock_quantity": 0,
+  "unit": "akses",
+  "employee_discount_pct": 15,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#072929",
+    "bg2": "#0f172a",
+    "tag": "Komisi 20%",
+    "icon": "🎓",
+    "accent": "#14b8a6"
+   },
+   "return_policy": "Bantuan aktivasi akun 1×24 jam oleh tim edukasi",
+   "co_bought_skus": [
+    "GER-DIG-002",
+    "GER-AFO-001",
+    "GER-DIG-001"
+   ],
+   "warranty_summary": "Garansi akses materi & simulator aktif instan 24/7",
+   "expiry_or_version": "Kurikulum 2026 · Standar Risiko IPS",
+   "honest_price_note": "Sekali bayar — tanpa skema sinyal berbayar/penipuan",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GER-AFP-001",
+  "name": "Domain Web3 & Custom TLD Freename · Referral",
+  "description": "Tautan rujukan ke Freename. Periksa dukungan peramban, jenis domain dan biaya di situs penyedia.",
+  "specifications": {
+   "merchant": "Freename",
+   "pembayaran": "Langsung di situs tujuan",
+   "jenis_produk": "Domain Web3 & Custom TLD",
+   "estimasi_komisi_pct": 15
+  },
+  "price": 650000,
+  "product_type": "affiliate_partner",
+  "category": "Affiliate Mitra",
+  "subcategory": "Domain & Web3 Partner",
+  "images": [
+   "https://gio910.biz.id/foto20/GER-AFP-001.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "domain",
+  "employee_discount_pct": 0,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#330d24",
+    "bg2": "#0f172a",
+    "tag": "Referral",
+    "icon": "🌐",
+    "accent": "#ec4899"
+   },
+   "return_policy": "Mengikuti ketentuan penyedia di situs tujuan",
+   "co_bought_skus": [
+    "GER-AFP-002",
+    "GER-DIG-003",
+    "GER-JAS-001"
+   ],
+   "warranty_summary": "Periksa ketentuan penjual sebelum membeli",
+   "expiry_or_version": "Mitra Terverifikasi 2026",
+   "honest_price_note": "Harga di situs mitra — PT Gerai menerima komisi rujukan tanpa menaikkan harga Anda",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GER-AFP-002",
+  "name": "Cloud Hosting & Domain .ID Citrahost · Referral",
+  "description": "Tautan rujukan ke Citrahost. Periksa paket, biaya perpanjangan dan ketentuan layanan di situs penyedia.",
+  "specifications": {
+   "merchant": "Citrahost",
+   "pembayaran": "Langsung di situs tujuan",
+   "jenis_produk": "Hosting dan domain .ID",
+   "estimasi_komisi_pct": 10
+  },
+  "price": 480000,
+  "product_type": "affiliate_partner",
+  "category": "Affiliate Mitra",
+  "subcategory": "Cloud & Hosting Partner",
+  "images": [
+   "https://gio910.biz.id/foto20/GER-AFP-002.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "tahun",
+  "employee_discount_pct": 0,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#330e19",
+    "bg2": "#0f172a",
+    "tag": "Referral",
+    "icon": "☁️",
+    "accent": "#f43f5e"
+   },
+   "return_policy": "Mengikuti ketentuan penyedia di situs tujuan",
+   "co_bought_skus": [
+    "GER-JAS-001",
+    "GER-DIG-003",
+    "GER-AFP-001"
+   ],
+   "warranty_summary": "Periksa ketentuan penjual sebelum membeli",
+   "expiry_or_version": "Paket Tahunan 2026 · NVMe Indonesia",
+   "honest_price_note": "Harga resmi merchant — tidak ada mark-up dari PT Gerai",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GER-AFP-003",
+  "name": "Perangkat kasir POS · Scanner barcode & printer thermal Bluetooth",
+  "description": "Rujukan ke marketplace, bukan penawaran model tertentu. Tanyakan model, koneksi, dukungan perangkat dan garansi kepada penjual sebelum membeli.",
+  "specifications": {
+   "merchant": "Penjual di marketplace",
+   "pembayaran": "Langsung di situs tujuan",
+   "jenis_produk": "Pemindai barcode dan printer thermal",
+   "estimasi_komisi_pct": 7.5
+  },
+  "price": 1290000,
+  "product_type": "affiliate_partner",
+  "category": "Affiliate Mitra",
+  "subcategory": "Hardware POS Partner",
+  "images": [
+   "https://gio910.biz.id/foto20/GER-AFP-003.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "unit",
+  "employee_discount_pct": 0,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#2f101a",
+    "bg2": "#0f172a",
+    "tag": "Referral",
+    "icon": "🖨️",
+    "accent": "#fb7185"
+   },
+   "return_policy": "Mengikuti ketentuan penyedia di situs tujuan",
+   "co_bought_skus": [
+    "GER-FIS-003",
+    "GER-AFO-001",
+    "GER-JAS-001"
+   ],
+   "warranty_summary": "Periksa ketentuan penjual sebelum membeli",
+   "expiry_or_version": "Model 2026 · Bluetooth 5.0 + USB",
+   "honest_price_note": "Harga langsung distributor mitra resmi",
+   "sla_dispatch_hours": 12
+  }
+ },
+ {
+  "sku": "GER-DIG-001",
+  "name": "Template Sistem Keuangan Holding 45 COA & PSAK 71 (Excel + SOP)",
+  "description": "Paket spreadsheet akuntansi multi-entitas, rekonsiliasi bank, PPN 11% & CoreTax siap pakai. Lisensi HMAC unik aktif instan setelah pembayaran.",
+  "specifications": {
+   "format": "XLSX + PDF SOP",
+   "update": "Gratis pembaruan versi minor selama 12 bulan",
+   "standar": "PSAK 71 ECL · Rekonsiliasi NAV-GL · PPN 11% & CoreTax",
+   "aktivasi": "Instan HMAC-SHA256",
+   "pengiriman": "Instan Otomatis (< 1 menit) via Lisensi HMAC-SHA256",
+   "format_file": "Microsoft Excel (.xlsx) + Google Sheets + PDF SOP 45 COA"
+  },
+  "price": 499000,
+  "product_type": "digital",
+  "category": "Produk Digital",
+  "subcategory": "Finance & Accounting Kit",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-DIG-001.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "lisensi",
+  "employee_discount_pct": 15,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#1e1138",
+    "bg2": "#0f172a",
+    "tag": "Instan HMAC",
+    "icon": "📊",
+    "accent": "#8b5cf6"
+   },
+   "return_policy": "Bantuan perbaikan/refund 7 hari jika file gagal dibuka",
+   "co_bought_skus": [
+    "GER-DIG-002",
+    "GER-JAS-002",
+    "GER-DIG-003"
+   ],
+   "warranty_summary": "Garansi file bebas corrupt + dukungan setup formula 14 hari",
+   "expiry_or_version": "Versi 2026.4 · CoreTax Ready",
+   "honest_price_note": "Bayar sekali pakai permanen — tanpa biaya langganan tersembunyi",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GER-DIG-002",
+  "name": "Playbook & Screening Matrix 160 Aset Investasi + Kalkulator IPS",
+  "description": "Modul riset investasi lengkap mencakup matriks 160 aset, valuasi DCF/Multiple, aturan batas konsentrasi IPS & panduan risiko portofolio.",
+  "specifications": {
+   "format": "XLSX + Web App Access",
+   "update": "Gratis update rumus & template 12 bulan",
+   "cakupan": "Saham IDX, SBN/Obligasi, FX, Emas & Aset Digital",
+   "aktivasi": "Instan HMAC-SHA256",
+   "pengiriman": "Instan Otomatis via Lisensi HMAC-SHA256",
+   "format_file": "XLSX Screening Matrix 160 Aset + Kalkulator IPS & Drawdown"
+  },
+  "price": 750000,
+  "product_type": "digital",
+  "category": "Produk Digital",
+  "subcategory": "Investment & Trading Kit",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-DIG-002.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "lisensi",
+  "employee_discount_pct": 15,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#082735",
+    "bg2": "#0f172a",
+    "tag": "160 Aset IPS",
+    "icon": "📈",
+    "accent": "#06b6d4"
+   },
+   "return_policy": "Dukungan teknis 14 hari penuh oleh tim analitik",
+   "co_bought_skus": [
+    "GER-AFO-002",
+    "GER-DIG-001",
+    "GER-JAS-002"
+   ],
+   "warranty_summary": "Garansi akses instan & panduan video lengkap",
+   "expiry_or_version": "Versi 2026.4 · 160 Aset Terkurasi",
+   "honest_price_note": "Harga transparan sekali bayar — tanpa upsell wajib",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GER-DIG-003",
+  "name": "Lisensi Copy Hub Website & Domain Blueprint (Opsi 1–5)",
+  "description": "Paket lengkap instalasi ekosistem web GIO910, panduan domain, Vercel + Supabase 1-Pintu & skrip otomasi bisnis digital.",
+  "specifications": {
+   "format": "Full Stack Bundle + Token",
+   "lisensi": "Penggunaan komersial penuh untuk 1 entitas bisnis",
+   "aktivasi": "Instan HMAC-SHA256",
+   "arsitektur": "Zero-Trust Supabase RLS + Vercel 1-Pintu + SEO Ready",
+   "pengiriman": "Aktivasi Instan HMAC-SHA256 setelah lunas",
+   "format_file": "Full-Stack Blueprint (Opsi 1–5) + Token Lisensi Copy Hub"
+  },
+  "price": 1250000,
+  "product_type": "digital",
+  "category": "Produk Digital",
+  "subcategory": "Web & SaaS Blueprint",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-DIG-003.webp"
+  ],
+  "stock_quantity": 9999,
+  "unit": "lisensi",
+  "employee_discount_pct": 15,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#24103a",
+    "bg2": "#0f172a",
+    "tag": "Blueprint v8.5",
+    "icon": "🧩",
+    "accent": "#a855f7"
+   },
+   "return_policy": "Dukungan troubleshooting instalasi 14 hari",
+   "co_bought_skus": [
+    "GER-JAS-001",
+    "GER-AFP-002",
+    "GER-AFP-001"
+   ],
+   "warranty_summary": "Garansi source code terverifikasi lulus build & test",
+   "expiry_or_version": "Release v8.5.3 · Zero-Trust Hardened",
+   "honest_price_note": "Biaya lisensi final di depan tanpa royalty tersembunyi",
+   "sla_dispatch_hours": 1
+  }
+ },
+ {
+  "sku": "GIO910-EB-001",
+  "name": "Arsitektur Website Anti-Mati — E-book",
+  "description": "Akses baca 35 bab melalui Member Buku. Sekali beli, 20 skrip dan generator konfigurasi. Tanpa file master.",
+  "specifications": {
+   "bab": 35,
+   "portal": "https://gio910.biz.id/member-buku.html",
+   "status_rilis": "Member Buku",
+   "halaman_master": 472,
+   "checkout_channel": "gio_buku",
+   "checkout_enabled": false,
+   "halaman_uji_personalisasi": 415
+  },
+  "price": 99000,
+  "product_type": "digital",
+  "category": "Buku",
+  "subcategory": "E-book",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GIO910-EB-001.webp"
+  ],
+  "stock_quantity": 0,
+  "unit": "lisensi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-PRO-M",
+  "name": "Analisa GIO910 — Terminal Pro Bulanan",
+  "description": "Radar pasar BEI, penyaring saham, analisis dan notifikasi simulasi. Portofolio pribadi tetap gratis. Data dapat tertunda. Bukan rekomendasi investasi.",
+  "specifications": {
+   "plan": "terminal_pro",
+   "order_url": "https://analisa.gio910.biz.id/pro.html",
+   "auto_debit": false,
+   "status_rilis": "Langganan manual melalui Terminal Pro",
+   "period_months": 1,
+   "free_portfolio": "https://analisa.gio910.biz.id/?portofolio=1",
+   "payment_method": "manual_bank_transfer",
+   "checkout_enabled": false
+  },
+  "price": 99000,
+  "product_type": "digital",
+  "category": "Digital",
+  "subcategory": "Langganan",
+  "images": [
+   "https://gio910.biz.id/foto20/GIO910-PRO-M.webp"
+  ],
+  "stock_quantity": 0,
+  "unit": "bulan",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-PRO-Y",
+  "name": "Analisa GIO910 — Terminal Pro Tahunan",
+  "description": "Radar pasar BEI, penyaring saham, analisis dan notifikasi simulasi. Portofolio pribadi tetap gratis. Data dapat tertunda. Bukan rekomendasi investasi.",
+  "specifications": {
+   "plan": "terminal_pro",
+   "order_url": "https://analisa.gio910.biz.id/pro.html",
+   "auto_debit": false,
+   "status_rilis": "Langganan manual melalui Terminal Pro",
+   "period_months": 12,
+   "free_portfolio": "https://analisa.gio910.biz.id/?portofolio=1",
+   "payment_method": "manual_bank_transfer",
+   "checkout_enabled": false
+  },
+  "price": 990000,
+  "product_type": "digital",
+  "category": "Digital",
+  "subcategory": "Langganan",
+  "images": [
+   "https://gio910.biz.id/foto20/GIO910-PRO-Y.webp"
+  ],
+  "stock_quantity": 0,
+  "unit": "tahun",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GER-FIS-003",
+  "name": "Workstation Kit & Ergonomic Stand Kantor AI",
+  "description": "Satu set: dudukan laptop aluminium, keyboard mekanis compact, hub USB-C 7-in-1 dan alas meja antiselip. Foto ilustrasi. Konfirmasi model dan kompatibilitas sebelum transfer.",
+  "specifications": {
+   "isi": "4 komponen per set",
+   "komponen": "Stand aluminium + keyboard mekanis compact + hub USB-C 7-in-1 + alas meja antiselip"
+  },
+  "price": 1490000,
+  "product_type": "physical",
+  "category": "Elektronik & Kerja",
+  "subcategory": "Aksesoris Kerja",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-FIS-003.webp"
+  ],
+  "stock_quantity": 1000,
+  "unit": "set",
+  "employee_discount_pct": 10,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-BK-001",
+  "name": "Arsitektur Website Anti-Mati — Buku Cetak",
+  "description": "Pre-order buku 418 halaman. Harga per eksemplar di luar ongkir. Estimasi jadwal sebelum transfer. Bonus skrip dengan seri dan PIN.",
+  "specifications": {
+   "portal": "https://gio910.biz.id/member-buku.html",
+   "halaman": 418,
+   "status_rilis": "Pre-order",
+   "checkout_channel": "gio_buku",
+   "checkout_enabled": false
+  },
+  "price": 299000,
+  "product_type": "physical",
+  "category": "Buku",
+  "subcategory": "Buku Cetak",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GIO910-BK-001.webp"
+  ],
+  "stock_quantity": 0,
+  "unit": "eksemplar",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-CAP-001",
+  "name": "Tutup botol matcha Twizo",
+  "description": "Satu tutup Twizo berisi bubuk matcha, tanpa botol dan air. Konfirmasi ukuran leher botol sebelum transfer.",
+  "specifications": {
+   "isi": "Tutup berisi bubuk matcha, tanpa botol dan air",
+   "kanal": "Online & vending",
+   "merek": "Twizo",
+   "satuan": "1 tutup",
+   "kecocokan": "Cek ukuran leher botol. Tidak universal.",
+   "checkout_enabled": true
+  },
+  "price": 25000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/produk19/twizo.jpeg"
+  ],
+  "stock_quantity": 1000,
+  "unit": "tutup",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-AME",
+  "name": "Iced Americano",
+  "description": "Espresso dengan air dingin dan es batu.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 20000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-AME.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "gelas",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-AQU",
+  "name": "AQUA 600 ml",
+  "description": "Air mineral dalam botol 600 ml. Tutup matcha tidak termasuk.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "kemasan"
+  },
+  "price": 4000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-AQU.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "botol",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-BAY",
+  "name": "Bubur Ayam",
+  "description": "Menu kasir F&B",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 18000,
+  "product_type": "physical",
+  "category": "Makanan",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-BAY.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "porsi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-CLD",
+  "name": "Cold Brew",
+  "description": "Kopi yang diekstrak perlahan dengan air dingin, bukan espresso.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 25000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-CLD.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "gelas",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-IBG",
+  "name": "Indomie Bangladesh",
+  "description": "Menu kasir F&B",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 20000,
+  "product_type": "physical",
+  "category": "Makanan",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-IBG.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "porsi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-KTS",
+  "name": "Ketan Susu",
+  "description": "Menu kasir F&B",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 10000,
+  "product_type": "physical",
+  "category": "Makanan",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-KTS.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "porsi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-MTC",
+  "name": "Creamy Matcha",
+  "description": "Matcha dengan susu bertekstur lembut. Disajikan dingin.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 25000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-MTC.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "gelas",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-RTB",
+  "name": "Roti Bakar",
+  "description": "Menu kasir F&B",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 15000,
+  "product_type": "physical",
+  "category": "Makanan",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-RTB.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "porsi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-SAT",
+  "name": "Sate Angkringan",
+  "description": "Menu kasir F&B",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 5000,
+  "product_type": "physical",
+  "category": "Makanan",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-SAT.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "porsi",
+  "employee_discount_pct": 5,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-SOS",
+  "name": "Teh Botol Sosro",
+  "description": "Teh siap minum dalam botol. Periksa ukuran pada kemasan di outlet.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "kemasan"
+  },
+  "price": 5000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-SOS.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "botol",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "POS-FNB-TRK",
+  "name": "Turkish Coffee",
+  "description": "Kopi bubuk halus diseduh ala Turki dan disajikan bersama ampasnya.",
+  "specifications": {
+   "outlet": "OUT-GER-FNB1",
+   "channel": "pos",
+   "photo_type": "ilustrasi"
+  },
+  "price": 20000,
+  "product_type": "physical",
+  "category": "Minuman",
+  "images": [
+   "https://gio910.biz.id/menu23/POS-FNB-TRK.webp"
+  ],
+  "stock_quantity": 100,
+  "unit": "cangkir",
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GER-JAS-001",
+  "name": "Jasa Setup Website Enterprise, Domain & Integrasi Supabase/Vercel",
+  "description": "Layanan penuh implementasi situs perusahaan + POS + SSO 1-Pintu oleh Divisi Tech & Digital (D6/S7), dilengkapi jadwal kickoff, SLA & BAST.",
+  "specifications": {
+   "sla_jam": 72,
+   "pelaksana": "Divisi S7 (Tech, Data Engineering & Security PT GIO910)",
+   "deliverable": "Website Enterprise Live + Domain + Supabase RLS + Vercel + BAST",
+   "garansi_bug": "30 Hari Pemeliharaan & Perbaikan Bug Gratis",
+   "sla_pengerjaan": "Kickoff ≤ 24 jam · Go-Live ≤ 72 jam kerja"
+  },
+  "price": 3500000,
+  "product_type": "service",
+  "category": "Produk Jasa",
+  "subcategory": "IT & Digital Agency",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-JAS-001.webp"
+  ],
+  "stock_quantity": 20,
+  "unit": "paket",
+  "employee_discount_pct": 10,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#0d1f44",
+    "bg2": "#0f172a",
+    "tag": "SLA 72 Jam",
+    "icon": "🛠️",
+    "accent": "#2563eb"
+   },
+   "return_policy": "Milestone transparan — revisi sampai sesuai spesifikasi BAST",
+   "co_bought_skus": [
+    "GER-DIG-003",
+    "GER-AFP-002",
+    "GER-AFP-001"
+   ],
+   "warranty_summary": "Garansi BAST Digital & 30 Hari Bug-Fix Tanpa Biaya Tambahan",
+   "expiry_or_version": "SLA 72 Jam · Divisi S7 Terverifikasi",
+   "honest_price_note": "Harga paket lengkap di depan (domain/hosting mitra terpisah transparan)",
+   "sla_dispatch_hours": 24
+  }
+ },
+ {
+  "sku": "GER-JAS-002",
+  "name": "Konsultasi Audit Pembukuan, Pajak PPN/PPh & Struktur Holding (90 Menit)",
+  "description": "Sesi konsultasi 1-on-1 bersama analis Divisi Finance & Tax (S3) dan Legal/Risk (S2/S5) untuk penataan laporan keuangan dan kepatuhan.",
+  "specifications": {
+   "mode": "Online Meet / Kantor AI",
+   "durasi": "90 Menit Intensif (Online Meet / Kantor AI)",
+   "jadwal": "Konfirmasi slot ≤ 24 jam kerja",
+   "output": "Ringkasan Temuan Audit + Action Plan PPN/PPh & CoreTax (PDF)",
+   "pelaksana": "Divisi S3 (Finance, Accounting & Tax PSAK 71)",
+   "durasi_menit": 90
+  },
+  "price": 950000,
+  "product_type": "service",
+  "category": "Produk Jasa",
+  "subcategory": "Finance & Tax Advisory",
+  "images": [
+   "https://gio910.biz.id/gerai-img17/GER-JAS-002.webp"
+  ],
+  "stock_quantity": 30,
+  "unit": "sesi",
+  "employee_discount_pct": 15,
+  "trust_profile": {
+   "visual_theme": {
+    "bg1": "#2d1e07",
+    "bg2": "#0f172a",
+    "tag": "NDA & Laporan",
+    "icon": "📋",
+    "accent": "#f59e0b"
+   },
+   "return_policy": "Gratis reschedule 1× minimal H-1 sebelum jadwal",
+   "co_bought_skus": [
+    "GER-DIG-001",
+    "GER-JAS-001",
+    "GER-DIG-002"
+   ],
+   "warranty_summary": "Garansi kerahasiaan NDA penuh + ringkasan tertulis pasca sesi",
+   "expiry_or_version": "Kurikulum Pajak 2026 · CoreTax & PSAK 71",
+   "honest_price_note": "Biaya konsultasi flat per sesi — tanpa biaya tersembunyi",
+   "sla_dispatch_hours": 24
+  }
+ },
+ {
+  "sku": "GIO910-ZM-1H",
+  "name": "Jasa Zoom GIO910 - 1 jam",
+  "description": "Per acara. Reservasi dan konfirmasi jadwal melalui halaman pesanan Zoom.",
+  "specifications": {
+   "hours": 1,
+   "portal": "/zoom.html",
+   "channel": "gio_zoom",
+   "checkout_enabled": false
+  },
+  "price": 5000,
+  "product_type": "service",
+  "category": "Produk Jasa",
+  "images": [
+   "https://gio910.biz.id/foto20/GIO910-ZM-1H.webp"
+  ],
+  "stock_quantity": 0,
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-ZM-2H",
+  "name": "Jasa Zoom GIO910 - 2 jam",
+  "description": "Per acara. Reservasi dan konfirmasi jadwal melalui halaman pesanan Zoom.",
+  "specifications": {
+   "hours": 2,
+   "portal": "/zoom.html",
+   "channel": "gio_zoom",
+   "checkout_enabled": false
+  },
+  "price": 8000,
+  "product_type": "service",
+  "category": "Produk Jasa",
+  "images": [
+   "https://gio910.biz.id/foto20/GIO910-ZM-2H.webp"
+  ],
+  "stock_quantity": 0,
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ },
+ {
+  "sku": "GIO910-ZM-6H",
+  "name": "Jasa Zoom GIO910 - 6 jam",
+  "description": "Per acara. Reservasi dan konfirmasi jadwal melalui halaman pesanan Zoom.",
+  "specifications": {
+   "hours": 6,
+   "portal": "/zoom.html",
+   "channel": "gio_zoom",
+   "checkout_enabled": false
+  },
+  "price": 10000,
+  "product_type": "service",
+  "category": "Produk Jasa",
+  "images": [
+   "https://gio910.biz.id/foto20/GIO910-ZM-6H.webp"
+  ],
+  "stock_quantity": 0,
+  "employee_discount_pct": 0,
+  "trust_profile": {}
+ }
+]

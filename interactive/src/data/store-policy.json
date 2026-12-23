@@ -1,0 +1,150 @@
+{
+ "tax_payment_policy": {
+  "is_pkp_registered": false,
+  "ppn_rate_pct": 0,
+  "pkp_legal_note": "Sesuai UU PPN/HPP, perusahaan dilarang memungut PPN 11% sebelum resmi dikukuhkan sebagai PKP DJP. Ubah is_pkp_registered ke true di Parameter 1-Pintu setelah SK PKP terbit.",
+  "payment_methods": [
+   "qris",
+   "bank_transfer",
+   "ewallet"
+  ]
+ },
+ "shipping_zones": {
+  "jawa": {
+   "label": "Pulau Jawa (Bandung/Semarang/Surabaya/Yogya)",
+   "etd_reg": "2-3 hari",
+   "base_exp": 26000,
+   "base_reg": 18000,
+   "base_instant": 0
+  },
+  "jakarta": {
+   "label": "DKI Jakarta (Same-City)",
+   "etd_reg": "1-2 hari",
+   "base_exp": 14000,
+   "base_reg": 10000,
+   "base_instant": 28000
+  },
+  "bodetabek": {
+   "label": "Bodetabek (Depok/Tangerang/Bekasi/Bogor)",
+   "etd_reg": "1-2 hari",
+   "base_exp": 18000,
+   "base_reg": 13000,
+   "base_instant": 42000
+  },
+  "sumatera_bali": {
+   "label": "Sumatera & Bali / Nusa Tenggara",
+   "etd_reg": "3-5 hari",
+   "base_exp": 42000,
+   "base_reg": 28000,
+   "base_instant": 0
+  },
+  "kalimantan_sulawesi_papua": {
+   "label": "Kalimantan, Sulawesi, Maluku & Papua",
+   "etd_reg": "4-7 hari",
+   "base_exp": 65000,
+   "base_reg": 42000,
+   "base_instant": 0
+  }
+ },
+ "membership_tiers": [
+  {
+   "code": "FREE",
+   "name": "Member Starter (Gratis)",
+   "audience": "public",
+   "monthly_price_idr": 0,
+   "annual_price_idr": 0,
+   "discount_pct": 0,
+   "cashback_pts_pct": 1,
+   "affiliate_bonus_pct": 0,
+   "max_credit_multiplier": 0,
+   "perks": [
+    "Akses penuh Blog Copy Hub & katalog 5 kategori",
+    "Daftar gratis program Affiliate Produk GIO910",
+    "Akumulasi 1% poin loyalitas setiap transaksi"
+   ],
+   "sort_order": 1,
+   "is_active": true,
+   "updated_at": "2026-11-30T00:09:25.832363+00:00"
+  },
+  {
+   "code": "SILVER",
+   "name": "Member Silver",
+   "audience": "public",
+   "monthly_price_idr": 49000,
+   "annual_price_idr": 490000,
+   "discount_pct": 5,
+   "cashback_pts_pct": 2,
+   "affiliate_bonus_pct": 1,
+   "max_credit_multiplier": 0,
+   "perks": [
+    "Diskon 5% seluruh Produk Fisik, Digital & Jasa",
+    "Bonus +1% komisi Affiliate Produk GIO910",
+    "Prioritas antrean booking Produk Jasa (SLA 24 jam)",
+    "Cashback 2% poin loyalitas"
+   ],
+   "sort_order": 2,
+   "is_active": true,
+   "updated_at": "2026-11-30T00:09:25.832363+00:00"
+  },
+  {
+   "code": "GOLD",
+   "name": "Member Gold Holding",
+   "audience": "public",
+   "monthly_price_idr": 149000,
+   "annual_price_idr": 1490000,
+   "discount_pct": 10,
+   "cashback_pts_pct": 4,
+   "affiliate_bonus_pct": 2.5,
+   "max_credit_multiplier": 0,
+   "perks": [
+    "Diskon 10% seluruh katalog + gratis ongkir Jawa-Bali",
+    "Bonus +2,5% komisi Affiliate Produk GIO910",
+    "1x sesi konsultasi bisnis/investasi bulanan",
+    "Akses penuh riset pasar & template digital premium"
+   ],
+   "sort_order": 3,
+   "is_active": true,
+   "updated_at": "2026-11-30T00:09:25.832363+00:00"
+  },
+  {
+   "code": "VIP",
+   "name": "VIP Sovereign Partner",
+   "audience": "public",
+   "monthly_price_idr": 399000,
+   "annual_price_idr": 3990000,
+   "discount_pct": 15,
+   "cashback_pts_pct": 6,
+   "affiliate_bonus_pct": 5,
+   "max_credit_multiplier": 0,
+   "perks": [
+    "Diskon 15% seluruh produk & prioritas stok terbatas",
+    "Bonus +5% komisi Affiliate & payout mingguan",
+    "Akses eksklusif Copy Hub Opsi 1-5 & webinar CIO",
+    "Dedicated Account Manager PT Gerai & Holding"
+   ],
+   "sort_order": 4,
+   "is_active": true,
+   "updated_at": "2026-11-30T00:09:25.832363+00:00"
+  },
+  {
+   "code": "EMPLOYEE",
+   "name": "Karyawan Internal GIO910 (SSO)",
+   "audience": "employee",
+   "monthly_price_idr": 0,
+   "annual_price_idr": 0,
+   "discount_pct": 10,
+   "cashback_pts_pct": 3,
+   "affiliate_bonus_pct": 2,
+   "max_credit_multiplier": 3.5,
+   "perks": [
+    "Otomatis aktif melalui SSO Kantor AI GIO910 (0 biaya iuran)",
+    "Diskon internal 10% + fasilitas Potong Gaji (Payroll Deduction)",
+    "Plafon kredit & tenor individual sesuai grade, THP & DSR maks 30%",
+    "0% biaya admin untuk tenor <=3 bulan; 1%/bln untuk tenor 6-24 bulan"
+   ],
+   "sort_order": 5,
+   "is_active": true,
+   "updated_at": "2026-11-30T00:09:25.832363+00:00"
+  }
+ ]
+}

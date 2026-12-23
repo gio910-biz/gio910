@@ -1,0 +1,115 @@
+/* Pusat kerja: pesan, tugas, laporan, dan pengumuman. */
+.mode-panel { grid-template-columns: 1fr 0.8fr 0.9fr; }
+.mode-panel button { min-width: 0; gap: 5px; font-size: 12.5px; }
+.aksi-anggota { flex: none; padding: 10px; }
+.aksi-anggota-title { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.aksi-anggota-title > span { display: flex; align-items: center; gap: 6px; }
+.aksi-anggota-title b { font-size: 12px; font-weight: 650; }
+.aksi-anggota-title small { font-size: 10px; color: var(--color-tinta-2); text-align: right; }
+.aksi-anggota-buttons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.aksi-anggota-buttons button { display: flex; align-items: center; justify-content: center; gap: 5px; height: 34px; border: 1px solid var(--color-garis); border-radius: 5px; background: #fff; font-size: 12px; font-weight: 600; }
+.aksi-anggota-buttons button:hover { border-color: var(--color-cetak); background: #e8f0e4; color: var(--color-cetak); }
+
+.panel-ruang { position: absolute; z-index: 8; bottom: 112px; left: 292px; width: 294px; max-height: 62vh; overflow-y: auto; padding: 12px; scrollbar-width: thin; }
+.panel-ruang > header { display: flex; align-items: flex-start; gap: 8px; }
+.panel-ruang-icon { display: grid; width: 30px; height: 30px; flex: none; place-items: center; border-radius: 5px; background: #e1eadc; color: var(--color-cetak); }
+.panel-ruang header > div { min-width: 0; flex: 1; }
+.panel-ruang h2 { font-size: 14px; line-height: 1.2; font-weight: 650; }
+.panel-ruang header p { margin-top: 3px; font-size: 11px; color: var(--color-tinta-2); }
+.panel-ruang header > button { display: grid; width: 26px; height: 26px; flex: none; place-items: center; border-radius: 4px; }
+.panel-ruang header > button:hover { background: #e3ebdf; }
+.panel-ruang-info { display: flex; justify-content: space-between; gap: 6px; margin-top: 9px; font-size: 11px; color: var(--color-tinta-2); }
+.panel-ruang-info > span:last-child { display: flex; align-items: center; gap: 3px; white-space: nowrap; }
+.panel-ruang-info .online { color: var(--color-cetak); }
+.panel-ruang-info .offline { color: var(--color-telat); }
+.panel-ruang-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-top: 10px; }
+.panel-ruang-actions button { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 32px; padding: 5px 6px; border: 1px solid var(--color-garis); border-radius: 5px; background: #fff; font-size: 11.5px; font-weight: 600; }
+.panel-ruang-actions button:hover { border-color: var(--color-cetak); }
+.panel-ruang-actions .utama { border-color: var(--color-cetak); background: var(--color-cetak); color: #fff; }
+.panel-ruang-pengumuman { margin-top: 11px; padding-top: 8px; border-top: 1px solid var(--color-garis); }
+.panel-ruang-pengumuman > b { display: block; margin-bottom: 4px; font-size: 11px; }
+.panel-ruang-pengumuman button { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 5px 0; font-size: 11px; text-align: left; }
+.panel-ruang-pengumuman button span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.panel-ruang-pengumuman button small { flex: none; color: var(--color-tinta-2); }
+.panel-ruang-tugas { margin-top: 6px; font-size: 11px; color: var(--color-cetak); }
+
+.kerja-overlay { position: fixed; z-index: 60; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(8 28 22 / .48); backdrop-filter: blur(3px); }
+.kerja-dialog { width: min(600px, 96vw); max-height: 90vh; overflow-y: auto; padding: 0; box-shadow: 0 24px 70px -18px rgb(0 0 0 / .55); }
+.kerja-dialog > header { display: flex; align-items: center; gap: 11px; padding: 15px 17px; background: var(--color-mesin); color: #fff; }
+.kerja-dialog-icon { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border-radius: 6px; background: #2c5b4b; color: #ffd58c; }
+.kerja-dialog header > div { flex: 1; min-width: 0; }
+.kerja-dialog h2 { font-size: 18px; font-weight: 650; }
+.kerja-dialog header p { display: flex; align-items: center; gap: 5px; overflow: hidden; margin-top: 3px; font-size: 12px; color: #bfd4ca; text-overflow: ellipsis; white-space: nowrap; }
+.kerja-close { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 5px; }
+.kerja-close:hover { background: #2b594a; }
+.kerja-dialog form { display: grid; gap: 12px; padding: 16px 17px; }
+.kerja-dialog form > label, .kerja-grid > label { display: block; font-size: 12px; font-weight: 600; color: var(--color-tinta-2); }
+.kerja-dialog input:not([type="checkbox"]), .kerja-dialog select, .kerja-dialog textarea { display: block; width: 100%; margin-top: 5px; padding: 8px 10px; border: 1px solid var(--color-garis); border-radius: 5px; background: #fff; font: inherit; font-size: 13px; font-weight: 400; color: var(--color-tinta); }
+.kerja-dialog textarea { resize: vertical; line-height: 1.5; }
+.kerja-dialog input:focus, .kerja-dialog select:focus, .kerja-dialog textarea:focus { border-color: var(--color-cetak); outline: 1px solid var(--color-cetak); }
+.kerja-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.kerja-check { display: flex !important; align-items: center; gap: 7px; font-weight: 500 !important; }
+.kerja-check input { width: 16px; height: 16px; accent-color: var(--color-cetak); }
+.kerja-error { padding: 8px; border-radius: 4px; background: #fbe3d9; font-size: 12px; color: var(--color-telat); }
+.kerja-dialog footer { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding-top: 4px; }
+.kerja-dialog footer > span { max-width: 320px; font-size: 10.5px; line-height: 1.4; color: var(--color-tinta-2); }
+.kerja-dialog footer > div { display: flex; flex: none; gap: 6px; }
+.kerja-submit { display: flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 5px; background: var(--color-cetak); font-size: 12.5px; font-weight: 650; color: #fff; }
+.kerja-submit:hover { background: #145039; }
+
+.kerja-tabs { display: grid; grid-template-columns: .8fr .8fr 1fr 1.3fr; flex: none; border-bottom: 1px solid var(--color-garis); }
+.kerja-tabs button { display: flex; min-width: 0; height: 43px; align-items: center; justify-content: center; gap: 4px; border-bottom: 2px solid transparent; font-size: 10.5px; }
+.kerja-tabs button b { font-size: 10px; font-weight: 500; color: var(--color-tinta-2); }
+.kerja-tabs [aria-current] { border-color: var(--color-cetak); color: var(--color-cetak); font-weight: 650; }
+.kerja-baru { display: grid; gap: 8px; padding: 11px 12px 0; }
+.kerja-target { display: grid; grid-template-columns: 92px 1fr; gap: 5px; }
+.kerja-target:has(select:nth-child(3)) { grid-template-columns: 82px 45px 1fr; }
+.kerja-target select { min-width: 0; height: 32px; padding: 0 5px; border: 1px solid var(--color-garis); border-radius: 4px; background: #fff; font-size: 11px; }
+.kerja-search { margin: 9px 12px 0; }
+.kerja-content { margin-top: 9px; }
+.kerja-list { padding: 0 12px 12px; }
+.kerja-item { padding: 9px 0; border-bottom: 1px solid #e0e7db; }
+.kerja-item-head { display: flex; width: 100%; align-items: center; gap: 8px; text-align: left; }
+.kerja-item-head > span:nth-child(2) { min-width: 0; flex: 1; }
+.kerja-item-head b { display: block; overflow: hidden; font-size: 12.5px; font-weight: 620; text-overflow: ellipsis; white-space: nowrap; }
+.kerja-item-head small { display: block; overflow: hidden; margin-top: 2px; font-size: 10.5px; color: var(--color-tinta-2); text-overflow: ellipsis; white-space: nowrap; }
+.kerja-item > p { margin: 6px 0 0 16px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; }
+.kerja-priority { width: 7px; height: 7px; flex: none; border-radius: 50%; background: #91a99d; }
+.kerja-priority.penting { background: #d7a347; }
+.kerja-priority.mendesak { background: #c65c43; box-shadow: 0 0 0 3px #f5ded4; }
+.kerja-count { flex: none; font-size: 10px; color: var(--color-tinta-2); }
+.kerja-status { flex: none; padding: 2px 5px; border-radius: 4px; background: #e7eee2; font-size: 9.5px; }
+.kerja-status.selesai { background: #d7eddf; color: #1b674c; }
+.kerja-status.dibatalkan { background: #ece9e4; color: #777; }
+.kerja-detail { display: grid; gap: 6px; margin: 8px 0 0 15px; padding: 8px; border-radius: 5px; background: #edf2e8; font-size: 11px; }
+.kerja-detail > button, .kerja-detail-actions button { display: inline-flex; align-items: center; gap: 5px; width: fit-content; padding: 3px 0; color: var(--color-cetak); font-weight: 600; text-align: left; }
+.kerja-detail pre { max-height: 240px; overflow: auto; font: inherit; font-size: 11px; line-height: 1.5; white-space: pre-wrap; }
+.kerja-detail label { display: grid; grid-template-columns: 55px 1fr; align-items: center; gap: 7px; }
+.kerja-detail select { height: 29px; padding: 0 5px; border: 1px solid var(--color-garis); border-radius: 4px; background: #fff; font-size: 11px; }
+.kerja-link { display: inline-flex; align-items: center; gap: 4px; width: fit-content; color: var(--color-cetak); font-weight: 600; text-align: left; }
+.kerja-uraian { white-space: pre-wrap; }
+.kerja-detail-actions { display: flex; gap: 12px; }
+.kerja-empty { padding: 25px 15px; font-size: 12.5px; line-height: 1.6; text-align: center; color: var(--color-tinta-2); }
+.kerja-footer { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--color-garis); font-size: 10.5px; color: var(--color-tinta-2); }
+.kerja-footer button { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--color-cetak); }
+.kerja-toast { position: fixed; z-index: 70; right: 376px; bottom: 96px; display: flex; align-items: center; gap: 9px; max-width: 420px; padding: 10px 12px; border: 1px solid #a8c9ad; border-radius: 7px; background: #e5f1df; box-shadow: 0 8px 24px -8px #16382c66; font-size: 12px; }
+.kerja-toast span { flex: 1; }
+.kerja-toast button { display: grid; width: 24px; height: 24px; place-items: center; }
+
+@media (max-width: 1199px) and (min-width: 768px) {
+  .panel-ruang { left: 76px; }
+  .kerja-toast { right: 348px; }
+}
+@media (max-width: 767px) {
+  .panel-ruang { top: 102px; right: 10px; bottom: auto; left: auto; width: 270px; max-height: 38vh; }
+  .kerja-overlay { align-items: end; padding: 0; }
+  .kerja-dialog { width: 100%; max-height: 88svh; border-radius: 12px 12px 0 0; }
+  .kerja-dialog footer { flex-direction: column; align-items: stretch; }
+  .kerja-dialog footer > span { max-width: none; }
+  .kerja-dialog footer > div { justify-content: flex-end; }
+  .kerja-grid { grid-template-columns: 1fr; }
+  .kerja-toast { right: 12px; bottom: 12px; left: 12px; }
+  .kerja-target { grid-template-columns: 82px 1fr; }
+  .kerja-target:has(select:nth-child(3)) { grid-template-columns: 72px 42px 1fr; }
+  .pusat-kerja { min-height: 540px; }
+}

@@ -1,0 +1,209 @@
+[
+ {
+  "Kode": "TGS-001",
+  "Kategori": "KOM · Pengawasan Dewan Komisaris",
+  "Tugas": "Menelaah laporan berkala Direksi & menjaga amanat RUPS (75% Pendiri · 25% Publik)",
+  "Mode": "Remote",
+  "Pelaksana": "Slamet Sugiono, Sudarto & Agus Wargo",
+  "Bukti": "Risalah pengawasan Komisaris",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-002",
+  "Kategori": "KA · Telaah Komite Audit",
+  "Tugas": "Menelaah laporan keuangan konsolidasi, efektivitas kontrol internal & temuan SKAI",
+  "Mode": "Remote",
+  "Pelaksana": "Fitriani Yulianti & Eko Haryanto",
+  "Bukti": "Rekomendasi Komite Audit",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-003",
+  "Kategori": "CEO · Intake & Routing Tunggal",
+  "Tugas": "Menerima seluruh surat/proposal/tiket masuk dan mengarahkan ke PIC unit Holding",
+  "Mode": "AI",
+  "Pelaksana": "AG-01 Router & Intake (Ruang CEO)",
+  "Bukti": "Tiket bernomor + SLA",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-004",
+  "Kategori": "CEO · Risalah RUPS, Direksi & Komite Investasi",
+  "Tugas": "Menyusun agenda, kuorum, notula keputusan IC/Direksi, dan tindak lanjut",
+  "Mode": "AI",
+  "Pelaksana": "AG-17 Document Generator + Ratna Dini M + M. Hafiz Khairussalam",
+  "Bukti": "Risalah resmi bertanda tangan",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-005",
+  "Kategori": "CEO · Kontrak, Akta & Kearsipan Hukum",
+  "Tugas": "Meninjau draf perjanjian, jadwal perpanjangan izin NIB/KBLI, dan indeks arsip 7 PT",
+  "Mode": "AI",
+  "Pelaksana": "AG-17 Document Generator + AG-13 Compliance & Legal Watch + M. Hafiz Khairussalam",
+  "Bukti": "Kontrak final & arsip terindeks",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-006",
+  "Kategori": "CEO · Ringkasan Eksekutif Harian Holding",
+  "Tugas": "Menggabungkan posisi kas, NAV 7 PT, risiko, dan tiket mendesak pukul 07.30 WIB",
+  "Mode": "AI",
+  "Pelaksana": "AG-18 AI Office Orchestrator (Ruang CEO)",
+  "Bukti": "Briefing 1 halaman Direksi & Komut",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-007",
+  "Kategori": "CEO · Keputusan Komite Investasi & Tanda Tangan Induk",
+  "Tugas": "Menyetujui alokasi modal sesuai IPS dan menandatangani perjanjian mengikat",
+  "Mode": "On-site",
+  "Pelaksana": "M. Hafiz Khairussalam + Direksi / Komut",
+  "Bukti": "Keputusan IC & akta resmi",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-008",
+  "Kategori": "SKAI · Audit Keuangan Internal",
+  "Tugas": "Menguji kebenaran jurnal PSAK 65/71, mutasi kas, payroll, dan kepatuhan anggaran",
+  "Mode": "Remote",
+  "Pelaksana": "Rosita Diana & Santi Fandiani (SKAI)",
+  "Bukti": "Laporan hasil audit keuangan",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-009",
+  "Kategori": "SKAI · Audit Operasional & Fisik 6 Anak Usaha",
+  "Tugas": "Inspeksi uji petik operasional gerai, kebun, properti, brankas, dan rantai SHA-256",
+  "Mode": "On-site",
+  "Pelaksana": "Rosita Diana & Ihya Ulumudin (SKAI)",
+  "Bukti": "Berita acara audit operasional",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-010",
+  "Kategori": "RSK · Pemantauan Batas Risiko & Regulasi 24 Jam",
+  "Tugas": "Memantau batas konsentrasi IPS, drawdown, eksposur likuiditas, dan aturan OJK/pajak",
+  "Mode": "AI",
+  "Pelaksana": "AG-13 Compliance & Legal Watch (Ruang RSK)",
+  "Bukti": "Peringatan dini & skor risiko",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-011",
+  "Kategori": "RSK · Veto Risiko & Kepatuhan Pra-Transaksi",
+  "Tugas": "Memeriksa kepatuhan KBLI/AML/KYC dan profil risiko sebelum modal dicairkan",
+  "Mode": "Remote",
+  "Pelaksana": "Siti Rachmawati (RSK)",
+  "Bukti": "Persetujuan/veto kepatuhan tertulis",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-012",
+  "Kategori": "KEU · Manajemen Kas, SBN & Dual-Control Bank",
+  "Tugas": "Mengelola penempatan kas/SBN holding dan otorisasi pencairan dana 2 tanda tangan",
+  "Mode": "Remote",
+  "Pelaksana": "Sri Sugiarti (CFO)",
+  "Bukti": "Instruksi bank dual-control",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-013",
+  "Kategori": "KEU · Rekonsiliasi 3 Arah, Jurnal & Pajak CoreTax",
+  "Tugas": "Mencocokkan mutasi bank/kustodian dengan buku besar, menyusun e-Faktur & SPT",
+  "Mode": "AI",
+  "Pelaksana": "AG-14 Finance & Tax Agent + Dian Ramadhani (M-AK)",
+  "Bukti": "Buku besar H+5 & bukti lapor SPT",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-014",
+  "Kategori": "KEU · Atribusi Kinerja Portofolio Konsolidasi",
+  "Tugas": "Menghitung TWR, XIRR, atribusi imbal hasil 16 kelas aset & dividen anak usaha",
+  "Mode": "AI",
+  "Pelaksana": "AG-12 Portfolio Monitoring & Reporting + Dian Ramadhani",
+  "Bukti": "Laporan atribusi bulanan",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-015",
+  "Kategori": "DIROPS · Komando Operasional & Kontinuitas Layanan",
+  "Tugas": "Menyelaraskan eksekusi lintas Ekosistem 6 PT, SDM, dan Pemasaran serta kesiapan BCP",
+  "Mode": "Remote",
+  "Pelaksana": "M. Ikhwan Dianto (COO)",
+  "Bukti": "Evaluasi SLA operasional grup",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-016",
+  "Kategori": "EKO · Kendali Satu Pintu 6 PT Anak Usaha",
+  "Tugas": "Mengevaluasi kinerja mingguan ENT-AGRI, ENT-DIGIP, ENT-GERAI, ENT-KOLEK, ENT-PROP, ENT-SSKAI",
+  "Mode": "Remote",
+  "Pelaksana": "Aurel (Direktur Bisnis & Komersial)",
+  "Bukti": "Rapor kinerja 6 PT anak usaha",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-017",
+  "Kategori": "EKO · Analisis Deal Memo, Data Room & Valuasi",
+  "Tugas": "Menyusun memo investasi 2 halaman, checklist DD, dan valuasi 3 skenario",
+  "Mode": "AI",
+  "Pelaksana": "AG-02, AG-03 & AG-04 + Aurel (Ruang EKO)",
+  "Bukti": "Paket bahan Komite Investasi",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-018",
+  "Kategori": "EKO · Pemantauan Pasar, Makro, Kripto & Bisnis Digital",
+  "Tugas": "Memantau indikator makro/suku bunga, eksposur on-chain, trafik SaaS & royalti HKI",
+  "Mode": "AI",
+  "Pelaksana": "AG-05, AG-10 & AG-11 + Aurel (Ruang EKO)",
+  "Bukti": "Dashboard pasar & digital harian",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-019",
+  "Kategori": "EKO · Koordinasi Properti, Gerai Fisik, Agri & Koleksi",
+  "Tugas": "Memantau sewa/PBB properti, SLA gerai/vending, panen kebun, dan keaslian aset brankas",
+  "Mode": "AI",
+  "Pelaksana": "AG-06, AG-07, AG-08 & AG-09 + Aurel (Ruang EKO)",
+  "Bukti": "Laporan aset riil terverifikasi",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-020",
+  "Kategori": "EKO · Inspeksi Lapangan & Serah-Terima Aset Anak Usaha",
+  "Tugas": "Verifikasi fisik tanah/properti, panen agrikultur, pembukaan gerai & penyimpanan brankas",
+  "Mode": "On-site",
+  "Pelaksana": "Aurel + M. Ikhwan Dianto + Mitra Kustodian/KJPP",
+  "Bukti": "Berita acara fisik & dokumentasi",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-021",
+  "Kategori": "SDM · Pengelolaan 17 posisi SDM Holding, e-KYC & Rekrutmen",
+  "Tugas": "Mengelola administrasi pejabat Holding, verifikasi biometrik, payroll, cuti & seleksi karier",
+  "Mode": "Remote",
+  "Pelaksana": "Auri (Direktur HRD & PR)",
+  "Bukti": "Rekap SDM, e-KYC & payroll 17 personel",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-022",
+  "Kategori": "PEM · Kemitraan Komersial, Branding & Komunikasi Publik",
+  "Tugas": "Mengembangkan kemitraan usaha 6 PT dan menyusun komunikasi pemangku kepentingan",
+  "Mode": "Remote",
+  "Pelaksana": "Aura (Direktur Pemasaran & Pengembangan Usaha) + output AG-15 (Ruang CEO)",
+  "Bukti": "MoU kemitraan & rilis resmi",
+  "Status": "Aktif"
+ },
+ {
+  "Kode": "TGS-023",
+  "Kategori": "VENDOR · Akuntan Publik (KAP), KJPP, Notaris & Konsultan Pajak",
+  "Tugas": "Audit eksternal tahunan, penilaian wajar aset, akta autentik & opini perpajakan",
+  "Mode": "Vendor",
+  "Pelaksana": "Mitra Eksternal Resmi diawasi Sri Sugiarti, Siti Rachmawati & Komite Audit",
+  "Bukti": "Opini KAP, laporan KJPP & akta notaris",
+  "Status": "Aktif"
+ }
+]

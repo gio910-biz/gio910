@@ -1,0 +1,277 @@
+[
+ {
+  "judul": "01 Grup & tata kelola",
+  "items": [
+   {
+    "href": "/",
+    "label": "Portal utama",
+    "desc": "Kantor AI dan akses grup"
+   },
+   {
+    "href": "https://gio910gerai.wordpress.com/tentang/",
+    "label": "Tujuh entitas",
+    "desc": "Peran induk dan enam unit usaha"
+   },
+   {
+    "href": "/organisasi.html",
+    "label": "Bagan organisasi",
+    "desc": "Posisi SDM dan agen AI"
+   },
+   {
+    "href": "/karir.html",
+    "label": "Karir",
+    "desc": "Rekrutmen dan asesmen"
+   },
+   {
+    "href": "/ekosistem.html",
+    "label": "Pusat ekosistem",
+    "desc": "Internal · register lintas unit"
+   },
+   {
+    "href": "/rcos.html",
+    "label": "RCOS",
+    "desc": "Internal · keuangan, SDM dan operasi"
+   },
+   {
+    "href": "/parameter.html",
+    "label": "Parameter",
+    "desc": "Internal · konfigurasi"
+   }
+  ]
+ },
+ {
+  "judul": "02 Belanja & layanan",
+  "items": [
+   {
+    "href": "/gerai.html#store",
+    "label": "Gerai Online",
+    "desc": "Fisik, digital, jasa dan dropship"
+   },
+   {
+    "href": "/gerai.html#affiliate",
+    "label": "Afiliasi",
+    "desc": "Program referral dan mitra"
+   },
+   {
+    "href": "/gerai.html#orders",
+    "label": "Pesanan saya",
+    "desc": "Riwayat dan akses pembelian"
+   },
+   {
+    "href": "/gerai.html#vending",
+    "label": "Vending",
+    "desc": "Produk kemasan, cas HP dan Wi-Fi"
+   },
+   {
+    "href": "/lokal.html",
+    "label": "Direktori & promo",
+    "desc": "Vending, Dropbox paket dan Gerai Offline"
+   },
+   {
+    "href": "/info.html",
+    "label": "Panduan mesin",
+    "desc": "Cara beli, ambil paket dan bantuan"
+   },
+   {
+    "href": "/lokasi-gio910.html",
+    "label": "Lokasi Gerai",
+    "desc": "Alamat dan peta lokasi Gerai"
+   },
+   {
+    "href": "/vending.html",
+    "label": "Vending & layanan mesin",
+    "desc": "Informasi dan akses mesin"
+   },
+   {
+    "href": "/Menu-Kasir-GIO910.html",
+    "label": "Simulasi menu kasir",
+    "desc": "Demo · tidak mencatat transaksi atau stok"
+   },
+   {
+    "href": "/pos.html",
+    "label": "Kasir POS",
+    "desc": "Staf · makanan dan minuman gerai"
+   }
+  ]
+ },
+ {
+  "judul": "03 Buku, analisa & jasa",
+  "items": [
+   {
+    "href": "/member-buku.html",
+    "label": "Member Buku",
+    "desc": "Akses baca dan pesanan buku"
+   },
+   {
+    "href": "/zoom.html",
+    "label": "Jasa Zoom",
+    "desc": "Jadwal dan ketentuan reservasi"
+   },
+   {
+    "href": "/analisa.html",
+    "label": "Analisa pribadi",
+    "desc": "Portofolio pengguna, terpisah dari grup"
+   },
+   {
+    "href": "/analisa-pro.html",
+    "label": "Terminal Pro",
+    "desc": "Akses berlangganan"
+   },
+   {
+    "href": "/Preview-Ebook.html",
+    "label": "Pratinjau e-book",
+    "desc": "Ringkasan buku · bukan akses lengkap"
+   },
+   {
+    "href": "/Gerai-GIO910.html",
+    "label": "Halaman buku Gerai",
+    "desc": "Informasi buku · status penjualan mengikuti halaman"
+   },
+   {
+    "href": "/copy-hub.html",
+    "label": "Copy Hub",
+    "desc": "Konten, domain dan lisensi"
+   },
+   {
+    "href": "/seo/widget-ig-freename-kontak.html",
+    "label": "Kontak & konsultasi",
+    "desc": "Minat domain dan permintaan informasi"
+   }
+  ]
+ },
+ {
+  "judul": "04 Media & kemitraan",
+  "items": [
+   {
+    "href": "/iklan.html#apply",
+    "label": "Iklan layar",
+    "desc": "Tarif per layar dan slot · bonus online lokal"
+   },
+   {
+    "href": "/iklan.html#mitra",
+    "label": "Mitra lokasi",
+    "desc": "Pengajuan lahan atau tempat"
+   },
+   {
+    "href": "/iklan.html#report",
+    "label": "Laporan iklan",
+    "desc": "Akses pengiklan"
+   },
+   {
+    "href": "/layar.html",
+    "label": "Layar iklan",
+    "desc": "Pratinjau layar · aktivasi memerlukan perangkat dan akses"
+   },
+   {
+    "href": "/kit-cetak.html",
+    "label": "Kit cetak",
+    "desc": "QR resmi dan rancangan mesin"
+   },
+   {
+    "href": "https://gio910gerai.wordpress.com/",
+    "label": "WordPress Gerai",
+    "desc": "Publikasi dan rekomendasi"
+   },
+   {
+    "href": "https://gio910gerai.wordpress.com/artikel-berita-resmi-pt-gio910/",
+    "label": "Arsip artikel",
+    "desc": "Informasi mengikuti tanggal terbit"
+   },
+   {
+    "href": "https://wa.me/6285195516910",
+    "label": "WhatsApp Gerai",
+    "desc": "0851-9551-6910"
+   }
+  ]
+ },
+ {
+  "judul": "05 Investasi & pekerjaan",
+  "items": [
+   {
+    "href": "/investasi.html",
+    "label": "Investasi grup",
+    "desc": "Internal · modal sendiri dan portofolio"
+   },
+   {
+    "href": "/pages/aset.html",
+    "label": "Katalog aset",
+    "desc": "Kategori kajian, bukan bukti kepemilikan"
+   },
+   {
+    "href": "/pages/ringkas.html",
+    "label": "Ringkasan",
+    "desc": "Model kerja holding"
+   },
+   {
+    "href": "/pages/dokumen.html",
+    "label": "Dokumen",
+    "desc": "Pustaka templat dan draf"
+   },
+   {
+    "href": "/pages/inv.html",
+    "label": "Struktur investasi",
+    "desc": "Internal · mandat investasi"
+   },
+   {
+    "href": "/pages/tugas.html",
+    "label": "Tugas",
+    "desc": "Internal · penugasan"
+   },
+   {
+    "href": "/pages/alur.html",
+    "label": "Alur kerja",
+    "desc": "Internal · koordinasi"
+   },
+   {
+    "href": "/pages/vendor.html",
+    "label": "Vendor",
+    "desc": "Internal · pihak ketiga dan biaya"
+   }
+  ]
+ },
+ {
+  "judul": "06 Teknologi & kontinuitas",
+  "items": [
+   {
+    "href": "/kendali.html",
+    "label": "Pusat Kendali",
+    "desc": "Internal · operasi dan pemulihan"
+   },
+   {
+    "href": "/login.html",
+    "label": "Masuk akun",
+    "desc": "Akses sesuai hak pengguna"
+   },
+   {
+    "href": "/pages/",
+    "label": "Direktori halaman",
+    "desc": "Ringkasan, aset, organisasi dan pekerjaan"
+   },
+   {
+    "href": "/pages/unduh.html",
+    "label": "Distribusi aplikasi",
+    "desc": "Ketersediaan mengikuti tautan rilis"
+   },
+   {
+    "href": "/dao/full/dao-full-console.html",
+    "label": "DAO Full",
+    "desc": "Ruang uji tata kelola"
+   },
+   {
+    "href": "/dao/hybrid/dao-hybrid-widget.html",
+    "label": "DAO Hybrid",
+    "desc": "Ruang uji tata kelola"
+   },
+   {
+    "href": "/dao/",
+    "label": "Ruang uji DAO",
+    "desc": "Hybrid dan Full DAO · bukan transaksi toko"
+   },
+   {
+    "href": "https://gio910-portal-cermin-xi.vercel.app/",
+    "label": "Cermin T2",
+    "desc": "Cadangan · versi dapat berbeda dari portal utama"
+   }
+  ]
+ }
+]
