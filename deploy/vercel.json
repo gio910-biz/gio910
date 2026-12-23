@@ -73,6 +73,78 @@
   ],
   "rewrites": [
     {
+      "source": "/saran.js",
+      "destination": "/halaman/analisa/saran.js"
+    },
+    {
+      "source": "/timing.js",
+      "destination": "/halaman/analisa/timing.js"
+    },
+    {
+      "source": "/exit.js",
+      "destination": "/halaman/analisa/exit.js"
+    },
+    {
+      "source": "/skor.js",
+      "destination": "/halaman/analisa/skor.js"
+    },
+    {
+      "source": "/radar.js",
+      "destination": "/halaman/analisa/radar.js"
+    },
+    {
+      "source": "/aset.js",
+      "destination": "/halaman/analisa/aset.js"
+    },
+    {
+      "source": "/trader.js",
+      "destination": "/halaman/analisa/trader.js"
+    },
+    {
+      "source": "/bandar.js",
+      "destination": "/halaman/analisa/bandar.js"
+    },
+    {
+      "source": "/analisis.js",
+      "destination": "/halaman/analisa/analisis.js"
+    },
+    {
+      "source": "/pusat.js",
+      "destination": "/halaman/analisa/pusat.js"
+    },
+    {
+      "source": "/rekening.js",
+      "destination": "/halaman/analisa/rekening.js"
+    },
+    {
+      "source": "/academy.js",
+      "destination": "/halaman/analisa/academy.js"
+    },
+    {
+      "source": "/praktik.js",
+      "destination": "/halaman/analisa/praktik.js"
+    },
+    {
+      "source": "/real.js",
+      "destination": "/halaman/analisa/real.js"
+    },
+    {
+      "source": "/real.css",
+      "destination": "/halaman/analisa/real.css"
+    },
+    {
+      "source": "/pro.html",
+      "destination": "/halaman/analisa/pro.html"
+    },
+    {
+      "source": "/bank.json",
+      "destination": "/halaman/analisa/bank.json"
+    },
+    {
+      "source": "/ref/:path*",
+      "destination": "/halaman/analisa/ref/:path*"
+    },
+    {
       "source": "/api/cron/daily",
       "destination": "/api/cron-daily"
     },
