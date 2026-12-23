@@ -1,6 +1,6 @@
 /* GIO910 RCOS v8.5.3 Zero-Trust Unified Ecosystem — Resilient Offline-First Service Worker */
 const CACHE_NAME = 'gio910-rcos-v853-zero-trust-20261201';
-const PRECACHE = ['/', '/index.html', '/portal.html', '/rcos.html', '/investasi.html', '/gerai.html', '/karir.html', '/parameter.html', '/ekosistem.html', '/manifest.webmanifest', '/manifest.json', '/assets/kai-config.js', '/assets/tailwind.css', '/assets/kai-theme.css'];
+const PRECACHE = ['/', '/index.html', '/portal.html', '/halaman/rcos/rcos.html', '/halaman/investasi/investasi.html', '/halaman/gerai/gerai.html', '/halaman/karir/karir.html', '/halaman/parameter/parameter.html', '/halaman/ekosistem/ekosistem.html', '/manifest.webmanifest', '/manifest.json', '/aset/assets/kai-config.js', '/aset/assets/tailwind.css', '/aset/assets/kai-theme.css'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url)))).then(() => self.skipWaiting()));
 });

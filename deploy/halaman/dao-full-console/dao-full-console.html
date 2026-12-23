@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Konsol Full DAO — Gio910Token &amp; Gio910Governor (On-Chain)</title>
+    <style>
+      :root { --bg: #0b1220; --card: #131f36; --bd: #22365c; --tx: #e8eefc; --mt: #9fb0d0; --ac: #38bdf8; --ok: #34d399; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--tx); font: 14px/1.5 system-ui, -apple-system, sans-serif; }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 18px 14px 64px; }
+      .card { background: var(--card); border: 1px solid var(--gio-accent-border, var(--bd)); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+      h1 { margin: 0 0 6px; font-size: 20px; }
+      h2 { margin: 0 0 10px; font-size: 15px; color: var(--gio-accent, #7dd3fc); }
+      .muted { color: var(--mt); font-size: 13px; margin: 0; }
+      .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+      input, textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #2b4370; background: #0b1220; color: #fff; font: 13px ui-monospace, monospace; }
+      .row > input { flex: 1 1 220px; width: auto; }
+      button { padding: 10px 14px; border-radius: 8px; border: 1px solid var(--gio-accent, var(--ac)); background: var(--gio-accent, var(--ac)); color: var(--gio-accent-ink, #052230); font-weight: 800; font-size: 13px; cursor: pointer; }
+      button.sec { background: #182845; border-color: #2b4370; color: #cfe0ff; }
+      button.ok { background: var(--ok); border-color: var(--ok); color: #052e22; }
+      .prop { border: 1px solid #2b4370; background: #0f1a2c; border-radius: 12px; padding: 14px; margin-top: 10px; }
+      code { background: #080e1a; padding: 2px 6px; border-radius: 5px; font-size: 12px; color: #fbbf24; }
+    
+      .mode5-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding:10px 14px; border-radius:12px; background:linear-gradient(135deg,#0f1c34,#162744); border:1px solid #2b4470; margin-bottom:16px; }
+      .mode5-bar .m5-lbl { font-size:11px; font-weight:800; letter-spacing:.5px; color:#7dd3fc; margin-right:6px; text-transform:uppercase; }
+      .mode5-bar a { font-size:12px; font-weight:700; padding:5px 10px; border-radius:999px; background:#1c2d4a; color:#dbeafe; text-decoration:none; border:1px solid #304b78; }
+      .mode5-bar a.active { background:#0284c7; border-color:#38bdf8; color:#fff; }
+      .mode5-bar a:hover { background:#243a60; }
+      .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-top:8px; }
+      .kpi-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:12px; }
+      .kpi { background:#0d1629; border:1px solid #213457; border-radius:10px; padding:10px 12px; }
+      .kpi .k-lbl { font-size:11px; color:#93a6c8; text-transform:uppercase; letter-spacing:.4px; }
+      .kpi .k-val { font-size:16px; font-weight:800; color:#e8eefc; margin-top:3px; }
+      .guardrail { background:rgba(16,185,129,.1); border:1px solid rgba(16,185,129,.35); color:#a7f3d0; padding:10px 12px; border-radius:10px; font-size:12.5px; margin-top:10px; }
+      .badge-ok { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.4); }
+      .badge-warn { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(245,158,11,.18); color:#fcd34d; border:1px solid rgba(245,158,11,.4); }
+      .badge-info { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(56,189,248,.4); }
+      select { background:#0b1220; border:1px solid #2a3d61; color:#e8eefc; border-radius:8px; padding:8px 10px; font-size:13px; }
+      pre.sol-code { background:#070d18; border:1px solid #1f3356; border-radius:10px; padding:12px; font-size:11.5px; color:#cbd5e1; max-height:240px; overflow:auto; white-space:pre; margin-top:8px; }
+      .tx-item { font-size:12px; padding:8px 10px; border-radius:8px; background:#0d1629; border:1px solid #1e3154; margin-top:6px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+    </style>
+    <link rel="stylesheet" href="/aset/assets/kai-unified-hub.css?v=20261128v45" />
+  <style id="gio-audit-mobile-select">#sel-sol-file{min-width:0;max-width:100%;width:100%;box-sizing:border-box}</style></head>
+  <body>
+<!-- GIO910 v8.4 INTERNAL SSO AUTH GATE -->
+<style>
+  #gioV84Gate{position:fixed;inset:0;z-index:9500;background:rgba(9,14,26,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e8eefc}
+  #gioV84Gate .gcard{width:100%;max-width:430px;background:#111b2e;border:1px solid #233556;border-radius:16px;padding:26px;box-shadow:0 20px 55px rgba(0,0,0,.6)}
+  #gioV84Gate input{width:100%;padding:10px 12px;margin:6px 0 10px;border-radius:9px;border:1px solid #233556;background:#0b1220;color:#e8eefc;font-size:13px;box-sizing:border-box}
+  #gioV84Gate button{width:100%;padding:10px 14px;border-radius:9px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+</style>
+<script>
+(function(){
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function saveTok(tok, user){
+    if (!UUID_RE.test(tok || "")) return;
+    try {
+      localStorage.setItem("gio_session_token", tok);
+      localStorage.setItem("kai_session_token", tok);
+      localStorage.setItem("gio910_session", tok);
+      localStorage.setItem("rcos_session_token", tok);
+      if (user) localStorage.setItem("rcos_session_user", JSON.stringify(user));
+      localStorage.setItem("gio910_shared_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc", ts: Date.now() }));
+      sessionStorage.setItem("hi_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+      localStorage.setItem("kai_copyhub_admin_sess_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+    } catch(_){}
+  }
+  function getTok(){
+    try {
+      const m = (location.hash || "").match(/sso=([0-9a-f-]{36})/i);
+      if (m && UUID_RE.test(m[1])) { saveTok(m[1], null); history.replaceState(null, "", location.pathname + location.search); return m[1]; }
+    } catch(_){}
+    for (const k of ["gio_session_token","kai_session_token","gio910_session","rcos_session_token"]) {
+      const t = localStorage.getItem(k) || "";
+      if (UUID_RE.test(t.trim())) return t.trim();
+    }
+    try { const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null"); if (sh && sh.token && UUID_RE.test(sh.token)) return sh.token; } catch(_){}
+    try { const hi = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null"); if (hi && hi.token && UUID_RE.test(hi.token)) return hi.token; } catch(_){}
+    try { const ks = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}"); const last = Object.keys(ks).pop(); if (last && UUID_RE.test(last)) return last; } catch(_){}
+    return "";
+  }
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const tok = getTok();
+    if (tok && (url.includes("/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+      init = Object.assign({}, init || {});
+      const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
+      if (url.includes("gio910-api")) {
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      } else if (url.includes("gio910-ops")) {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+      } else {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      }
+      init.headers = h;
+    }
+    return origFetch(input, init);
+  };
+  function mountGate() {
+    const existing = getTok();
+    if (existing) { saveTok(existing, null); return; }
+    const div = document.createElement("div");
+    div.id = "gioV84Gate";
+    div.style.zIndex = "9500";
+    div.innerHTML = `<div class="gcard" style="max-width:460px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+        <span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)">BIOMETRIK e-KYC · KTP/KIA/PASPOR</span>
+        <span style="font-size:11px;color:#93a6c8">Zero-Downgrade RBAC</span>
+      </div>
+      <h2 style="margin:6px 0 6px;font-size:18px">🛡️ Gerbang Biometrik e-KYC PT GIO910</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#93a6c8;line-height:1.55">Modul internal PT GIO910 wajib verifikasi <b>Muka (cocok KTP/KIA/Paspor) + Maps</b> dengan 1 dari 2 jalur resmi (sekali verifikasi aktif di seluruh 18 modul ekosistem):</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+        <div style="background:#0b241d;border:1px solid #175c49;border-radius:8px;padding:7px 10px;font-size:12px;color:#6ee7b7">🎙️ <b>Jalur 1:</b> Muka (KTP/KIA/Paspor) + Suara + Maps</div>
+        <div style="background:#0e2139;border:1px solid #264b7a;border-radius:8px;padding:7px 10px;font-size:12px;color:#7dd3fc">🔐 <b>Jalur 2:</b> Muka (KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</div>
+      </div>
+      <button id="gioGateBtn" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC &amp; Masuk</button>
+      <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
+      <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
+        <a href="/halaman/gerai/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/halaman/karir/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+      </div>
+    </div>`;
+    document.body.appendChild(div);
+    const launchBio = () => {
+      const msg = document.getElementById("gioGateMsg");
+      if (window.__KAI_SECURITY__ && typeof window.__KAI_SECURITY__.openBiometricEntryModal === "function") {
+        window.__KAI_SECURITY__.openBiometricEntryModal({
+          onSuccess: (res) => {
+            if (res && res.token) saveTok(res.token, res.user || null);
+            div.remove();
+            location.reload();
+          }
+        }).catch((e) => { if (msg && e && e.message) msg.textContent = e.message; });
+      } else if (msg) {
+        msg.textContent = "Memuat modul Biometrik e-KYC, silakan klik ulang dalam 1 detik…";
+      }
+    };
+    document.getElementById("gioGateBtn").addEventListener("click", launchBio);
+    document.getElementById("gioGateOnboardBtn").addEventListener("click", () => {
+      if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openInitialKycOnboarding === "function") {
+        window.KAI_ACCESS_HUB.openInitialKycOnboarding();
+      }
+    });
+  }
+  window.__GIO_AUTH_GATE__ = { getTok, saveTok, mountGate };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGate);
+  else mountGate();
+})();
+</script>
+<!-- /GIO910 v8.4 INTERNAL SSO AUTH GATE -->
+
+    <div class="wrap">
+      <nav class="mode5-bar" aria-label="Navigasi Ekosistem DAO PT GIO910">
+        <span class="m5-lbl">Ekosistem DAO (7 PT · 4 Metode) ·</span>
+        <a href="/dao/hybrid/dao-hybrid-widget.html">Hybrid DAO</a>
+        <a href="/dao/full/dao-full-console.html" class="active">Full DAO</a>
+        
+      </nav>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <h1 style="margin:0">Full DAO On-Chain Console (<code>Gio910Governor</code> · OpenZeppelin v5)</h1>
+          <span id="full-mode-badge" class="badge-info">v8.5.0 · ERC20Votes + Timelock + IPFS AES-256</span>
+        </div>
+        <p class="muted" style="margin-top:8px">Eksekusi tata kelola &amp; kas Holding on-chain melalui <b>MetaMask / EIP-1193</b>, token suara <b>G910 (ERC20Votes)</b>, <b>TimelockController</b>, enkripsi dokumen <b>AES-256-GCM (<code>.kaienc</code>)</b> sebelum IPFS, serta registri kontrak &amp; log transaksi persisten di <b>Supabase Postgres, Google Sheets &amp; Notion</b>.</p>
+        <div class="kpi-row">
+          <div class="kpi"><div class="k-lbl">Jaringan Aktif</div><div class="k-val" id="kpi-chain">Base Sepolia (84532)</div></div>
+          <div class="kpi"><div class="k-lbl">Kontrak Terverifikasi</div><div class="k-val" id="kpi-contracts">Memuat…</div></div>
+          <div class="kpi"><div class="k-lbl">Saldo / Hak Suara G910</div><div class="k-val" id="kpi-votes">—</div></div>
+          <div class="kpi"><div class="k-lbl">Log Transaksi On-Chain</div><div class="k-val" id="kpi-txcount">0</div></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="btn-connect" type="button">Hubungkan Dompet Web3 (MetaMask)</button>
+          <button id="btn-switch-net" type="button" class="sec">Pindah Jaringan MetaMask</button>
+          <span id="wallet-info" class="muted">Belum terhubung (Registri Proposal &amp; Kontrak Postgres tetap aktif)</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>1. Registri Smart Contract &amp; Delegasi Hak Suara (Persisten di Postgres)</h2>
+        <div class="grid2">
+          <div>
+            <label class="muted" style="font-size:12px;display:block;margin-bottom:4px">Pilih Jaringan Blockchain</label>
+            <select id="sel-full-net" style="width:100%">
+              <option value="base-sepolia" selected>Base Sepolia (L2 Testnet · Chain 84532 — Uji Coba Gratis)</option>
+              <option value="base">Base Mainnet (L2 · Chain 8453 — Produksi)</option>
+              <option value="sepolia">Ethereum Sepolia (Testnet · Chain 11155111)</option>
+              <option value="ethereum">Ethereum Mainnet (Chain 1)</option>
+              <option value="arbitrum">Arbitrum One (Chain 42161)</option>
+            </select>
+          </div>
+          <div>
+            <label class="muted" style="font-size:12px;display:block;margin-bottom:4px">Alamat <code>Gio910Token</code> (ERC20Votes)</label>
+            <input id="inp-token" type="text" placeholder="0x... (hasil deploy Gio910Token.sol)" style="width:100%" />
+          </div>
+          <div>
+            <label class="muted" style="font-size:12px;display:block;margin-bottom:4px">Alamat <code>Gio910Governor</code></label>
+            <input id="inp-gov" type="text" placeholder="0x... (hasil deploy Gio910Governor.sol)" style="width:100%" />
+          </div>
+          <div>
+            <label class="muted" style="font-size:12px;display:block;margin-bottom:4px">Alamat <code>Gio910Timelock</code> (Kas Holding)</label>
+            <input id="inp-timelock" type="text" placeholder="0x... (hasil deploy Gio910Timelock.sol)" style="width:100%" />
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btn-save-contracts" type="button" class="ok">Simpan Alamat Kontrak ke Postgres (Pemilik)</button>
+          <button id="btn-status" type="button">Cek Saldo &amp; Hak Suara</button>
+          <button id="btn-delegate" type="button" class="sec">Aktifkan Hak Suara Saya (Delegate)</button>
+          <button id="btn-load-props" type="button" class="sec">Muat Proposal On-Chain + Postgres</button>
+        </div>
+        <p id="gov-status" class="muted" style="margin-top:8px">Pilih jaringan (disarankan uji coba dulu di <b>Base Sepolia 84532</b>), deploy 3 kontrak di Remix IDE di bawah, lalu simpan alamat <code>0x...</code> ke Postgres.</p>
+      </div>
+
+      <div class="card">
+        <h2>2. Deploy Smart Contract Cepat (Salin Kode Solidity → Remix IDE)</h2>
+        <p class="muted">Urutan deploy: <b>(1) <code>Gio910Token.sol</code></b> → <b>(2) <code>Gio910Timelock.sol</code></b> → <b>(3) <code>Gio910Governor.sol</code></b> → berikan <code>PROPOSER_ROLE</code> ke Governor → simpan 3 alamat <code>0x...</code> pada bagian 1 di atas.</p>
+        <div class="row" style="margin-top:8px">
+          <select id="sel-sol-file">
+            <option value="Gio910FullDAO_Remix.sol" selected>★ ALL-IN-ONE: Gio910FullDAO_Remix.sol (1 File untuk 3 Kontrak di Remix!)</option>
+            <option value="Gio910Token.sol">1. Gio910Token.sol (ERC20Votes · Maks 10 Juta G910)</option>
+            <option value="Gio910Timelock.sol">2. Gio910Timelock.sol (Kas Holding / Treasury)</option>
+            <option value="Gio910Governor.sol">3. Gio910Governor.sol (Voting &amp; Kuorum 10%)</option>
+          </select>
+          <button id="btn-copy-sol" type="button" class="ok">Salin Kode Solidity</button>
+          <a class="btn sec" target="_blank" rel="noopener noreferrer" href="https://remix.ethereum.org/">Buka Remix IDE ↗</a>
+          <a class="btn sec" target="_blank" rel="noopener noreferrer" href="https://www.alchemy.com/faucets/base-sepolia">Faucet Base Sepolia Gratis ↗</a>
+        </div>
+        <p id="sol-msg" class="muted" style="margin-top:6px"></p>
+        <pre id="sol-preview" class="sol-code">Memuat kode kontrak Solidity…</pre>
+      </div>
+
+      <div class="card">
+        <h2>3. Ajukan Proposal Pengeluaran Kas Timelock (On-Chain + Sinkron Portal)</h2>
+        <div class="row">
+          <input id="inp-to" type="text" placeholder="Alamat penerima dana (0x...)" />
+          <input id="inp-eth" type="text" placeholder="Jumlah ETH / native token (mis. 0.01)" />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <select id="full-prop-entity" style="max-width:340px">
+            <option value="ENT-HOLD">ENT-HOLD · PT Holding (Kas Induk &amp; Timelock)</option>
+            <option value="ENT-GERAI">ENT-GERAI · PT Gerai (Capex &amp; Dividen 40%)</option>
+            <option value="ENT-PROP">ENT-PROP · PT Properti (Capex &amp; REIT/DIRE)</option>
+            <option value="ENT-DIGIP">ENT-DIGIP · PT Digital &amp; IP (Domain Web3 &amp; RWA)</option>
+            <option value="ENT-AGRI">ENT-AGRI · PT Agri (Greenhouse &amp; ESG Bond)</option>
+            <option value="ENT-KOLEK">ENT-KOLEK · PT Koleksi &amp; Kustodian (Brankas)</option>
+          </select>
+          <span class="muted" style="font-size:11.5px;align-self:center">🔒 ENT-SSKAI (SDM/KTP/Payroll) &amp; POS Kasir dikecualikan dari on-chain demi privasi &amp; kecepatan.</span>
+        </div>
+        <div style="margin-top:8px">
+          <textarea id="inp-desc" rows="3" placeholder="Judul &amp; rincian proposal (misal: Pencairan Dana Infrastruktur Web3 &amp; Domain Q1 2027)"></textarea>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="btn-propose" type="button">Kirim Proposal On-Chain (MetaMask)</button>
+          <button id="btn-sync-reg" type="button" class="sec">Catat Draf Proposal On-Chain ke Postgres + Sheets + Notion</button>
+        </div>
+        <p id="prop-tx" class="muted" style="margin-top:8px"></p>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.28);font-size:12px;color:#a7f3d0">
+          ⚡ <b>Zero-Remix Base Sepolia (84532) Siap Deploy:</b> Kontrak <code>Gio910Token</code>, <code>Gio910Timelock</code>, <code>Gio910Governor</code> (<code>solc 0.8.24</code>) &amp; <code>Safe v1.4.1</code> telah lolos simulasi <code>eth_call</code> di RPC Base Sepolia. Alamat deployer testnet: <code>0xe3d246948B9fCE4588e9B64cF1FF4c5652E2f678</code>.
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h2 style="margin:0">4. Daftar Proposal &amp; Voting (On-Chain + Registri GIO910)</h2>
+          <select id="filter-full-entity" style="max-width:260px">
+            <option value="">Semua 6 Entitas On-Chain</option>
+            <option value="ENT-HOLD">ENT-HOLD · PT Holding</option>
+            <option value="ENT-GERAI">ENT-GERAI · PT Gerai</option>
+            <option value="ENT-PROP">ENT-PROP · PT Properti</option>
+            <option value="ENT-DIGIP">ENT-DIGIP · PT Digital &amp; IP</option>
+            <option value="ENT-AGRI">ENT-AGRI · PT Agri</option>
+            <option value="ENT-KOLEK">ENT-KOLEK · PT Koleksi</option>
+          </select>
+        </div>
+        <div id="props-box"><p class="muted">Memuat registri proposal Governor dari Postgres…</p></div>
+      </div>
+
+      <div class="card">
+        <h2>5. Enkripsi / Dekripsi Dokumen IPFS (<code>.kaienc</code> · AES-256-GCM) &amp; Log Transaksi</h2>
+        <p class="muted">Enkripsi dokumen rahasia menjadi <code>.kaienc</code> di perangkat Anda sebelum diunggah ke IPFS (4EVERLAND / Pinata), sehingga file di IPFS tetap terenkripsi penuh.</p>
+        <div class="row">
+          <input id="inp-file" type="file" />
+          <input id="inp-pass" type="password" placeholder="Kata sandi enkripsi (min. 8 huruf)" />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="btn-enc" type="button" class="ok">Enkripsi &amp; Unduh (.kaienc)</button>
+          <button id="btn-dec" type="button" class="sec">Dekripsi File (.kaienc → Asli)</button>
+        </div>
+        <p id="enc-msg" class="muted" style="margin-top:8px"></p>
+        <h3 style="margin-top:16px;font-size:14px;color:#93c5fd">Log Transaksi Blockchain Terbaru (<code>blockchain_tx_logs</code>)</h3>
+        <div id="tx-logs-box"><p class="muted">Belum ada log transaksi on-chain tercatat.</p></div>
+      </div>
+    </div>
+
+    <script src="/aset/assets/kai-config.js?v=20261217fix1"></script>
+    <script type="module">
+      import * as ethers from "https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.min.js";
+      import {
+        connectWeb3Wallet,
+        getGovernanceStatus,
+        delegateSelf,
+        createEthTransferProposal,
+        castDaoVote,
+        queueOrExecuteProposal,
+        fetchRecentProposals,
+        encryptFileForIpfs,
+        decryptFileFromIpfs
+      } from "/berkas/dao-web3-adapter.js";
+
+      const SOL_URLS = {
+        "Gio910FullDAO_Remix.sol": "/api/connectors?sub=asset&name=Gio910FullDAO_Remix.sol",
+        "Gio910Token.sol": "/api/connectors?sub=asset&name=Gio910Token.sol",
+        "Gio910Timelock.sol": "/api/connectors?sub=asset&name=Gio910Timelock.sol",
+        "Gio910Governor.sol": "/api/connectors?sub=asset&name=Gio910Governor.sol",
+      };
+      const solCache = {};
+      const CHAIN_META = {
+        "base": { hex: "0x2105", name: "Base Mainnet", rpc: "https://mainnet.base.org", explorer: "https://basescan.org", sym: "ETH" },
+        "base-sepolia": { hex: "0x14a34", name: "Base Sepolia", rpc: "https://sepolia.base.org", explorer: "https://sepolia.basescan.org", sym: "ETH" },
+        "sepolia": { hex: "0xaa36a7", name: "Ethereum Sepolia", rpc: "https://ethereum-sepolia-rpc.publicnode.com", explorer: "https://sepolia.etherscan.io", sym: "SepoliaETH" },
+        "ethereum": { hex: "0x1", name: "Ethereum Mainnet", rpc: "https://ethereum-rpc.publicnode.com", explorer: "https://etherscan.io", sym: "ETH" },
+        "arbitrum": { hex: "0xa4b1", name: "Arbitrum One", rpc: "https://arb1.arbitrum.io/rpc", explorer: "https://arbiscan.io", sym: "ETH" },
+      };
+
+      let session = null;
+      let registryNetworks = [];
+      let myVoteMap = {};
+      const esc = (s) => String(s || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+      function apiHeaders() {
+        const h = { "Content-Type": "application/json" };
+        try {
+          const s = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null");
+          if (s && s.token) h["x-gio-session"] = s.token;
+        } catch (_) {}
+        return h;
+      }
+
+      function setMsg(id, txt, isErr) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = txt;
+        el.style.color = isErr ? "#fca5a5" : "#93c5fd";
+      }
+
+      async function renderSolPreview() {
+        const fn = document.getElementById("sel-sol-file").value;
+        const pre = document.getElementById("sol-preview");
+        if (solCache[fn]) { pre.textContent = solCache[fn]; return; }
+        pre.textContent = "Memuat " + fn + "…";
+        try {
+          const r = await fetch(SOL_URLS[fn]);
+          const txt = await r.text();
+          solCache[fn] = txt;
+          pre.textContent = txt;
+        } catch (e) {
+          pre.textContent = "Gagal memuat " + fn + ": " + (e.message || e);
+        }
+      }
+      document.getElementById("sel-sol-file").addEventListener("change", renderSolPreview);
+      renderSolPreview();
+
+      document.getElementById("btn-copy-sol").addEventListener("click", async () => {
+        const fn = document.getElementById("sel-sol-file").value;
+        if (!solCache[fn]) await renderSolPreview();
+        try {
+          await navigator.clipboard.writeText(solCache[fn] || "");
+          setMsg("sol-msg", "✅ Kode " + fn + " berhasil disalin ke clipboard — tempelkan langsung di Remix IDE.");
+        } catch (_) {
+          setMsg("sol-msg", "Pilih teks di kotak kode di bawah lalu salin manual.", true);
+        }
+      });
+
+      function syncNetFields() {
+        const slug = document.getElementById("sel-full-net").value;
+        const meta = CHAIN_META[slug];
+        if (meta) document.getElementById("kpi-chain").textContent = meta.name + " (" + parseInt(meta.hex, 16) + ")";
+        const row = registryNetworks.find((n) => n.slug === slug);
+        if (row) {
+          document.getElementById("inp-token").value = row.token_contract || "";
+          document.getElementById("inp-gov").value = row.governor_contract || "";
+          document.getElementById("inp-timelock").value = row.treasury_address || "";
+        }
+      }
+      document.getElementById("sel-full-net").addEventListener("change", syncNetFields);
+
+      async function logTxToPostgres(actionType, txHash, details) {
+        try {
+          await fetch("/api/dao/proposals", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              action: "tx_log",
+              action_type: actionType,
+              network_slug: document.getElementById("sel-full-net").value || "base",
+              signer_address: (session && session.address) || "",
+              tx_hash: txHash || "",
+              details: details || {},
+            }),
+          });
+          loadRegistry();
+        } catch (_) {}
+      }
+
+      async function loadRegistry() {
+        try {
+          const r = await fetch("/api/dao/proposals?view=registry", { headers: apiHeaders() });
+          const d = await r.json();
+          if (!r.ok || !d.success) return;
+          registryNetworks = d.networks || [];
+          const liveCount = Number((d.activation && d.activation.addresses_live) || 0);
+          const kC = document.getElementById("kpi-contracts");
+          kC.textContent = liveCount > 0 ? liveCount + " Kontrak Live" : "0 (Belum Deploy)";
+          kC.style.color = liveCount > 0 ? "#6ee7b7" : "#fcd34d";
+          const b = document.getElementById("full-mode-badge");
+          b.className = liveCount > 0 ? "badge-ok" : "badge-warn";
+          b.textContent = liveCount > 0 ? "FULL DAO ON-CHAIN LIVE" : "SIAP DEPLOY · REGISTRI POSTGRES AKTIF";
+          const logs = d.txLogs || [];
+          document.getElementById("kpi-txcount").textContent = String(logs.length);
+          const txBox = document.getElementById("tx-logs-box");
+          txBox.innerHTML = logs.length
+            ? logs.map((l) => `<div class="tx-item"><span><b>${esc(l.action_type)}</b> · <code>${esc(l.network_slug)}</code> · ${esc(l.signer_address || "")}</span><span><code>${esc((l.tx_hash || l.ipfs_cid || "").slice(0, 18))}…</code> · ${esc(l.status)}</span></div>`).join("")
+            : '<p class="muted">Belum ada transaksi on-chain tercatat di Postgres.</p>';
+          syncNetFields();
+        } catch (_) {}
+      }
+
+      document.getElementById("btn-connect").addEventListener("click", async () => {
+        const info = document.getElementById("wallet-info");
+        try {
+          session = await connectWeb3Wallet(ethers);
+          info.textContent = `Terhubung: ${session.address.slice(0, 6)}…${session.address.slice(-4)} · Chain ${session.chainId}`;
+          info.style.color = "#6ee7b7";
+        } catch (err) {
+          info.textContent = "Gagal menghubungkan dompet: " + (err && err.message ? err.message : err);
+          info.style.color = "#fca5a5";
+        }
+      });
+
+      document.getElementById("btn-switch-net").addEventListener("click", async () => {
+        if (!window.ethereum) { setMsg("gov-status", "MetaMask tidak terdeteksi di browser ini.", true); return; }
+        const slug = document.getElementById("sel-full-net").value;
+        const m = CHAIN_META[slug];
+        if (!m) return;
+        try {
+          await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: m.hex }] });
+          setMsg("gov-status", "✅ MetaMask beralih ke " + m.name + ".");
+        } catch (e) {
+          if (e && e.code === 4902) {
+            try {
+              await window.ethereum.request({
+                method: "wallet_addEthereumChain",
+                params: [{ chainId: m.hex, chainName: m.name, rpcUrls: [m.rpc], blockExplorerUrls: [m.explorer], nativeCurrency: { name: m.sym, symbol: m.sym, decimals: 18 } }]
+              });
+              setMsg("gov-status", "✅ Jaringan " + m.name + " ditambahkan & diaktifkan di MetaMask.");
+            } catch (e2) {
+              setMsg("gov-status", "Gagal menambah jaringan: " + (e2.message || e2), true);
+            }
+          } else {
+            setMsg("gov-status", "Gagal ganti jaringan: " + (e.message || e), true);
+          }
+        }
+      });
+
+      document.getElementById("btn-save-contracts").addEventListener("click", async () => {
+        const slug = document.getElementById("sel-full-net").value;
+        const token = document.getElementById("inp-token").value.trim();
+        const gov = document.getElementById("inp-gov").value.trim();
+        const tl = document.getElementById("inp-timelock").value.trim();
+        setMsg("gov-status", "Menyimpan alamat kontrak ke Postgres…");
+        try {
+          const r = await fetch("/api/dao/proposals", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({ action: "save_registry", network_slug: slug, token_contract: token, governor_contract: gov, treasury_address: tl }),
+          });
+          const d = await r.json();
+          if (!r.ok || !d.success) { setMsg("gov-status", "Gagal: " + (d.error || d.message || r.status), true); return; }
+          setMsg("gov-status", "✅ " + d.message);
+          await loadRegistry();
+        } catch (e) {
+          setMsg("gov-status", "Error jaringan: " + (e.message || e), true);
+        }
+      });
+
+      document.getElementById("btn-status").addEventListener("click", async () => {
+        const token = document.getElementById("inp-token").value.trim();
+        const gov = document.getElementById("inp-gov").value.trim();
+        if (!session) { setMsg("gov-status", "Hubungkan dompet MetaMask terlebih dahulu.", true); return; }
+        if (!token || !gov) { setMsg("gov-status", "Isi alamat Gio910Token dan Gio910Governor terlebih dahulu.", true); return; }
+        setMsg("gov-status", "Membaca saldo & hak suara on-chain…");
+        try {
+          const st = await getGovernanceStatus(ethers, session.provider, token, gov, session.address);
+          document.getElementById("kpi-votes").textContent = st.votes + " " + st.symbol;
+          setMsg("gov-status", `Saldo: ${st.balance} ${st.symbol} · Hak Suara Aktif: ${st.votes} ${st.symbol} · Threshold Proposal: ${st.proposalThreshold} ${st.symbol} · Delegasi: ${st.delegatee}`);
+        } catch (err) {
+          setMsg("gov-status", "Gagal membaca kontrak: " + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      document.getElementById("btn-delegate").addEventListener("click", async () => {
+        const token = document.getElementById("inp-token").value.trim();
+        if (!session || !token) { setMsg("gov-status", "Hubungkan MetaMask & isi alamat Gio910Token terlebih dahulu.", true); return; }
+        setMsg("gov-status", "Mengirim transaksi delegate(self) ke blockchain…");
+        try {
+          const tx = await delegateSelf(ethers, session.signer, token);
+          const hash = (tx && (tx.hash || tx.transactionHash)) || "";
+          setMsg("gov-status", "✅ Hak suara berhasil diaktifkan! Tx: " + hash);
+          if (hash) await logTxToPostgres("delegate", hash, { token });
+        } catch (err) {
+          setMsg("gov-status", "Gagal delegate: " + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      async function loadRegistryProposals(onChainItems) {
+        const box = document.getElementById("props-box");
+        let dbItems = [];
+        myVoteMap = {};
+        try {
+          const fSel = document.getElementById("filter-full-entity");
+          const entQ = fSel && fSel.value ? ("?entity=" + encodeURIComponent(fSel.value)) : "";
+          const r = await fetch("/api/dao/proposals" + entQ, { headers: apiHeaders() });
+          const d = await r.json();
+          if (r.status === 401) {
+            box.innerHTML = '<p class="muted">Silakan login Biometrik e-KYC terlebih dahulu untuk mengakses registri proposal.</p>';
+            return;
+          }
+          dbItems = (d.proposals || []).filter((p) => p.mode === "onchain" || p.mode === "hybrid");
+          (d.myVotes || []).forEach((v) => { myVoteMap[v.proposal_code] = v.choice; });
+        } catch (_) {}
+
+        let html = "";
+        if (onChainItems && onChainItems.length) {
+          html += onChainItems.map((p, idx) => `
+            <div class="prop" data-idx="${idx}">
+              <div><b>#${esc(p.proposalId.slice(0, 10))}…</b> — <span style="color:#7dd3fc">${esc(p.stateLabel)} (On-Chain Live)</span></div>
+              <p class="muted" style="margin-top:4px">${esc(p.description)}</p>
+              <div class="muted" style="margin-top:6px">Setuju: <b>${esc(p.forVotes)}</b> · Tolak: <b>${esc(p.againstVotes)}</b> · Abstain: <b>${esc(p.abstainVotes)}</b></div>
+              <div class="row" style="margin-top:8px">
+                <button type="button" class="ok" data-vote="1" data-pid="${esc(p.proposalId)}">Vote Setuju (On-Chain)</button>
+                <button type="button" class="sec" data-vote="0" data-pid="${esc(p.proposalId)}">Vote Tolak</button>
+                <button type="button" class="sec" data-act="queue" data-idx="${idx}">Queue Timelock</button>
+                <button type="button" class="sec" data-act="execute" data-idx="${idx}">Execute Kas</button>
+              </div>
+            </div>`).join("");
+        }
+
+        html += dbItems.map((p) => {
+          const voted = myVoteMap[p.proposal_code];
+          const vBtns = voted
+            ? `<span class="badge-ok">✓ Suara Anda: ${esc(voted.toUpperCase())}</span>`
+            : `<button type="button" class="ok" data-db-vote="for" data-code="${esc(p.proposal_code)}">Vote Setuju (Sync)</button>
+               <button type="button" class="sec" data-db-vote="against" data-code="${esc(p.proposal_code)}">Vote Tolak</button>`;
+          return `<div class="prop">
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px">
+              <b><span style="display:inline-block;padding:1px 7px;border-radius:999px;background:#3b1f5e;color:#d8b4fe;font-size:11px;margin-right:6px">${esc(p.entity_code || "ENT-HOLD")}</span>${esc(p.proposal_code)} · ${esc(p.title)}</b>
+              <span class="badge-info">${esc(p.state)} · ${esc((p.mode || "").toUpperCase())}</span>
+            </div>
+            <p class="muted" style="margin-top:4px">${esc(p.description || "")}</p>
+            <div class="muted" style="margin-top:6px">Kontrak/Space: <code>${esc(p.space_or_contract)}</code> · Chain: <code>${esc(p.chain_slug || "base")}</code> · Setuju: <b>${Number(p.votes_for || 0)}</b> · Tolak: <b>${Number(p.votes_against || 0)}</b> · Abstain: <b>${Number(p.votes_abstain || 0)}</b></div>
+            <div class="row" style="margin-top:8px;align-items:center">${vBtns}</div>
+          </div>`;
+        }).join("");
+
+        box.innerHTML = html || '<p class="muted">Belum ada proposal ditemukan.</p>';
+
+        box.querySelectorAll("[data-db-vote]").forEach((btn) => {
+          btn.addEventListener("click", async () => {
+            btn.disabled = true;
+            const r = await fetch("/api/dao/vote", {
+              method: "POST",
+              headers: apiHeaders(),
+              body: JSON.stringify({ proposal_code: btn.getAttribute("data-code"), choice: btn.getAttribute("data-db-vote"), wallet_address: (session && session.address) || "" }),
+            });
+            const d = await r.json();
+            setMsg("prop-tx", (r.ok && d.success ? "✅ " : "⚠ ") + (d.message || d.error || r.status), !r.ok);
+            loadRegistryProposals(onChainItems);
+          });
+        });
+
+        if (onChainItems && onChainItems.length) {
+          const gov = document.getElementById("inp-gov").value.trim();
+          box.querySelectorAll("[data-vote]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              try {
+                const tx = await castDaoVote(ethers, session.signer, gov, btn.getAttribute("data-pid"), Number(btn.getAttribute("data-vote")), "");
+                const hash = (tx && (tx.hash || tx.transactionHash)) || "";
+                setMsg("prop-tx", "✅ Vote on-chain terkirim! Tx: " + hash);
+                if (hash) await logTxToPostgres("castVote", hash, { proposalId: btn.getAttribute("data-pid") });
+              } catch (e) {
+                setMsg("prop-tx", "Gagal vote on-chain: " + (e.message || e), true);
+              }
+            });
+          });
+          box.querySelectorAll("[data-act]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              const item = onChainItems[Number(btn.getAttribute("data-idx"))];
+              const act = btn.getAttribute("data-act");
+              try {
+                const tx = await queueOrExecuteProposal(ethers, session.signer, gov, act, item.targets, item.values, item.calldatas, item.description);
+                const hash = (tx && (tx.hash || tx.transactionHash)) || "";
+                setMsg("prop-tx", "✅ " + act + " on-chain berhasil! Tx: " + hash);
+                if (hash) await logTxToPostgres(act, hash, { proposalId: item.proposalId });
+              } catch (e) {
+                setMsg("prop-tx", "Gagal " + act + ": " + (e.message || e), true);
+              }
+            });
+          });
+        }
+      }
+
+      document.getElementById("btn-load-props").addEventListener("click", async () => {
+        const gov = document.getElementById("inp-gov").value.trim();
+        let onChain = [];
+        if (session && gov) {
+          try { onChain = await fetchRecentProposals(ethers, session.provider, gov); } catch (e) { setMsg("gov-status", "Info on-chain: " + (e.message || e), true); }
+        }
+        await loadRegistry();
+        await loadRegistryProposals(onChain);
+      });
+
+      document.getElementById("btn-propose").addEventListener("click", async () => {
+        const gov = document.getElementById("inp-gov").value.trim();
+        const to = document.getElementById("inp-to").value.trim();
+        const ethVal = document.getElementById("inp-eth").value.trim();
+        const desc = document.getElementById("inp-desc").value.trim();
+        if (!session || !gov || !to || !ethVal || !desc) { setMsg("prop-tx", "Lengkapi MetaMask, alamat Governor, penerima, jumlah ETH & rincian proposal.", true); return; }
+        setMsg("prop-tx", "Mengirim proposal ke blockchain via MetaMask…");
+        try {
+          const tx = await createEthTransferProposal(ethers, session.signer, gov, to, ethVal, desc);
+          const hash = (tx && (tx.hash || tx.transactionHash)) || "";
+          setMsg("prop-tx", "✅ Proposal on-chain terkirim! Tx: " + hash);
+          await fetch("/api/dao/proposals", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              mode: "onchain",
+              entity_code: (document.getElementById("full-prop-entity") && document.getElementById("full-prop-entity").value) || "ENT-HOLD",
+              title: desc.slice(0, 120),
+              description: desc + ` (Transfer ${ethVal} ETH → ${to})`,
+              chain_slug: document.getElementById("sel-full-net").value || "base",
+              contract_address: gov,
+              space_or_contract: gov,
+              author_address: session.address,
+              tx_hash: hash,
+            }),
+          });
+          if (hash) await logTxToPostgres("propose", hash, { to, ethVal, gov });
+          await loadRegistryProposals([]);
+        } catch (err) {
+          setMsg("prop-tx", "Gagal propose on-chain: " + (err && err.message ? err.message : err), true);
+        }
+      });
+
+      document.getElementById("btn-sync-reg").addEventListener("click", async () => {
+        const desc = document.getElementById("inp-desc").value.trim();
+        const gov = document.getElementById("inp-gov").value.trim();
+        const slug = document.getElementById("sel-full-net").value || "base";
+        if (desc.length < 4) { setMsg("prop-tx", "Isi rincian proposal minimal 4 karakter.", true); return; }
+        setMsg("prop-tx", "Menyimpan draf proposal on-chain ke Postgres + Sheets + Notion…");
+        try {
+          const r = await fetch("/api/dao/proposals", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({
+              mode: "onchain",
+              entity_code: (document.getElementById("full-prop-entity") && document.getElementById("full-prop-entity").value) || "ENT-HOLD",
+              title: desc.slice(0, 120),
+              description: desc,
+              state: "pending",
+              chain_slug: slug,
+              contract_address: gov,
+              space_or_contract: gov || "Gio910Governor",
+              author_address: (session && session.address) || "",
+            }),
+          });
+          const d = await r.json();
+          setMsg("prop-tx", (r.ok && d.success ? "✅ " : "⚠ ") + (d.message || d.error || r.status), !r.ok);
+          await loadRegistryProposals([]);
+        } catch (e) {
+          setMsg("prop-tx", "Gagal sinkronisasi: " + (e.message || e), true);
+        }
+      });
+
+      document.getElementById("btn-enc").addEventListener("click", async () => {
+        const f = document.getElementById("inp-file").files[0];
+        const p = document.getElementById("inp-pass").value;
+        if (!f || p.length < 8) { setMsg("enc-msg", "Pilih file & isi kata sandi minimal 8 karakter.", true); return; }
+        try {
+          const enc = await encryptFileForIpfs(await f.arrayBuffer(), p);
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([enc], { type: "application/octet-stream" }));
+          a.download = f.name + ".kaienc";
+          a.click();
+          setMsg("enc-msg", "✅ File terenkripsi AES-256-GCM (" + enc.byteLength + " B) siap diunggah ke IPFS.");
+        } catch (e) {
+          setMsg("enc-msg", "Gagal enkripsi: " + (e.message || e), true);
+        }
+      });
+
+      document.getElementById("btn-dec").addEventListener("click", async () => {
+        const f = document.getElementById("inp-file").files[0];
+        const p = document.getElementById("inp-pass").value;
+        if (!f || p.length < 8) { setMsg("enc-msg", "Pilih file .kaienc & isi kata sandi.", true); return; }
+        try {
+          const dec = await decryptFileFromIpfs(await f.arrayBuffer(), p);
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(new Blob([dec]));
+          a.download = f.name.replace(/\.kaienc$/i, "") || "decrypted.bin";
+          a.click();
+          setMsg("enc-msg", "✅ File berhasil didekripsi.");
+        } catch (e) {
+          setMsg("enc-msg", "Gagal dekripsi (kata sandi salah / file tidak valid): " + (e.message || e), true);
+        }
+      });
+
+      window.addEventListener("gio:auth-ready", () => { loadRegistry(); loadRegistryProposals([]); });
+      loadRegistry();
+      loadRegistryProposals([]);
+    </script>
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>

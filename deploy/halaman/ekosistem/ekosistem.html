@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <meta name="description" content="Pusat Ekosistem Terpadu GIO910 RCOS v9.2.0 UNIFIED ECOSYSTEM — Live Scorecard, 3-Proyek Fleet Vercel, 14 Konektor, Supabase Postgres 17.12 & 10 Modul Holding." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <title>Pusat Ekosistem Terpadu — GIO910 RCOS v9.2.0 UNIFIED ECOSYSTEM</title>
+  <style>
+    :root{
+      --bg:#0b1220;--panel:#111c33;--border:rgba(148,163,184,.2);--text:#f1f5f9;--muted:#94a3b8;
+      /* Figma KIK's team library (oiSuDVXhzfUzi0nSO7FFyB) synced tokens */
+      --iris-100:#5D5FEF;--iris-80:#7879F1;--fuschia-100:#EF5DA8;--teal:#10b981;--amber:#f59e0b;--sky:#38bdf8;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at 12% 0%,rgba(93,95,239,.18),transparent 38%),radial-gradient(circle at 90% 10%,rgba(239,93,168,.12),transparent 35%),var(--bg);color:var(--text);}
+    .wrap{max-width:1280px;margin:0 auto;padding:20px;}
+    header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:20px;}
+    .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--iris-100),var(--fuschia-100));color:#fff;}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0284c7,#0d9488);border:none;cursor:pointer;}
+    .btn.sec{background:#1e293b;border:1px solid var(--border);color:#e2e8f0;}
+    .grid{display:grid;gap:14px;}
+    .g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+    .g3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr));}
+    .g2{grid-template-columns:repeat(auto-fit,minmax(360px,1fr));}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;}
+    .kpi{font-size:28px;font-weight:900;margin:4px 0;background:linear-gradient(135deg,#fff,#7dd3fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;}
+    .ok{background:rgba(16,185,129,.16);color:#34d399;border:1px solid rgba(16,185,129,.35);}
+    .warn{background:rgba(245,158,11,.16);color:#fbbf24;border:1px solid rgba(245,158,11,.35);}
+    .info{background:rgba(93,95,239,.2);color:#a5b4fc;border:1px solid rgba(93,95,239,.45);}
+    .mod{display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;color:inherit;transition:.15s;}
+    .mod:hover{border-color:var(--iris-80);transform:translateY(-2px);}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;}
+    th,td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.12);text-align:left;}
+    th{color:var(--muted);font-weight:700;}
+    code{background:rgba(15,23,42,.8);padding:2px 6px;border-radius:6px;font-size:11.5px;color:#93c5fd;}
+  </style>
+<style id="gio-audit-mobile-table">@media(max-width:640px){table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch} .card,.panel{min-width:0}}</style>
+<style id="kai-universal-responsive-shield">
+/* ==========================================================================
+   GIO910 UNIFIED MOBILE & TABLET RESPONSIVE SHIELD (ALL PLATFORMS)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+/* Ensure no element breaches viewport width */
+.container, .wrap, .wrapper, .main, [class*="container"], [class*="layout"] {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+/* Media, Canvas, and SVG Auto-Fit */
+img, svg, canvas, video, iframe, embed, object {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Automatic Horizontally Scrollable Tables */
+table {
+  max-width: 100% !important;
+}
+
+/* Force table containers to scroll smoothly on touch without page blowouts */
+table, pre, code {
+  display: block;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Restore normal table display when enclosed inside designated scroll boxes */
+.table-responsive table, .kai-tbl-wrap table, .overflow-x-auto table {
+  display: table !important;
+}
+
+/* Universal Mobile Breakpoints */
+@media (max-width: 768px) {
+  /* Flatten rigid multi-column desktop grids into mobile-friendly stacks */
+  [style*="grid-template-columns"], .grid, .grid-3, .grid-4, .card-grid, .cols-3, .cols-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Make fixed width panels fluid */
+  [style*="width: 1"], [style*="width:1"], [style*="width: 9"], [style*="width:9"], [style*="width: 8"], [style*="width:8"], [style*="width: 7"], [style*="width:7"], [style*="width: 6"], [style*="width:6"], [style*="width: 5"], [style*="width:5"] {
+    max-width: 100% !important;
+  }
+
+  /* Sticky Topbars and Navbars */
+  header, nav, #gio-ecosystem-topbar, #kai-unified-hub {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Touch scrolling pills */
+  .kuh-links, .nav-links, .tabs, .tab-bar, [role="tablist"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  /* Modals */
+  .modal, .modalbox, .dialog, [role="dialog"] {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    margin: 10px auto !important;
+  }
+
+  /* Form controls */
+  input, select, textarea, button {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px !important;
+  }
+  h1 { font-size: 1.4rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  h3 { font-size: 1.1rem !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+<style>
+  #gioV84Gate{position:fixed;inset:0;z-index:9500;background:rgba(9,14,26,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e8eefc}
+  #gioV84Gate .gcard{width:100%;max-width:430px;background:#111b2e;border:1px solid #233556;border-radius:16px;padding:26px;box-shadow:0 20px 55px rgba(0,0,0,.6)}
+  #gioV84Gate input{width:100%;padding:10px 12px;margin:6px 0 10px;border-radius:9px;border:1px solid #233556;background:#0b1220;color:#e8eefc;font-size:13px;box-sizing:border-box}
+  #gioV84Gate button{width:100%;padding:10px 14px;border-radius:9px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+</style>
+<script>
+(function(){
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function saveTok(tok, user){
+    if (!UUID_RE.test(tok || "")) return;
+    try {
+      localStorage.setItem("gio_session_token", tok);
+      localStorage.setItem("kai_session_token", tok);
+      localStorage.setItem("gio910_session", tok);
+      localStorage.setItem("rcos_session_token", tok);
+      if (user) localStorage.setItem("rcos_session_user", JSON.stringify(user));
+      localStorage.setItem("gio910_shared_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc", ts: Date.now() }));
+      sessionStorage.setItem("hi_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+      localStorage.setItem("kai_copyhub_admin_sess_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+    } catch(_){}
+  }
+  function getTok(){
+    try {
+      const m = (location.hash || "").match(/sso=([0-9a-f-]{36})/i);
+      if (m && UUID_RE.test(m[1])) { saveTok(m[1], null); history.replaceState(null, "", location.pathname + location.search); return m[1]; }
+    } catch(_){}
+    for (const k of ["gio_session_token","kai_session_token","gio910_session","rcos_session_token"]) {
+      const t = localStorage.getItem(k) || "";
+      if (UUID_RE.test(t.trim())) return t.trim();
+    }
+    try { const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null"); if (sh && sh.token && UUID_RE.test(sh.token)) return sh.token; } catch(_){}
+    try { const hi = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null"); if (hi && hi.token && UUID_RE.test(hi.token)) return hi.token; } catch(_){}
+    try { const ks = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}"); const last = Object.keys(ks).pop(); if (last && UUID_RE.test(last)) return last; } catch(_){}
+    return "";
+  }
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const tok = getTok();
+    if (tok && (url.includes("/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+      init = Object.assign({}, init || {});
+      const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
+      if (url.includes("gio910-api")) {
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      } else if (url.includes("gio910-ops")) {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+      } else {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      }
+      init.headers = h;
+    }
+    return origFetch(input, init);
+  };
+  function mountGate() {
+    const existing = getTok();
+    if (existing) { saveTok(existing, null); return; }
+    const div = document.createElement("div");
+    div.id = "gioV84Gate";
+    div.style.zIndex = "9500";
+    div.innerHTML = `<div class="gcard" style="max-width:460px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+        <span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)">BIOMETRIK e-KYC · KTP/KIA/PASPOR</span>
+        <span style="font-size:11px;color:#93a6c8">Zero-Downgrade RBAC</span>
+      </div>
+      <h2 style="margin:6px 0 6px;font-size:18px">🛡️ Gerbang Biometrik e-KYC PT GIO910</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#93a6c8;line-height:1.55">Modul internal PT GIO910 wajib verifikasi <b>Muka (cocok KTP/KIA/Paspor) + Maps</b> dengan 1 dari 2 jalur resmi (sekali verifikasi aktif di seluruh 18 modul ekosistem):</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+        <div style="background:#0b241d;border:1px solid #175c49;border-radius:8px;padding:7px 10px;font-size:12px;color:#6ee7b7">🎙️ <b>Jalur 1:</b> Muka (KTP/KIA/Paspor) + Suara + Maps</div>
+        <div style="background:#0e2139;border:1px solid #264b7a;border-radius:8px;padding:7px 10px;font-size:12px;color:#7dd3fc">🔐 <b>Jalur 2:</b> Muka (KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</div>
+      </div>
+      <button id="gioGateBtn" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC &amp; Masuk</button>
+      <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
+      <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
+        <a href="/halaman/gerai/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/halaman/karir/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+      </div>
+    </div>`;
+    document.body.appendChild(div);
+    const launchBio = () => {
+      const msg = document.getElementById("gioGateMsg");
+      if (window.__KAI_SECURITY__ && typeof window.__KAI_SECURITY__.openBiometricEntryModal === "function") {
+        window.__KAI_SECURITY__.openBiometricEntryModal({
+          onSuccess: (res) => {
+            if (res && res.token) saveTok(res.token, res.user || null);
+            div.remove();
+            location.reload();
+          }
+        }).catch((e) => { if (msg && e && e.message) msg.textContent = e.message; });
+      } else if (msg) {
+        msg.textContent = "Memuat modul Biometrik e-KYC, silakan klik ulang dalam 1 detik…";
+      }
+    };
+    document.getElementById("gioGateBtn").addEventListener("click", launchBio);
+    document.getElementById("gioGateOnboardBtn").addEventListener("click", () => {
+      if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openInitialKycOnboarding === "function") {
+        window.KAI_ACCESS_HUB.openInitialKycOnboarding();
+      }
+    });
+  }
+  window.__GIO_AUTH_GATE__ = { getTok, saveTok, mountGate };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGate);
+  else mountGate();
+})();
+</script>
+<!-- /GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+
+
+  <div class="wrap">
+    <header>
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h1 style="margin:0;font-size:21px;">🌐 Pusat Ekosistem Terpadu GIO910</h1><img src="/aset/assets/ilustrasi-web2-web3.jpg" alt="Ekosistem Web2 dan Web3" style="display:block;max-width:100%;width:320px;border-radius:10px;margin-top:12px">
+          <span class="badge">RCOS v9.2.0 UNIFIED ECOSYSTEM</span>
+          <span id="live-pill" class="pill info">Memuat telemetri live...</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:4px;"><span id="model38">Skenario kepemilikan · memeriksa register…</span></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        
+        
+        
+        
+        <button class="btn sec" type="button" onclick="refresh38();loadTelemetry()">↻ Refresh</button>
+      </div>
+    </header>
+
+    <section id="score-kpis" class="grid g4" style="margin-bottom:18px;"></section>
+
+    <p id="fresh38" style="color:#f9d58c;font:13px/1.5 system-ui;padding:12px;border:1px solid #665638;border-radius:12px;background:#282419">Memeriksa umur data…</p><section class="card" style="margin:16px 0"><h2 style="font-size:18px;margin:0 0 12px">Induk dan enam unit usaha</h2><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:9px"><a href="/halaman/investasi/investasi.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">HOLD ↗</small><strong style="display:block;margin:4px 0">Holding Investasi</strong><small style="color:#b6cadb">Kebijakan modal dan konsolidasi</small></a><a href="/halaman/karir/karir.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">SSKAI ↗</small><strong style="display:block;margin:4px 0">Sistem & layanan</strong><small style="color:#b6cadb">Kantor AI dan SDM</small></a><a href="/halaman/copy-hub/copy-hub.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">DIGIP ↗</small><strong style="display:block;margin:4px 0">Digital & IP</strong><small style="color:#b6cadb">Lisensi dan konten digital</small></a><a href="/halaman/rcos/rcos.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">PROP ↗</small><strong style="display:block;margin:4px 0">Properti</strong><small style="color:#b6cadb">Unit dan sewa</small></a><a href="/halaman/rcos/rcos.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">AGRI ↗</small><strong style="display:block;margin:4px 0">Aset Produktif & Agri</strong><small style="color:#b6cadb">Lot, mutu dan pasokan</small></a><a href="/halaman/rcos/rcos.html" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">KOLEK ↗</small><strong style="display:block;margin:4px 0">Koleksi & Kustodian</strong><small style="color:#b6cadb">Inventaris dan penilaian</small></a><a href="/halaman/gerai/gerai.html#store" style="padding:13px;background:#0c1930;border:1px solid #2d4561;border-radius:12px;text-decoration:none;color:white"><small style="color:#70e3cf">GERAI ↗</small><strong style="display:block;margin:4px 0">Gerai Inovasi Olahan</strong><small style="color:#b6cadb">Ritel, layanan dan media</small></a><a href="/halaman/kit-cetak/kit-cetak.html" style="padding:14px;border-radius:12px;background:#84e8d4;color:#0c2343;text-decoration:none"><strong>Kit cetak & QR ↗</strong><br>Enam akses layanan</a></div><p style="font-size:12px;color:#bfcde2;margin-bottom:0">Peta fungsi grup. Data internal di RCOS memerlukan otorisasi. Angka perencanaan bukan bukti transaksi.</p></section><section class="grid g2" style="margin-bottom:18px;">
+      <div class="card">
+        <h3 style="margin-top:0;">Akses aplikasi grup</h3>
+        <table>
+          <thead><tr><th>Proyek</th><th>Peran</th><th>URL Produksi</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><code>gio910-portal-cermin</code></td><td>Holding Primary + RCOS</td><td><a style="color:#7dd3fc" href="/halaman/rcos/rcos.html" target="_blank" rel="noopener">gio910-biz.vercel.app/rcos.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910-pusat-kendali</code></td><td>Pusat Kendali HA &amp; BCP (83 Rantai)</td><td><a style="color:#7dd3fc" href="/halaman/kendali/kendali.html" target="_blank" rel="noopener">gio910-biz.vercel.app/kendali.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910gerai</code></td><td>PT Gerai Storefront &amp; POS</td><td><a style="color:#7dd3fc" href="/halaman/gerai/gerai.html" target="_blank" rel="noopener">gio910-biz.vercel.app/gerai.html</a></td><td><span class="pill info">Tautan</span></td></tr>
+            <tr><td><code>gio910-biz.vercel.app</code></td><td>Custom Domain</td><td><code>A 216.198.79.1</code> / <code>CNAME vercel-dns-017</code></td><td><span class="pill warn">DNS Citrahost</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">🛡️ Cakupan basis data</h3>
+        <div id="sec-matrix" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;"></div>
+        <div id="gh-status" style="font-size:12.5px;color:var(--muted);">Sumber: register grup</div>
+      </div>
+    </section>
+
+    <section style="margin-bottom:18px;">
+      <h2 style="font-size:16px;margin:0 0 10px;">🧩 Modul Terpadu Holding GIO910 (12 Aplikasi · RCOS v9.2.0)</h2>
+      <div class="grid g3">
+        <a class="card mod" href="/halaman/investasi/investasi.html"><div><strong>📊 GIO910 Investment OS v9.2.0 (183 Aset)</strong><p style="font-size:12.5px;color:var(--muted);">IPS Engine, Skrining 183 Aset, Valuasi DCF/Multiple, 8 Agen Kuantitatif, Komite Investasi, NAV↔GL PSAK 71 &amp; Data pasar bertanggal.</p></div><span class="pill ok">Baru · v7.0</span></a>
+        <a class="card mod" href="/halaman/rcos/rcos.html"><div><strong>🧭 RCOS v9.2.0 Command Center</strong><p style="font-size:12.5px;color:var(--muted);">13 Tab Enterprise: Scorecard, 7 PT &amp; bagan akun grup, Struktur Grup Privat/Tbk, 18 Pendanaan, Stakeholder 360°, AR Aging, P2P, HR 183 posisi SDM · 30 agen AI &amp; Live Fleet Probe.</p></div><span class="pill ok">Utama · Ctrl+K</span></a>
+        <a class="card mod" href="/halaman/rcos/rcos.html#governance"><div><strong>🏛️ Struktur Grup, Pendanaan Terbuka &amp; Stakeholder 360° (v9.2.0)</strong><p style="font-size:12.5px;color:var(--muted);">Skenario induk dan anak usaha, Simulator Dilusi, 18 Jalur Pendanaan &amp; 12 Klaster Stakeholder.</p></div><span class="pill ok">BARU v9.2.0</span></a>
+        <a class="card mod" href="/halaman/pos/pos.html"><div><strong>🧾 Multi-Outlet POS v9.2.0 (4 Mode · Shift · Multi-Gudang)</strong><p style="font-size:12.5px;color:var(--muted);">Terminal kasir internal Ritel, F&amp;B (Meja &amp; Split-Pay), Jasa/Booking, dan Grosir/B2B dengan Shift Kasir, Void Jurnal Balik &amp; Transfer Gudang.</p></div><span class="pill ok">BARU · v9.2.0</span></a><a class="card mod" href="/halaman/parameter/parameter.html"><div><strong>⚙️ Pusat Parameter 1-Pintu &amp; Tutup Buku 7 PT</strong><p style="font-size:12.5px;color:var(--muted);">Kontrol kebijakan pajak Non-PKP/PKP, plafon kredit karyawan terverifikasi, kuota 25 divisi, kunci periode akuntansi 7 PT &amp; 11 Multi-Geofence GPS.</p></div><span class="pill ok">1-Pintu · v9.2.0</span></a><a class="card mod" href="/halaman/gerai/gerai.html"><div><strong>🛍️ PT Gerai Toko Publik (E-Commerce &amp; PUDO)</strong><p style="font-size:12.5px;color:var(--muted);">Katalog publik, kasir multi-item, diskon, Z-Report, thermal print 80mm, mode simulasi &amp; auto-GL HPP 5201/1105.</p></div><span class="pill ok">Gerai</span></a>
+        <a class="card mod" href="/portal.html"><div><strong>🏛️ Portal Kantor AI (B1–Lt.7 · kapasitas 213 meja)</strong><p style="font-size:12.5px;color:var(--muted);">Portal kerja 14 layar, absensi e-KYC wajah/suara/geofence, tugas &amp; Buku Besar 3101 realtime.</p></div><span class="pill ok">Core Portal</span></a>
+        <a class="card mod" href="/halaman/copy-hub/copy-hub.html"><div><strong>🔑 Copy Hub · 5 Mode Lisensi</strong><p style="font-size:12.5px;color:var(--muted);">Distribusi produk digital dengan token lisensi unik per-order HMAC-SHA256 (GIO910-OK dinonaktifkan).</p></div><span class="pill ok">HMAC-SHA256</span></a>
+        <a class="card mod" href="/index.html#kantor"><div><strong>📱 Mobile Portal Kantor AI</strong><p style="font-size:12.5px;color:var(--muted);">Antarmuka PWA responsif khusus perangkat seluler terhubung langsung ke Supabase &amp; Vercel.</p></div><span class="pill info">PWA Mobile</span></a>
+        <a class="card mod" href="/pages/unduh.html"><div><strong>📦 Pusat Unduhan &amp; Installer Multi-OS</strong><p style="font-size:12.5px;color:var(--muted);">Panduan instalasi PWA untuk Android, iOS, Windows, macOS &amp; Linux dengan Service Worker v6.0.</p></div><span class="pill info">Offline-First</span></a>
+        <a class="card mod" href="/seo/widget-ig-freename-kontak.html"><div><strong>📣 Widget SEO, IG &amp; Freename Leads</strong><p style="font-size:12.5px;color:var(--muted);">Lead capture CRM langsung ke tabel <code>seo_leads</code> Supabase dengan proteksi RLS.</p></div><span class="pill info">CRM Live</span></a>
+        <a class="card mod" href="/dao/hybrid/dao-hybrid-widget.html"><div><strong>⚖️ Hybrid DAO (Sandbox)</strong><p style="font-size:12.5px;color:var(--muted);">Mode Sandbox menunggu pengesahan Safe Multi-Sig produksi oleh Pemilik (<code>gio910gerai.eth</code>).</p></div><span class="pill warn">Sandbox Paused</span></a>
+        <a class="card mod" href="/dao/full/dao-full-console.html"><div><strong>🔗 Full DAO Console (Sandbox)</strong><p style="font-size:12.5px;color:var(--muted);">Tata kelola kontrak on-chain Base 8453 — ditangguhkan hingga bisnis inti berjalan penuh.</p></div><span class="pill warn">Sandbox Paused</span></a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0;">🔌 Konektor · status register, bukan hasil uji transaksi</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead><tr><th>Konektor</th><th>Kategori</th><th>Status</th><th>Mode Runtime</th><th>Ringkasan</th></tr></thead>
+          <tbody id="conn-tbody"><tr><td colspan="5">Memuat daftar konektor dari Supabase...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    async function loadTelemetry(){const tb=document.getElementById('conn-tbody');try{let r=await fetch('/api/ops/public/scorecard',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();let j=await r.json();if(!Array.isArray(j.connectors)||!j.connectors.length)throw Error();tb.replaceChildren();for(const x of j.connectors){let tr=tb.insertRow();for(let v of [x.name,x.category,x.arena_status,x.runtime_mode,x.summary])tr.insertCell().textContent=v??'—'}}catch{tb.innerHTML='<tr><td colspan="5">Rincian konektor tidak tersedia untuk sesi ini.</td></tr>'}}
+    (function setupCrossDomainSso(){
+      const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+      const GIO_HOSTS=new Set(["gio910-portal-cermin.vercel.app","salimslametin.vercel.app","gio910.vercel.app","gio910gerai.vercel.app","gio910-biz.vercel.app","www.gio910-biz.vercel.app","gio910-biz.vercel.app/kendali.html"]);
+      function getTok(){
+        try{const h=JSON.parse(sessionStorage.getItem("hi_session_v1")||"null");if(h&&h.token&&UUID_RE.test(h.token))return h.token;}catch(_){}
+        try{const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");const k=Object.keys(m);if(k.length&&UUID_RE.test(k[k.length-1]))return k[k.length-1];}catch(_){}
+        try{const sh=JSON.parse(localStorage.getItem("gio910_shared_session_v1")||"null");if(sh&&sh.token&&UUID_RE.test(sh.token))return sh.token;}catch(_){}
+        const lt=localStorage.getItem("rcos_session_token")||"";return UUID_RE.test(lt)?lt:"";
+      }
+      document.addEventListener("click",(ev)=>{
+        const a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;
+        if(!a)return;
+        const tok=getTok();
+        if(!tok)return;
+        try{
+          localStorage.setItem("rcos_session_token",tok);
+          const u=new URL(a.href,location.href);
+          if(GIO_HOSTS.has(u.hostname)&&u.origin!==location.origin){
+            u.hash="sso="+tok;
+            a.href=u.toString();
+          }
+        }catch(_){}
+      },true);
+    })();
+    loadTelemetry();
+  </script>
+<script src="/aset/assets/kai-config.js?v=20261217fix1"></script>
+<script src="/aset/assets/kai-security-v46.js?v=group49"></script>
+<script src="/aset/assets/kai-kyc-v47.js?v=20261130v846"></script>
+<script src="/aset/assets/kai-enterprise-v49.js?v=20261130v846"></script>
+
+<span hidden data-version="group38"></span><script>(function summary(){
+const $=id=>document.getElementById(id),write=(id,s)=>{if($(id))$(id).textContent=s},time=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB':'tidak tersedia';let serial=0;
+let last49='—';function render49(){for(const x of document.querySelectorAll('[data-rls38]'))if(x.textContent!==last49)x.textContent=last49}new MutationObserver(ms=>{if(ms.some(m=>Array.from(m.addedNodes).some(x=>x.nodeType===1&&(x.matches('[data-rls38]')||x.querySelector('[data-rls38]')))))render49()}).observe(document.documentElement,{childList:true,subtree:true});window.refresh38=async()=>{const ticket=++serial;write('live-pill','Memeriksa sumber…');try{let r=await fetch('https://bhgaryezfehvfrhzlgaa.supabase.co/functions/v1/gio-summary38',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();let d=await r.json();if(ticket!==serial)return;if(!d.checked||![d.coa,d.tables,d.forced,d.entities,d.done,d.roadmap,d.agents,d.classes].every(Number.isInteger)||!d.tables)throw Error();
+write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
+let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
+if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aa110539ed8cfc',t:'MTc5NzM4NjEzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aa110539ed8cfc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b24df33a6823fe',t:'MTc5NzQ3MjUxNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b24df33a6823fe',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b3fd4639c7efc9',t:'MTc5NzQ5MDE4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b3fd4639c7efc9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b400021fa90b65',t:'MTc5NzQ5MDI5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b400021fa90b65',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b41cde2832ba1c',t:'MTc5NzQ5MTQ3Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b41cde2832ba1c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>
+<!-- align39 -->

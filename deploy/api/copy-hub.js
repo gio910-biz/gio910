@@ -34,16 +34,16 @@ module.exports = async function handler(req, res) {
       const replacementBundle = require("../copyhub-patches/web-bundle.cjs");
       html = html.replace(bundlePattern, (_whole, open, _old, close) => open + replacementBundle + close);
     }
-    if (!html.includes("kai-access.js")) {
+    if (!html.includes("/berkas/kai-access.js")) {
       html = html.replace(
         /(<script[^>]*kai-security-v46\.js[^>]*><\/script>)/i,
-        '<script src="assets/kai-access.js?v=20261201v853"></script>\n    $1'
+        '<script src="/aset/assets/kai-access.js?v=20261201v853"></script>\n    $1'
       );
     }
     if (!html.includes("kai-kyc-v47.js")) {
       html = html.replace(
         /(<script[^>]*kai-security-v46\.js[^>]*><\/script>)/i,
-        '$1\n    <script src="assets/kai-kyc-v47.js?v=20261201v853"></script>'
+        '$1\n    <script src="/aset/assets/kai-kyc-v47.js?v=20261201v853"></script>'
       );
     }
     res.status(200).send(html);

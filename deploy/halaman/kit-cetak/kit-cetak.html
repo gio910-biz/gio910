@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kit Materi Cetak Resmi PT GIO910 v8.8.0: Stiker Smart Vending, Poster Titik PUDO Anti-RTS, Table Tent Kopi Gayo, dan Kartu Nama 7 Entitas PT dengan QR s.id/gio910." />
+  <meta name="theme-color" content="#0B172A" />
+  <title>Kit Cetak Resmi PT GIO910 v8.8.0 — Smart Vending, PUDO &amp; Kartu Nama 7 PT (QR s.id/gio910)</title>
+  <style>
+    :root {
+      --bg-ui: #09111f;
+      --panel-ui: #111c33;
+      --border-ui: #233554;
+      --text-ui: #e8eefc;
+      --muted-ui: #94a3b8;
+      --hold-bg: #0B172A; --hold-ac: #C9A227;
+      --gerai-bg: #14532D; --gerai-ac: #D97706; --gerai-lt: #FFFBEB;
+      --agri-bg: #166534; --agri-ac: #78350F; --agri-lt: #FEFCE8;
+      --prop-bg: #1E293B; --prop-ac: #B45309; --prop-lt: #F1F5F9;
+      --digip-bg: #312E81; --digip-ac: #8B5CF6; --digip-lt: #F5F3FF;
+      --kolek-bg: #111827; --kolek-ac: #A16207; --kolek-lt: #FAF5FF;
+      --sskai-bg: #0F172A; --sskai-ac: #0284C7; --sskai-em: #10B981;
+    }
+
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+    body {
+      margin: 0;
+      background: var(--bg-ui);
+      color: var(--text-ui);
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.45;
+    }
+
+    /* ================= SCREEN TOOLBAR (HIDDEN ON PRINT) ================= */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 17, 31, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-ui);
+      padding: 14px 20px;
+    }
+    .studio-top {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(201, 162, 39, 0.16);
+      border: 1px solid rgba(201, 162, 39, 0.45);
+      color: #facc15;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .studio-top h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .studio-top small {
+      display: block;
+      color: var(--muted-ui);
+      font-size: 12px;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color .15s, transform .1s, background .15s;
+    }
+    .btn:hover { border-color: #38bdf8; background: #26354d; }
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      border-color: #34d399;
+      color: #032016;
+    }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, #059669, #10b981); }
+    .btn-gold {
+      background: linear-gradient(135deg, #b45309, #d97706);
+      border-color: #fbbf24;
+      color: #fffbeb;
+    }
+
+    .controls-panel {
+      max-width: 1240px;
+      margin: 16px auto 0;
+      padding: 0 20px;
+    }
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-ui);
+      background: var(--panel-ui);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .editor-card {
+      background: var(--panel-ui);
+      border: 1px solid var(--border-ui);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .editor-card h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted-ui);
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 7px;
+      border: 1px solid #334155;
+      background: #0b1220;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+    .qr-meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #d1fae5;
+    }
+    .qr-meta-strip img {
+      width: 52px;
+      height: 52px;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    /* ================= PRINT SHEETS CONTAINER ================= */
+    .sheets-stage {
+      max-width: 1240px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      align-items: center;
+    }
+    .sheet-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .sheet-wrapper.is-hidden { display: none; }
+    .sheet-caption {
+      width: 210mm;
+      max-width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    /* Exact A4 Canvas (210mm x 297mm) */
+    .a4-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 6px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+      padding: 10mm;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ---------- SHEET 1: SMART VENDING STICKERS (A5 + MINI STICKER) ---------- */
+    .vending-a5 {
+      width: 100%;
+      border: 1.2mm solid var(--gerai-bg);
+      border-radius: 5mm;
+      overflow: hidden;
+      background: var(--gerai-lt);
+      margin-bottom: 8mm;
+    }
+    .vending-head {
+      background: linear-gradient(135deg, #14532D 0%, #166534 65%, #1e3a29 100%);
+      color: #ffffff;
+      padding: 6mm 7mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5mm solid var(--gerai-ac);
+    }
+    .vending-head .eyebrow {
+      display: inline-block;
+      padding: 1.2mm 3mm;
+      border-radius: 99px;
+      background: var(--gerai-ac);
+      color: #fffbeb;
+      font-size: 8.5pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 2mm;
+    }
+    .vending-head h2 {
+      margin: 0;
+      font-size: 20pt;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .vending-head p {
+      margin: 1.5mm 0 0;
+      font-size: 10pt;
+      color: #dcfce7;
+      font-weight: 600;
+    }
+    .qris-badge {
+      background: #ffffff;
+      color: #14532D;
+      padding: 2.5mm 4mm;
+      border-radius: 3mm;
+      text-align: center;
+      font-weight: 900;
+      border: 0.6mm solid #fbbf24;
+      flex-shrink: 0;
+    }
+    .qris-badge span { display: block; font-size: 13pt; line-height: 1.05; }
+    .qris-badge small { font-size: 7.5pt; color: #b45309; text-transform: uppercase; }
+
+    .vending-body {
+      padding: 6mm 7mm;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 6mm;
+      align-items: center;
+    }
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+    .step-item {
+      display: flex;
+      gap: 3.5mm;
+      align-items: flex-start;
+      background: #ffffff;
+      border: 0.4mm solid #fde68a;
+      border-radius: 3mm;
+      padding: 3mm 3.5mm;
+    }
+    .step-num {
+      width: 8mm;
+      height: 8mm;
+      border-radius: 50%;
+      background: var(--gerai-bg);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 11pt;
+      flex-shrink: 0;
+    }
+    .step-item strong {
+      display: block;
+      font-size: 10.5pt;
+      color: #14532D;
+      margin-bottom: 0.6mm;
+    }
+    .step-item span {
+      font-size: 8.8pt;
+      color: #334155;
+      display: block;
+    }
+
+    .qr-box-card {
+      background: #ffffff;
+      border: 0.8mm solid var(--gerai-bg);
+      border-radius: 4mm;
+      padding: 4mm;
+      text-align: center;
+      box-shadow: 0 2mm 6mm rgba(20, 83, 45, 0.1);
+    }
+    .qr-box-card img {
+      width: 44mm;
+      height: 44mm;
+      display: block;
+      margin: 0 auto 2.5mm;
+      background: #ffffff;
+    }
+    .qr-url-pill {
+      display: inline-block;
+      padding: 1.2mm 3.5mm;
+      border-radius: 99px;
+      background: var(--gerai-bg);
+      color: #fef3c7;
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.5mm;
+    }
+    .qr-box-card p {
+      margin: 0;
+      font-size: 8pt;
+      color: #475569;
+      line-height: 1.35;
+    }
+
+    .trust-strip {
+      background: #14532D;
+      color: #fef3c7;
+      padding: 2.8mm 7mm;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 2mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+    }
+
+    /* Two Compact Machine / Refund Stickers below A5 */
+    .mini-sticker-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+    }
+    .mini-sticker {
+      border: 0.7mm dashed #0f172a;
+      border-radius: 3.5mm;
+      padding: 4.5mm;
+      background: #ffffff;
+      display: flex;
+      gap: 4mm;
+      align-items: center;
+    }
+    .mini-sticker img {
+      width: 26mm;
+      height: 26mm;
+      flex-shrink: 0;
+      border: 0.3mm solid #cbd5e1;
+      border-radius: 2mm;
+      padding: 1mm;
+    }
+    .mini-sticker h4 {
+      margin: 0 0 1.2mm;
+      font-size: 10.5pt;
+      color: #14532D;
+      font-weight: 900;
+    }
+    .mini-sticker p {
+      margin: 0 0 1.5mm;
+      font-size: 8pt;
+      color: #334155;
+    }
+    .mini-sticker .tag {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 0.8mm 2.2mm;
+      border-radius: 2mm;
+    }
+
+    /* ---------- SHEET 2: POSTER TITIK PUDO ANTI-RTS (FULL A4) ---------- */
+    .pudo-poster {
+      height: 277mm;
+      border: 1.5mm solid var(--prop-bg);
+      border-radius: 5mm;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+    }
+    .pudo-banner {
+      background: linear-gradient(135deg, #0B172A 0%, #14532D 100%);
+      color: #ffffff;
+      padding: 9mm 10mm 8mm;
+      border-bottom: 2mm solid #D97706;
+    }
+    .pudo-banner .kicker {
+      display: inline-block;
+      background: #D97706;
+      color: #fffbeb;
+      padding: 1.5mm 4mm;
+      border-radius: 99px;
+      font-size: 9.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3mm;
+    }
+    .pudo-banner h2 {
+      margin: 0;
+      font-size: 28pt;
+      line-height: 1.08;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .pudo-banner p {
+      margin: 2.5mm 0 0;
+      font-size: 11.5pt;
+      color: #dcfce7;
+      font-weight: 600;
+    }
+    .pudo-loc-bar {
+      background: #f8fafc;
+      border-bottom: 0.5mm solid #cbd5e1;
+      padding: 4.5mm 10mm;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+    .loc-cell small {
+      display: block;
+      font-size: 7.5pt;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .loc-cell strong {
+      font-size: 11pt;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .pudo-main {
+      padding: 7mm 10mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6mm;
+    }
+    .pudo-steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+    }
+    .pudo-step {
+      background: #fffbeb;
+      border: 0.5mm solid #fcd34d;
+      border-radius: 3.5mm;
+      padding: 4.5mm;
+    }
+    .pudo-step .n {
+      display: inline-block;
+      background: #14532D;
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 800;
+      padding: 1mm 2.8mm;
+      border-radius: 99px;
+      margin-bottom: 2mm;
+    }
+    .pudo-step h4 {
+      margin: 0 0 1.5mm;
+      font-size: 11.5pt;
+      color: #0f172a;
+      font-weight: 800;
+    }
+    .pudo-step p {
+      margin: 0;
+      font-size: 9pt;
+      color: #334155;
+    }
+    .pudo-qr-feature {
+      background: #f0fdf4;
+      border: 0.9mm solid #14532D;
+      border-radius: 4.5mm;
+      padding: 6mm 7mm;
+      display: flex;
+      align-items: center;
+      gap: 7mm;
+    }
+    .pudo-qr-feature img {
+      width: 52mm;
+      height: 52mm;
+      background: #ffffff;
+      padding: 2mm;
+      border-radius: 3mm;
+      border: 0.5mm solid #86efac;
+      flex-shrink: 0;
+    }
+    .pudo-qr-feature h3 {
+      margin: 0 0 2mm;
+      font-size: 16pt;
+      color: #14532D;
+      font-weight: 900;
+    }
+    .pudo-qr-feature ul {
+      margin: 2mm 0 3mm;
+      padding-left: 5mm;
+      font-size: 9.8pt;
+      color: #1e293b;
+    }
+    .pudo-qr-feature li { margin-bottom: 1.2mm; }
+    .pudo-footer {
+      background: #0B172A;
+      color: #e2e8f0;
+      padding: 4.5mm 10mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.8pt;
+      font-weight: 600;
+    }
+    .pudo-footer strong { color: #fbbf24; }
+
+    /* ---------- SHEET 3: TABLE TENT & LABEL KOPI GAYO / UMKM (2x A6 + 2x LABEL) ---------- */
+    .tent-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin-bottom: 7mm;
+    }
+    .tent-card {
+      border: 0.9mm solid var(--agri-bg);
+      border-radius: 4mm;
+      overflow: hidden;
+      background: var(--agri-lt);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 145mm;
+    }
+    .tent-top {
+      background: linear-gradient(135deg, #166534, #78350F);
+      color: #ffffff;
+      padding: 5mm;
+      text-align: center;
+    }
+    .tent-top small {
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      padding: 1mm 2.8mm;
+      border-radius: 99px;
+      font-size: 7.5pt;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .tent-top h3 {
+      margin: 2mm 0 1mm;
+      font-size: 14pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .tent-top p { margin: 0; font-size: 8.5pt; color: #fef3c7; }
+    .tent-mid {
+      padding: 4.5mm 5mm;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .tent-mid img {
+      width: 38mm;
+      height: 38mm;
+      background: #ffffff;
+      padding: 1.8mm;
+      border-radius: 3mm;
+      border: 0.5mm solid #78350F;
+      margin-bottom: 2.5mm;
+    }
+    .tent-mid .s-link {
+      font-size: 10pt;
+      font-weight: 900;
+      color: #166534;
+      margin-bottom: 1.5mm;
+    }
+    .tent-mid p {
+      margin: 0;
+      font-size: 8.3pt;
+      color: #334155;
+      max-width: 72mm;
+    }
+    .brew-box {
+      width: 100%;
+      margin-top: 3mm;
+      background: #ffffff;
+      border: 0.4mm solid #d6d3d1;
+      border-radius: 2.5mm;
+      padding: 2.5mm 3mm;
+      text-align: left;
+      font-size: 7.8pt;
+      color: #1c1917;
+    }
+    .tent-foot {
+      background: #78350F;
+      color: #fef3c7;
+      padding: 2.5mm 4mm;
+      text-align: center;
+      font-size: 7.4pt;
+      font-weight: 700;
+    }
+
+    .label-strip-title {
+      font-size: 9pt;
+      font-weight: 800;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 3mm;
+    }
+    .pack-labels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+    }
+    .pack-label {
+      border: 0.5mm dashed #64748b;
+      border-radius: 3mm;
+      padding: 3.5mm;
+      background: #ffffff;
+      text-align: center;
+    }
+    .pack-label img {
+      width: 24mm;
+      height: 24mm;
+      margin: 1.5mm auto;
+      display: block;
+    }
+    .pack-label strong { display: block; font-size: 8.8pt; color: #14532D; }
+    .pack-label span { display: block; font-size: 7.2pt; color: #475569; }
+    .pack-label .fefo-line {
+      margin-top: 2mm;
+      border-top: 0.3mm solid #cbd5e1;
+      padding-top: 1.5mm;
+      font-size: 7pt;
+      color: #78350F;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* ---------- SHEET 4: KARTU NAMA RESMI 7 PT GIO910 (ISO 90mm x 55mm) ---------- */
+    .cards-sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 0.5mm solid #cbd5e1;
+      padding-bottom: 2.5mm;
+      margin-bottom: 4.5mm;
+    }
+    .cards-sheet-head h3 { margin: 0; font-size: 12pt; color: #0B172A; font-weight: 900; }
+    .cards-sheet-head span { font-size: 8.2pt; color: #475569; font-weight: 600; }
+    .bizcards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 90mm);
+      justify-content: center;
+      gap: 5mm 6mm;
+    }
+    .bizcard {
+      width: 90mm;
+      height: 55mm;
+      border-radius: 2.5mm;
+      overflow: hidden;
+      position: relative;
+      border: 0.35mm dashed #94a3b8;
+      display: grid;
+      grid-template-columns: 1fr 27mm;
+      color: #ffffff;
+      box-shadow: 0 1mm 3mm rgba(15, 23, 42, 0.12);
+    }
+    .bc-left {
+      padding: 4.2mm 3.5mm 4mm 4.8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .bc-entity-code {
+      display: inline-block;
+      font-size: 6.5pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.7mm 2mm;
+      border-radius: 99px;
+      margin-bottom: 1.2mm;
+    }
+    .bc-pt-name {
+      font-size: 8.4pt;
+      font-weight: 900;
+      line-height: 1.18;
+      margin: 0;
+    }
+    .bc-tagline {
+      font-size: 6.6pt;
+      opacity: 0.85;
+      font-style: italic;
+      margin: 0.7mm 0 0;
+    }
+    .bc-person {
+      margin-top: 2mm;
+    }
+    .bc-person strong {
+      display: block;
+      font-size: 10pt;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+    .bc-person span {
+      display: block;
+      font-size: 7.4pt;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+    .bc-contact {
+      font-size: 6.8pt;
+      line-height: 1.38;
+      opacity: 0.92;
+      border-top: 0.25mm solid rgba(255,255,255,0.22);
+      padding-top: 1.6mm;
+    }
+    .bc-right {
+      background: #ffffff;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5mm;
+      text-align: center;
+    }
+    .bc-right img {
+      width: 21mm;
+      height: 21mm;
+      display: block;
+      margin-bottom: 1.4mm;
+    }
+    .bc-right strong {
+      font-size: 6.8pt;
+      font-weight: 900;
+      color: #0B172A;
+    }
+    .bc-right small {
+      font-size: 5.8pt;
+      color: #475569;
+      line-height: 1.2;
+      margin-top: 0.6mm;
+    }
+
+    /* ================= PRINT MEDIA RULES ================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .no-print { display: none !important; }
+      .sheets-stage {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .sheet-wrapper {
+        break-after: page;
+        page-break-after: always;
+      }
+      .sheet-wrapper:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+      .sheet-caption { display: none !important; }
+      .a4-sheet {
+        box-shadow: none;
+        border-radius: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+
+    @media (max-width: 840px) {
+      .a4-sheet {
+        width: 100%;
+        min-height: auto;
+        padding: 16px;
+      }
+      .vending-body, .pudo-steps-grid, .tent-grid, .mini-sticker-row, .pack-labels-grid {
+        grid-template-columns: 1fr;
+      }
+      .pudo-poster { height: auto; }
+      .pudo-qr-feature { flex-direction: column; text-align: center; }
+      .bizcards-grid { grid-template-columns: 1fr; justify-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============== SCREEN CONTROL BAR (NO-PRINT) ============== -->
+  <header class="studio-header no-print">
+    <div class="studio-top">
+      <div class="brand-title">
+        <img src="/aset/assets/identitas/1_20261216_053537_0000.png" alt="Lambang GIO910" width="32" height="32" style="width:32px;height:32px;object-fit:contain;background:#fff;border-radius:7px;flex:none;vertical-align:middle">
+        <span class="brand-pill">KIT CETAK v8.8.0</span>
+        <div>
+          <h1>Studio Materi Cetak Resmi PT GIO910 · QR <code>s.id/gio910</code></h1>
+          <small>Siap cetak A4 / A5 / A6 / Kartu Nama 90×55mm · 7-Layer Brand Architecture v8.8.0 · Bebas Klaim Berlebih</small>
+        </div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+        <a class="btn btn-gold" href="/aset/assets/qr-gio910.png" download="qr-gio910.png">⬇️ Unduh QR Asli (1024px)</a>
+        <button type="button" class="btn" id="btnCopyQrLink">📋 Salin Link s.id/gio910</button>
+        <a class="btn" href="/halaman/kit-cetak-layanan/kit-cetak-layanan.html">🔳 QR masing-masing layanan</a>
+        <a class="btn" href="/halaman/gerai/gerai.html">🏪 Gerai.html</a>
+        <a class="btn" href="/halaman/lokal/lokal.html">📍 Lokal GIO910</a>
+        <a class="btn" href="/halaman/pos/pos.html">🧾 POS petugas</a>
+        <a class="btn" href="/halaman/ekosistem/ekosistem.html">🏛️ Ekosistem</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="controls-panel no-print">
+    <div class="tabs-bar" id="sheetTabs">
+      <button type="button" class="tab-btn active" data-target="all">Semua Paket (4 Lembar A4)</button>
+      <button type="button" class="tab-btn" data-target="sheet-vending">1. Stiker Smart Vending (A5 + Mini)</button>
+      <button type="button" class="tab-btn" data-target="sheet-pudo">2. Poster Titik PUDO Anti-RTS (A4)</button>
+      <button type="button" class="tab-btn" data-target="sheet-kopi">3. Table Tent &amp; Label Kopi Gayo (A6)</button>
+      <button type="button" class="tab-btn" data-target="sheet-cards">4. Kartu Nama 7 PT GIO910 (90×55mm)</button>
+    </div>
+
+    <div class="editor-grid">
+      <div class="editor-card">
+        <h3>📍 Kustomisasi Titik Smart Vending &amp; PUDO</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpPudoCode">Kode Titik / Mesin</label>
+            <input id="inpPudoCode" type="text" value="PUDO-JKT-01 / VM-01" />
+          </div>
+          <div class="field">
+            <label for="inpPudoLoc">Nama Gedung / Lokasi</label>
+            <input id="inpPudoLoc" type="text" value="Lobby Utama · Gerai GIO910" />
+          </div>
+          <div class="field">
+            <label for="inpPudoHours">Jam Operasional</label>
+            <input id="inpPudoHours" type="text" value="Setiap Hari · 07.00 – 21.00 WIB" />
+          </div>
+          <div class="field">
+            <label for="inpPudoWa">WhatsApp Layanan / Refund</label>
+            <input id="inpPudoWa" type="text" value="0819-5888-4714" />
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h3>🪪 Kustomisasi Kartu Nama 7 PT (Live Preview)</h3>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inpCardName">Nama Lengkap</label>
+            <input id="inpCardName" type="text" value="Slamet Sugiono" />
+          </div>
+          <div class="field">
+            <label for="inpCardRole">Jabatan / Divisi</label>
+            <input id="inpCardRole" type="text" value="Direksi / Pengelola Ekosistem" />
+          </div>
+          <div class="field">
+            <label for="inpCardPhone">Nomor WhatsApp / Telepon</label>
+            <input id="inpCardPhone" type="text" value="+62 819-5888-4714" />
+          </div>
+          <div class="field">
+            <label for="inpCardEmail">Email Resmi</label>
+            <input id="inpCardEmail" type="text" value="kontak@gio910-biz.vercel.app" />
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-card">
+        <h3>✅ Verifikasi QR Code Tersemat</h3>
+        <div class="qr-meta-strip">
+          <img src="/aset/assets/qr-gio910.png" alt="QR Code Resmi s.id/gio910" />
+          <div>
+            <strong>Target Terverifikasi:</strong> <code>https://s.id/gio910?s=qr</code><br />
+            <span>Resolusi aset: <strong>1024 × 1024 px PNG</strong> (tajam untuk cetak 300 DPI).</span><br />
+            <span>Tips cetak: aktifkan <em>Background graphics</em> dan skala <strong>100% (A4)</strong> di dialog Print browser.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== PRINTABLE A4 SHEETS ============== -->
+  <main class="sheets-stage">
+
+    <!-- LEMBAR 1: STIKER SMART VENDING MACHINE (A5 + 2 STIKER MINI) -->
+    <section class="sheet-wrapper" id="sheet-vending">
+      <div class="sheet-caption">
+        <span>LEMBAR 1 — Stiker Smart Vending Machine PT Gerai (1× Panel Utama + 2× Stiker Refund/QR)</span>
+        <span>Palet Resmi ENT-GERAI (#14532D · #D97706)</span>
+      </div>
+      <div class="a4-sheet">
+        <div class="vending-a5">
+          <div class="vending-head">
+            <div>
+              <span class="eyebrow">PT GERAI INOVASI OLAHAN · SMART VENDING 24/7</span>
+              <h2>BELANJA CEPAT 15 DETIK.<br />PRODUK JUJUR &amp; TERVERIFIKASI.</h2>
+              <p>Kopi Gayo &amp; Produk Olahan UMKM · Standar FEFO, PIRT/BPOM &amp; Halal BPJPH</p>
+            </div>
+            <div class="qris-badge">
+              <span>QRIS</span>
+              <small>Tanpa Tunai</small>
+            </div>
+          </div>
+
+          <div class="vending-body">
+            <div class="step-list">
+              <div class="step-item">
+                <div class="step-num">1</div>
+                <div>
+                  <strong>Pilih Kode Produk di Mesin</strong>
+                  <span>Cek nama produk, harga transparan, dan stok segar di etalase kaca.</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">2</div>
+                <div>
+                  <strong>Scan QRIS dari M-Banking / E-Wallet</strong>
+                  <span>Konfirmasi pembayaran otomatis dalam ~15 detik tanpa uang kembalian.</span>
+                </div>
+              </div>
+              <div class="step-item">
+                <div class="step-num">3</div>
+                <div>
+                  <strong>Ambil Produk di Kompartemen Bawah</strong>
+                  <span>Periksa segel &amp; tanggal kedaluwarsa (FEFO). Produk tersangkut? Klaim <strong>Refund Otomatis 24 Jam</strong>!</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="qr-box-card">
+              <img src="/aset/assets/qr-gio910.png" alt="Scan QR s.id/gio910" />
+              <div class="qr-url-pill">s.id/gio910</div>
+              <p><strong>Scan QR Ini Untuk:</strong><br />Katalog Gerai.html · Ulasan Pembeli Asli · Panduan Produk · Klaim Refund 24 Jam</p>
+            </div>
+          </div>
+
+          <div class="trust-strip">
+            <span>✅ FEFO Ketat (Anti Kedaluwarsa)</span>
+            <span>🛡️ Jaminan Refund 24 Jam</span>
+            <span>📍 Kode Mesin: <em class="bind-pudo-code" style="font-style:normal">PUDO-JKT-01 / VM-01</em></span>
+            <span>💬 WA Resmi: <em class="bind-pudo-wa" style="font-style:normal">0819-5888-4714</em></span>
+          </div>
+        </div>
+
+        <p class="label-strip-title">✂️ Stiker Tambahan Siap Potong (Tempel di Dekat Slot Pengambilan &amp; Layar Pembayaran)</p>
+        <div class="mini-sticker-row">
+          <div class="mini-sticker">
+            <img src="/aset/assets/qr-gio910.png" alt="QR Refund 24 Jam" />
+            <div>
+              <h4>🛡️ Jaminan Refund 24 Jam</h4>
+              <p>Saldo terpotong tetapi produk tidak keluar atau segel rusak? Scan QR <strong>s.id/gio910</strong> atau kirim bukti bayar ke WA <strong class="bind-pudo-wa">0819-5888-4714</strong>.</p>
+              <span class="tag">Mesin: <em class="bind-pudo-code" style="font-style:normal">PUDO-JKT-01 / VM-01</em></span>
+            </div>
+          </div>
+
+          <div class="mini-sticker">
+            <img src="/aset/assets/qr-gio910.png" alt="QR Katalog & Kemitraan" />
+            <div>
+              <h4>🤝 Mau Pasang di Gedung Anda?</h4>
+              <p>Hadirkan Smart Vending &amp; Titik PUDO PT Gerai di kantor, kampus, atau apartemen Anda. Tanpa repot isi ulang — dirawat berkala oleh tim kami.</p>
+              <span class="tag">gio910-biz.vercel.app/gerai.html · s.id/gio910</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEMBAR 2: POSTER TITIK PUDO ANTI-RTS (FULL A4) -->
+    <section class="sheet-wrapper" id="sheet-pudo">
+      <div class="sheet-caption">
+        <span>LEMBAR 2 — Poster Signage Titik PUDO Anti-RTS Resmi (A4 Penuh)</span>
+        <span>Palet Resmi ENT-GERAI + ENT-PROP</span>
+      </div>
+      <div class="a4-sheet">
+        <div class="pudo-poster">
+          <div>
+            <div class="pudo-banner">
+              <span class="kicker">TITIK PICK-UP &amp; DROP-OFF (PUDO) RESMI · PT GERAI GIO910</span>
+              <h2>AMBIL PAKET DI SINI.<br />BEBAS ONGKIR &amp; ANTI-RTS.</h2>
+              <p>Pesan di Gerai.html → Ambil di Titik PUDO Terdekat Sesuai Jadwal Anda — Tanpa Risiko Kurir Gagal Antar.</p>
+            </div>
+
+            <div class="pudo-loc-bar">
+              <div class="loc-cell">
+                <small>Kode Titik PUDO</small>
+                <strong class="bind-pudo-code">PUDO-JKT-01 / VM-01</strong>
+              </div>
+              <div class="loc-cell">
+                <small>Lokasi Resmi</small>
+                <strong class="bind-pudo-loc">Lobby Utama · Gerai GIO910</strong>
+              </div>
+              <div class="loc-cell">
+                <small>Jam Pengambilan</small>
+                <strong class="bind-pudo-hours">Setiap Hari · 07.00 – 21.00 WIB</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="pudo-main">
+            <div class="pudo-steps-grid">
+              <div class="pudo-step">
+                <span class="n">LANGKAH 1</span>
+                <h4>Pesan &amp; Pilih Titik PUDO</h4>
+                <p>Belanja kopi Gayo &amp; produk olahan UMKM di <strong>gio910-biz.vercel.app/gerai.html</strong> lalu pilih opsi ambil di titik PUDO ini.</p>
+              </div>
+              <div class="pudo-step">
+                <span class="n">LANGKAH 2</span>
+                <h4>Tunjukkan Kode Pesanan / PIN</h4>
+                <p>Setelah notifikasi "Siap Diambil" masuk, tunjukkan nomor pesanan &amp; PIN verifikasi kepada petugas titik PUDO.</p>
+              </div>
+              <div class="pudo-step">
+                <span class="n">LANGKAH 3</span>
+                <h4>Periksa Fisik &amp; Tanggal FEFO</h4>
+                <p>Pastikan kemasan utuh, kode batch terbaca jelas, dan tanggal kedaluwarsa sesuai sebelum menandatangani serah terima.</p>
+              </div>
+              <div class="pudo-step">
+                <span class="n">LANGKAH 4</span>
+                <h4>Tulis Ulasan Pembeli Terverifikasi</h4>
+                <p>Bagikan penilaian jujur Anda langsung dari tautan transaksi agar membantu pembeli lain memilih produk terbaik.</p>
+              </div>
+            </div>
+
+            <div class="pudo-qr-feature">
+              <img src="/aset/assets/qr-gio910.png" alt="QR Code Resmi PT GIO910 s.id/gio910" />
+              <div>
+                <h3>Scan QR Resmi: <code>s.id/gio910</code></h3>
+                <ul>
+                  <li>Akses langsung Etalase <strong>Gerai.html</strong> &amp; Info Produk Terverifikasi</li>
+                  <li>Cek Lokasi PUDO, Artikel Edukasi <strong>gio910gerai.wordpress.com</strong> &amp; Karir <strong>/karir.html</strong></li>
+                  <li>Layanan Bantuan Pelanggan &amp; Klaim Refund 24 Jam via WA <strong class="bind-pudo-wa">0819-5888-4714</strong></li>
+                </ul>
+                <div style="font-size:8.5pt;color:#14532D;font-weight:800;">
+                  Produk Jujur, Mudah Dijangkau, Tanpa Drama · PT Gerai Inovasi Olahan
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pudo-footer">
+            <span>Portal Resmi: <strong></strong> · Blog: <strong>gio910gerai.wordpress.com</strong></span>
+            <span>WA Layanan: <strong class="bind-pudo-wa">0819-5888-4714</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEMBAR 3: TABLE TENT & LABEL KEMASAN KOPI GAYO / UMKM -->
+    <section class="sheet-wrapper" id="sheet-kopi">
+      <div class="sheet-caption">
+        <span>LEMBAR 3 — 2× Table Tent A6 (Kopi Gayo &amp; Gerai) + 3× Label Kemasan Siap Potong</span>
+        <span>Palet Resmi ENT-AGRI (#166534 · #78350F) &amp; ENT-GERAI</span>
+      </div>
+      <div class="a4-sheet">
+        <div class="tent-grid">
+          <div class="tent-card">
+            <div class="tent-top">
+              <small>FARM-TO-CUP · ENT-AGRI × ENT-GERAI</small>
+              <h3>KOPI ARABIKA GAYO TERVERIFIKASI</h3>
+              <p>Dari Lahan Lestari, Kesejahteraan Bersama Petani Mitra</p>
+            </div>
+            <div class="tent-mid">
+              <img src="/aset/assets/qr-gio910.png" alt="QR Kopi Gayo s.id/gio910" />
+              <div class="s-link">Scan: s.id/gio910</div>
+              <p>Cek katalog produk, panduan seduh, sertifikasi PIRT/BPOM &amp; Halal BPJPH, serta ulasan pembeli asli.</p>
+              <div class="brew-box">
+                <strong>☕ Panduan Seduh Praktis (1 Cangkir):</strong><br />
+                • Takaran: 12–15 g kopi : 200 ml air (rasio 1:15)<br />
+                • Suhu air: 90–94 °C (diamkan 45 dtk setelah mendidih)<br />
+                • Waktu seduh: 2,5–3 menit · Simpan kedap udara di tempat sejuk.
+              </div>
+            </div>
+            <div class="tent-foot">FEFO Terjaga · Tanpa Klaim Berlebih · gio910-biz.vercel.app/gerai.html</div>
+          </div>
+
+          <div class="tent-card" style="border-color:#14532D;background:#FFFBEB;">
+            <div class="tent-top" style="background:linear-gradient(135deg,#14532D,#0B172A);">
+              <small>EKOSISTEM PT GIO910 · SATU PINTU</small>
+              <h3>SATU QR UNTUK SELURUH LAYANAN GIO910</h3>
+              <p>Gerai · Smart Vending · PUDO · Karir · Kemitraan UMKM</p>
+            </div>
+            <div class="tent-mid">
+              <img src="/aset/assets/qr-gio910.png" alt="QR Ekosistem PT GIO910" />
+              <div class="s-link">Scan: s.id/gio910</div>
+              <p>Semua tautan resmi PT GIO910 terverifikasi dalam satu pintu aman — bebas tautan palsu.</p>
+              <div class="brew-box">
+                <strong>🔗 Di Dalam Tautan <code>s.id/gio910</code>:</strong><br />
+                • <strong>Gerai.html:</strong> Belanja Kopi Gayo &amp; Produk UMKM<br />
+                • <strong>Karir.html:</strong> Rekrutmen Buta 3-Tahap (25 Divisi)<br />
+                • <strong>Kemitraan:</strong> Pendaftaran UMKM &amp; Lokasi Vending/PUDO
+              </div>
+            </div>
+            <div class="tent-foot" style="background:#14532D;">WA Resmi: <span class="bind-pudo-wa">0819-5888-4714</span> · </div>
+          </div>
+        </div>
+
+        <p class="label-strip-title">✂️ 3× Stiker Segel / Label Informasi Kemasan &amp; Kode Batch FEFO (Siap Potong)</p>
+        <div class="pack-labels-grid">
+          <div class="pack-label">
+            <strong>PT GERAI INOVASI OLAHAN</strong>
+            <span>Scan untuk Ulasan Asli &amp; Info Produk</span>
+            <img src="/aset/assets/qr-gio910.png" alt="QR Label Kemasan" />
+            <strong style="color:#78350F">s.id/gio910</strong>
+            <div class="fefo-line">
+              Kode Batch: _________________<br />
+              Baik Digunakan: ____/____/202__<br />
+              PIRT/BPOM &amp; Halal tertera di kemasan.
+            </div>
+          </div>
+
+          <div class="pack-label">
+            <strong>PT GERAI INOVASI OLAHAN</strong>
+            <span>Scan untuk Ulasan Asli &amp; Info Produk</span>
+            <img src="/aset/assets/qr-gio910.png" alt="QR Label Kemasan" />
+            <strong style="color:#78350F">s.id/gio910</strong>
+            <div class="fefo-line">
+              Kode Batch: _________________<br />
+              Baik Digunakan: ____/____/202__<br />
+              PIRT/BPOM &amp; Halal tertera di kemasan.
+            </div>
+          </div>
+
+          <div class="pack-label">
+            <strong>PT GERAI INOVASI OLAHAN</strong>
+            <span>Scan untuk Ulasan Asli &amp; Info Produk</span>
+            <img src="/aset/assets/qr-gio910.png" alt="QR Label Kemasan" />
+            <strong style="color:#78350F">s.id/gio910</strong>
+            <div class="fefo-line">
+              Kode Batch: _________________<br />
+              Baik Digunakan: ____/____/202__<br />
+              PIRT/BPOM &amp; Halal tertera di kemasan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEMBAR 4: KARTU NAMA RESMI 7 ENTITAS PT GIO910 (ISO 90mm x 55mm) -->
+    <section class="sheet-wrapper" id="sheet-cards">
+      <div class="sheet-caption">
+        <span>LEMBAR 4 — Set Kartu Nama Resmi 7 Entitas PT GIO910 (Ukuran Standar 90 × 55 mm + Garis Potong)</span>
+        <span>Sesuai 7-Layer Brand Architecture v8.8.0</span>
+      </div>
+      <div class="a4-sheet">
+        <div class="cards-sheet-head">
+          <h3>Set Kartu Nama Korporasi · 7 Entitas Ekosistem PT GIO910 (90 × 55 mm)</h3>
+          <span>QR Terverifikasi: s.id/gio910 · Garis putus-putus = batas potong</span>
+        </div>
+        <div class="bizcards-grid" id="bizcardsGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      const ENTITIES = [
+        {
+          code: "ENT-HOLD",
+          name: "PT GIO910 Holding Investasi",
+          tagline: "Disiplin Modal, Tata Kelola Abadi.",
+          bg: "linear-gradient(135deg, #0B172A 0%, #172554 100%)",
+          badgeBg: "rgba(201,162,39,0.22)",
+          badgeColor: "#FDE047",
+          accentBorder: "#C9A227",
+          portal: "gio910-biz.vercel.app/ekosistem.html"
+        },
+        {
+          code: "ENT-GERAI",
+          name: "PT Gerai Inovasi Olahan",
+          tagline: "Produk Jujur, Mudah Dijangkau, Tanpa Drama.",
+          bg: "linear-gradient(135deg, #14532D 0%, #166534 100%)",
+          badgeBg: "rgba(217,119,6,0.32)",
+          badgeColor: "#FDE68A",
+          accentBorder: "#D97706",
+          portal: "gio910-biz.vercel.app/gerai.html"
+        },
+        {
+          code: "ENT-AGRI",
+          name: "PT Agrikultur Berkelanjutan GIO910",
+          tagline: "Dari Lahan Lestari, Kesejahteraan Bersama.",
+          bg: "linear-gradient(135deg, #166534 0%, #78350F 100%)",
+          badgeBg: "rgba(254,252,232,0.18)",
+          badgeColor: "#FEFCE8",
+          accentBorder: "#A16207",
+          portal: "gio910-biz.vercel.app/gerai.html"
+        },
+        {
+          code: "ENT-PROP",
+          name: "PT Properti & Aset Terkelola GIO910",
+          tagline: "Ruang Produktif, Aset Terawat.",
+          bg: "linear-gradient(135deg, #1E293B 0%, #334155 100%)",
+          badgeBg: "rgba(180,83,9,0.34)",
+          badgeColor: "#FDBA74",
+          accentBorder: "#B45309",
+          portal: "gio910-biz.vercel.app/ekosistem.html"
+        },
+        {
+          code: "ENT-DIGIP",
+          name: "PT Digital & Kekayaan Intelektual GIO910",
+          tagline: "Karya Digital Bernilai, Terlindungi & Terukur.",
+          bg: "linear-gradient(135deg, #312E81 0%, #4C1D95 100%)",
+          badgeBg: "rgba(139,92,246,0.34)",
+          badgeColor: "#DDD6FE",
+          accentBorder: "#8B5CF6",
+          portal: "gio910-biz.vercel.app/copy-hub.html"
+        },
+        {
+          code: "ENT-KOLEK",
+          name: "PT Koleksi & Kustodian Aset Alternatif",
+          tagline: "Keaslian Terjaga, Nilai Terlindungi.",
+          bg: "linear-gradient(135deg, #111827 0%, #27272A 100%)",
+          badgeBg: "rgba(161,98,7,0.34)",
+          badgeColor: "#FDE68A",
+          accentBorder: "#A16207",
+          portal: "gio910-biz.vercel.app/ekosistem.html"
+        },
+        {
+          code: "ENT-SSKAI",
+          name: "PT Sentra Sistem & Kantor AI (RCOS)",
+          tagline: "Otomasi Terkendali, Keamanan Zero-Trust.",
+          bg: "linear-gradient(135deg, #0F172A 0%, #0C4A6E 100%)",
+          badgeBg: "rgba(16,185,129,0.24)",
+          badgeColor: "#6EE7B7",
+          accentBorder: "#0284C7",
+          portal: "gio910-biz.vercel.app/karir.html"
+        },
+        {
+          code: "EKOSISTEM",
+          name: "Gerbang Resmi 7 PT GIO910",
+          tagline: "Satu Pintu Resmi · Portal · Gerai · Karir · Blog",
+          bg: "linear-gradient(135deg, #0B172A 0%, #14532D 100%)",
+          badgeBg: "rgba(56,189,248,0.22)",
+          badgeColor: "#7DD3FC",
+          accentBorder: "#10B981",
+          portal: "gio910gerai.wordpress.com"
+        }
+      ];
+
+      function esc(str) {
+        return String(str || "").replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function renderCards() {
+        const name = document.getElementById("inpCardName").value.trim() || "Tim PT GIO910";
+        const role = document.getElementById("inpCardRole").value.trim() || "Pengelola Ekosistem";
+        const phone = document.getElementById("inpCardPhone").value.trim() || "+62 819-5888-4714";
+        const email = document.getElementById("inpCardEmail").value.trim() || "kontak@gio910-biz.vercel.app";
+
+        const grid = document.getElementById("bizcardsGrid");
+        grid.innerHTML = ENTITIES.map(function (e) {
+          return (
+            '<div class="bizcard" style="background:' + e.bg + ';border-left:1.5mm solid ' + e.accentBorder + ';">' +
+              '<div class="bc-left">' +
+                '<div>' +
+                  '<span class="bc-entity-code" style="background:' + e.badgeBg + ';color:' + e.badgeColor + ';">' + esc(e.code) + '</span>' +
+                  '<p class="bc-pt-name">' + esc(e.name) + '</p>' +
+                  '<p class="bc-tagline">' + esc(e.tagline) + '</p>' +
+                '</div>' +
+                '<div class="bc-person">' +
+                  '<strong>' + esc(name) + '</strong>' +
+                  '<span>' + esc(role) + '</span>' +
+                '</div>' +
+                '<div class="bc-contact">' +
+                  'WA: ' + esc(phone) + '<br />' +
+                  'Email: ' + esc(email) + '<br />' +
+                  'Web: ' + esc(e.portal) +
+                '</div>' +
+              '</div>' +
+              '<div class="bc-right">' +
+                '<img src="/aset/assets/qr-gio910.png" alt="QR ' + esc(e.code) + '" />' +
+                '<strong>s.id/gio910</strong>' +
+                '<small>Scan tautan<br />resmi PT GIO910</small>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      function syncPudoFields() {
+        const code = document.getElementById("inpPudoCode").value.trim() || "PUDO-JKT-01 / VM-01";
+        const loc = document.getElementById("inpPudoLoc").value.trim() || "Lobby Utama · Gerai GIO910";
+        const hours = document.getElementById("inpPudoHours").value.trim() || "Setiap Hari · 07.00 – 21.00 WIB";
+        const wa = document.getElementById("inpPudoWa").value.trim() || "0819-5888-4714";
+
+        document.querySelectorAll(".bind-pudo-code").forEach(function (el) { el.textContent = code; });
+        document.querySelectorAll(".bind-pudo-loc").forEach(function (el) { el.textContent = loc; });
+        document.querySelectorAll(".bind-pudo-hours").forEach(function (el) { el.textContent = hours; });
+        document.querySelectorAll(".bind-pudo-wa").forEach(function (el) { el.textContent = wa; });
+      }
+
+      document.getElementById("sheetTabs").addEventListener("click", function (ev) {
+        const btn = ev.target.closest(".tab-btn");
+        if (!btn) return;
+        document.querySelectorAll(".tab-btn").forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-target");
+        document.querySelectorAll(".sheet-wrapper").forEach(function (s) {
+          if (target === "all" || s.id === target) s.classList.remove("is-hidden");
+          else s.classList.add("is-hidden");
+        });
+      });
+
+      ["inpPudoCode", "inpPudoLoc", "inpPudoHours", "inpPudoWa"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", syncPudoFields);
+      });
+      ["inpCardName", "inpCardRole", "inpCardPhone", "inpCardEmail"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", renderCards);
+      });
+
+      document.getElementById("btnCopyQrLink").addEventListener("click", function () {
+        const btn = this;
+        const url = "https://s.id/gio910?s=qr";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            btn.textContent = "✅ Tersalin: s.id/gio910";
+            setTimeout(function () { btn.textContent = "📋 Salin Link s.id/gio910"; }, 2000);
+          });
+        } else {
+          window.prompt("Salin tautan QR resmi PT GIO910:", url);
+        }
+      });
+
+      syncPudoFields();
+      renderCards();
+    })();
+  </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>

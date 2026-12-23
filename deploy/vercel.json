@@ -62,7 +62,7 @@
       ]
     },
     {
-      "source": "/assets/kai-(security-v46|kyc-v47|config|access|enterprise-v49|unified-entry)\\\\.js",
+      "source": "/aset/assets/kai-(security-v46|kyc-v47|config|access|enterprise-v49|unified-entry)\\\\.js",
       "headers": [
         {
           "key": "Cache-Control",
@@ -265,7 +265,7 @@
       "destination": "/api/connectors?sub=stack-file"
     },
     {
-      "source": "/copy-hub.html",
+      "source": "/halaman/copy-hub/copy-hub.html",
       "destination": "/api/copy-hub"
     },
     {
@@ -273,43 +273,43 @@
       "destination": "/api/copy-hub"
     },
     {
-      "source": "/rcos.html",
+      "source": "/halaman/rcos/rcos.html",
       "destination": "/api/connectors?sub=asset&name=rcos.html"
     },
     {
-      "source": "/investasi.html",
+      "source": "/halaman/investasi/investasi.html",
       "destination": "/api/connectors?sub=asset&name=investasi.html"
     },
     {
-      "source": "/iklan.html",
+      "source": "/halaman/iklan/iklan.html",
       "destination": "/api/connectors?sub=asset&name=iklan.html"
     },
     {
-      "source": "/zoom.html",
+      "source": "/halaman/zoom/zoom.html",
       "destination": "/api/connectors?sub=asset&name=zoom.html"
     },
     {
-      "source": "/member-buku.html",
+      "source": "/halaman/member-buku/member-buku.html",
       "destination": "/api/connectors?sub=asset&name=member-buku.html"
     },
     {
-      "source": "/info.html",
+      "source": "/halaman/info/info.html",
       "destination": "/api/connectors?sub=asset&name=info.html"
     },
     {
-      "source": "/gerai.html",
+      "source": "/halaman/gerai/gerai.html",
       "destination": "/api/connectors?sub=asset&name=gerai.html"
     },
     {
-      "source": "/pos.html",
+      "source": "/halaman/pos/pos.html",
       "destination": "/api/connectors?sub=asset&name=pos.html"
     },
     {
-      "source": "/karir.html",
+      "source": "/halaman/karir/karir.html",
       "destination": "/api/connectors?sub=asset&name=karir.html"
     },
     {
-      "source": "/parameter.html",
+      "source": "/halaman/parameter/parameter.html",
       "destination": "/api/connectors?sub=asset&name=parameter.html"
     },
     {
@@ -325,83 +325,83 @@
       "destination": "/api/connectors?sub=asset&name=index.html"
     },
     {
-      "source": "/organisasi.html",
+      "source": "/halaman/organisasi/organisasi.html",
       "destination": "/api/connectors?sub=asset&name=organisasi.html"
     },
     {
-      "source": "/lokal.html",
+      "source": "/halaman/lokal/lokal.html",
       "destination": "/api/connectors?sub=asset&name=lokal.html"
     },
     {
-      "source": "/login.html",
+      "source": "/halaman/login/login.html",
       "destination": "/api/connectors?sub=asset&name=index.html"
     },
     {
-      "source": "/assets/kai-app.js",
+      "source": "/aset/assets/kai-app.js",
       "destination": "/api/app-js"
     },
     {
-      "source": "/assets/kai-enhancements.js",
+      "source": "/aset/assets/kai-enhancements.js",
       "destination": "/api/enhancements"
     },
     {
-      "source": "/assets/kai-config.js",
+      "source": "/aset/assets/kai-config.js",
       "destination": "/api/connectors?sub=asset&name=kai-config.js"
     },
     {
-      "source": "/assets/kai-access.js",
+      "source": "/aset/assets/kai-access.js",
       "destination": "/api/connectors?sub=asset&name=kai-access.js"
     },
     {
-      "source": "/assets/kai-enterprise-v49.js",
+      "source": "/aset/assets/kai-enterprise-v49.js",
       "destination": "/api/connectors?sub=asset&name=kai-enterprise-v49.js"
     },
     {
-      "source": "/assets/kai-security-v46.js",
+      "source": "/aset/assets/kai-security-v46.js",
       "destination": "/api/connectors?sub=asset&name=kai-security-v46.js"
     },
     {
-      "source": "/assets/kai-unified-entry.js",
+      "source": "/aset/assets/kai-unified-entry.js",
       "destination": "/api/connectors?sub=asset&name=kai-unified-entry.js"
     },
     {
-      "source": "/assets/kai-holding-os.js",
+      "source": "/aset/assets/kai-holding-os.js",
       "destination": "/api/connectors?sub=asset&name=kai-holding-os.js"
     },
     {
-      "source": "/assets/kai-holding-os.css",
+      "source": "/aset/assets/kai-holding-os.css",
       "destination": "/api/connectors?sub=asset&name=kai-holding-os.css"
     },
     {
-      "source": "/assets/kai-realtime.js",
+      "source": "/aset/assets/kai-realtime.js",
       "destination": "/api/connectors?sub=asset&name=kai-realtime.js"
     },
     {
-      "source": "/assets/kai-connectors-hub.js",
+      "source": "/aset/assets/kai-connectors-hub.js",
       "destination": "/api/connectors?sub=asset&name=kai-connectors-hub.js"
     },
     {
-      "source": "/assets/kai-live-finance.js",
+      "source": "/aset/assets/kai-live-finance.js",
       "destination": "/api/connectors?sub=asset&name=kai-live-finance.js"
     },
     {
-      "source": "/assets/kai-unified-hub.js",
+      "source": "/aset/assets/kai-unified-hub.js",
       "destination": "/api/connectors?sub=asset&name=kai-unified-hub.js"
     },
     {
-      "source": "/assets/kai-unified-hub.css",
+      "source": "/aset/assets/kai-unified-hub.css",
       "destination": "/api/connectors?sub=asset&name=kai-unified-hub.css"
     },
     {
-      "source": "/assets/kai-supabase-bridge.js",
+      "source": "/aset/assets/kai-supabase-bridge.js",
       "destination": "/api/connectors?sub=asset&name=kai-supabase-bridge.js"
     },
     {
-      "source": "/assets/kai-copyhub-live.js",
+      "source": "/aset/assets/kai-copyhub-live.js",
       "destination": "/api/connectors?sub=asset&name=kai-copyhub-live.js"
     },
     {
-      "source": "/assets/kai-page-bridge.js",
+      "source": "/aset/assets/kai-page-bridge.js",
       "destination": "/api/connectors?sub=asset&name=kai-page-bridge.js"
     },
     {
@@ -409,7 +409,7 @@
       "destination": "/api/connectors?sub=asset&name=pages-unduh.html"
     },
     {
-      "source": "/ekosistem.html",
+      "source": "/halaman/ekosistem/ekosistem.html",
       "destination": "/api/connectors?sub=asset&name=ekosistem.html"
     },
     {

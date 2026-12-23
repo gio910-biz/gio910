@@ -1,0 +1,1430 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER — Pusat Kendali Perusahaan Nyata</title>
+  <style>
+    :root{--bg:#0b1220;--surface:#111c33;--surface2:#162442;--border:rgba(148,163,184,0.18);--text:#e2e8f0;--muted:#94a3b8;--sky:#38bdf8;--teal:#14b8a6;--green:#22c55e;--amber:#f59e0b;--rose:#f43f5e}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}a{color:var(--sky);text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:rgba(11,18,32,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--border);background:var(--surface2)}
+    .pill.ok{color:#86efac;border-color:rgba(34,197,94,0.4);background:rgba(34,197,94,0.12)}.pill.warn{color:#fcd34d;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.12)}.pill.err{color:#fda4af;border-color:rgba(244,63,94,0.4);background:rgba(244,63,94,0.12)}.pill.info{color:#7dd3fc;border-color:rgba(56,189,248,0.4);background:rgba(56,189,248,0.12)}
+    .wrap{max-width:1380px;margin:0 auto;padding:16px}.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+    .tab-btn{padding:8px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-weight:600;font-size:12.5px;cursor:pointer}.tab-btn:hover{color:#fff;border-color:rgba(56,189,248,0.45)}.tab-btn.active{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:transparent}
+    .grid{display:grid;gap:12px}.g-2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.g-4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+    .card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px}.card h3{margin:0 0 10px;font-size:14.5px;color:#f8fafc;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .kpi-val{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 2px}.kpi-lbl{font-size:11.5px;color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:9px;border:1px solid transparent;font-weight:700;font-size:12.5px;cursor:pointer;background:#0284c7;color:#fff}.btn:hover{filter:brightness(1.1)}.btn.sec{background:var(--surface2);color:var(--text);border-color:var(--border)}.btn.teal{background:#0d9488}.btn.amber{background:#d97706}.btn.sm{padding:5px 9px;font-size:11.5px}
+    input,select,textarea{width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:#09101d;color:#f1f5f9;font-size:12.5px;font-family:inherit}label{display:block;font-size:11.5px;color:var(--muted);margin:6px 0 3px;font-weight:600}
+    table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid rgba(148,163,184,0.12);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:0.4px;background:rgba(15,23,42,0.5)}
+    .scroll-x{overflow-x:auto}.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+    .banner{padding:11px 14px;border-radius:12px;border:1px solid rgba(245,158,11,0.35);background:rgba(245,158,11,0.1);color:#fde68a;font-size:12.5px;margin-bottom:14px}.banner.info{border-color:rgba(56,189,248,0.35);background:rgba(56,189,248,0.1);color:#bae6fd}
+    .hidden{display:none!important}.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 16px;border-radius:10px;background:#0f172a;border:1px solid var(--sky);color:#fff;font-size:12.5px;font-weight:600;z-index:9999;box-shadow:0 12px 30px rgba(0,0,0,0.5);max-width:92vw}
+    .prog-bar{height:10px;border-radius:99px;background:#1e293b;overflow:hidden;margin:8px 0}.prog-fill{height:100%;background:linear-gradient(90deg,#0ea5e9,#14b8a6,#22c55e);transition:width .3s}
+    pre.out{background:#070d18;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:11.5px;overflow:auto;max-height:240px;color:#a5f3fc}
+  
+    /* Figma KIK's team library (oiSuDVXhzfUzi0nSO7FFyB) synced design tokens */
+    :root { --iris-100:#5D5FEF; --iris-80:#7879F1; --iris-60:#A5A6F6; --fuschia-100:#EF5DA8; --fuschia-80:#F178B6; --fuschia-60:#FCDDEC; }
+    .cmdk-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.78);backdrop-filter:blur(8px);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding-top:10vh;}
+    .cmdk-box{width:min(620px,92vw);background:#0f172a;border:1px solid rgba(93,95,239,.55);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.65);overflow:hidden;}
+    .cmdk-input{width:100%;padding:14px 16px;background:#0b1220;border:none;border-bottom:1px solid rgba(148,163,184,.2);color:#f8fafc;font-size:15px;outline:none;}
+    .cmdk-list{max-height:340px;overflow-y:auto;padding:8px;}
+    .cmdk-item{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;border-radius:10px;cursor:pointer;color:#e2e8f0;font-size:13px;}
+    .cmdk-item:hover,.cmdk-item.active{background:rgba(93,95,239,.22);color:#fff;}
+    .v6-badge{background:linear-gradient(135deg,var(--iris-100),var(--fuschia-100));color:#fff;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.3px;}
+    @media print {
+      body{background:#fff!important;color:#0f172a!important;}
+      .tabs,.no-print,#toast,.cmdk-backdrop,button{display:none!important;}
+      .card{border:1px solid #cbd5e1!important;background:#fff!important;color:#0f172a!important;break-inside:avoid;}
+    }
+  </style>
+
+<style id="kai-universal-responsive-shield">
+/* ==========================================================================
+   GIO910 UNIFIED MOBILE & TABLET RESPONSIVE SHIELD (ALL PLATFORMS)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+/* Ensure no element breaches viewport width */
+.container, .wrap, .wrapper, .main, [class*="container"], [class*="layout"] {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+/* Media, Canvas, and SVG Auto-Fit */
+img, svg, canvas, video, iframe, embed, object {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Automatic Horizontally Scrollable Tables */
+table {
+  max-width: 100% !important;
+}
+
+/* Force table containers to scroll smoothly on touch without page blowouts */
+table, pre, code {
+  display: block;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Restore normal table display when enclosed inside designated scroll boxes */
+.table-responsive table, .kai-tbl-wrap table, .overflow-x-auto table {
+  display: table !important;
+}
+
+/* Universal Mobile Breakpoints */
+@media (max-width: 768px) {
+  /* Flatten rigid multi-column desktop grids into mobile-friendly stacks */
+  [style*="grid-template-columns"], .grid, .grid-3, .grid-4, .card-grid, .cols-3, .cols-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Make fixed width panels fluid */
+  [style*="width: 1"], [style*="width:1"], [style*="width: 9"], [style*="width:9"], [style*="width: 8"], [style*="width:8"], [style*="width: 7"], [style*="width:7"], [style*="width: 6"], [style*="width:6"], [style*="width: 5"], [style*="width:5"] {
+    max-width: 100% !important;
+  }
+
+  /* Sticky Topbars and Navbars */
+  header, nav, #gio-ecosystem-topbar, #kai-unified-hub {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Touch scrolling pills */
+  .kuh-links, .nav-links, .tabs, .tab-bar, [role="tablist"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  /* Modals */
+  .modal, .modalbox, .dialog, [role="dialog"] {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    margin: 10px auto !important;
+  }
+
+  /* Form controls */
+  input, select, textarea, button {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px !important;
+  }
+  h1 { font-size: 1.4rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  h3 { font-size: 1.1rem !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+<style>
+  #gioV84Gate{position:fixed;inset:0;z-index:9500;background:rgba(9,14,26,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e8eefc}
+  #gioV84Gate .gcard{width:100%;max-width:430px;background:#111b2e;border:1px solid #233556;border-radius:16px;padding:26px;box-shadow:0 20px 55px rgba(0,0,0,.6)}
+  #gioV84Gate input{width:100%;padding:10px 12px;margin:6px 0 10px;border-radius:9px;border:1px solid #233556;background:#0b1220;color:#e8eefc;font-size:13px;box-sizing:border-box}
+  #gioV84Gate button{width:100%;padding:10px 14px;border-radius:9px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+</style>
+<script>
+(function(){
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function saveTok(tok, user){
+    if (!UUID_RE.test(tok || "")) return;
+    try {
+      localStorage.setItem("gio_session_token", tok);
+      localStorage.setItem("kai_session_token", tok);
+      localStorage.setItem("gio910_session", tok);
+      localStorage.setItem("rcos_session_token", tok);
+      if (user) localStorage.setItem("rcos_session_user", JSON.stringify(user));
+      localStorage.setItem("gio910_shared_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc", ts: Date.now() }));
+      sessionStorage.setItem("hi_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+      localStorage.setItem("kai_copyhub_admin_sess_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+    } catch(_){}
+  }
+  function getTok(){
+    try {
+      const m = (location.hash || "").match(/sso=([0-9a-f-]{36})/i);
+      if (m && UUID_RE.test(m[1])) { saveTok(m[1], null); history.replaceState(null, "", location.pathname + location.search); return m[1]; }
+    } catch(_){}
+    for (const k of ["gio_session_token","kai_session_token","gio910_session","rcos_session_token"]) {
+      const t = localStorage.getItem(k) || "";
+      if (UUID_RE.test(t.trim())) return t.trim();
+    }
+    try { const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null"); if (sh && sh.token && UUID_RE.test(sh.token)) return sh.token; } catch(_){}
+    try { const hi = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null"); if (hi && hi.token && UUID_RE.test(hi.token)) return hi.token; } catch(_){}
+    try { const ks = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}"); const last = Object.keys(ks).pop(); if (last && UUID_RE.test(last)) return last; } catch(_){}
+    return "";
+  }
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const tok = getTok();
+    if (tok && (url.includes("/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+      init = Object.assign({}, init || {});
+      const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
+      if (url.includes("gio910-api")) {
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      } else if (url.includes("gio910-ops")) {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+      } else {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      }
+      init.headers = h;
+    }
+    return origFetch(input, init);
+  };
+  function mountGate() {
+    const existing = getTok();
+    if (existing) { saveTok(existing, null); return; }
+    const div = document.createElement("div");
+    div.id = "gioV84Gate";
+    div.style.zIndex = "9500";
+    div.innerHTML = `<div class="gcard" style="max-width:460px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+        <span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)">BIOMETRIK e-KYC · KTP/KIA/PASPOR</span>
+        <span style="font-size:11px;color:#93a6c8">Zero-Downgrade RBAC</span>
+      </div>
+      <h2 style="margin:6px 0 6px;font-size:18px">🛡️ Gerbang Biometrik e-KYC PT GIO910</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#93a6c8;line-height:1.55">Modul internal PT GIO910 wajib verifikasi <b>Muka (cocok KTP/KIA/Paspor) + Maps</b> dengan 1 dari 2 jalur resmi (sekali verifikasi aktif di seluruh 18 modul ekosistem):</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+        <div style="background:#0b241d;border:1px solid #175c49;border-radius:8px;padding:7px 10px;font-size:12px;color:#6ee7b7">🎙️ <b>Jalur 1:</b> Muka (KTP/KIA/Paspor) + Suara + Maps</div>
+        <div style="background:#0e2139;border:1px solid #264b7a;border-radius:8px;padding:7px 10px;font-size:12px;color:#7dd3fc">🔐 <b>Jalur 2:</b> Muka (KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</div>
+      </div>
+      <button id="gioGateBtn" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC &amp; Masuk</button>
+      <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
+      <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
+        <a href="/halaman/gerai/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/halaman/karir/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+      </div>
+    </div>`;
+    document.body.appendChild(div);
+    const launchBio = () => {
+      const msg = document.getElementById("gioGateMsg");
+      if (window.__KAI_SECURITY__ && typeof window.__KAI_SECURITY__.openBiometricEntryModal === "function") {
+        window.__KAI_SECURITY__.openBiometricEntryModal({
+          onSuccess: (res) => {
+            if (res && res.token) saveTok(res.token, res.user || null);
+            div.remove();
+            location.reload();
+          }
+        }).catch((e) => { if (msg && e && e.message) msg.textContent = e.message; });
+      } else if (msg) {
+        msg.textContent = "Memuat modul Biometrik e-KYC, silakan klik ulang dalam 1 detik…";
+      }
+    };
+    document.getElementById("gioGateBtn").addEventListener("click", launchBio);
+    document.getElementById("gioGateOnboardBtn").addEventListener("click", () => {
+      if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openInitialKycOnboarding === "function") {
+        window.KAI_ACCESS_HUB.openInitialKycOnboarding();
+      }
+    });
+  }
+  window.__GIO_AUTH_GATE__ = { getTok, saveTok, mountGate };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGate);
+  else mountGate();
+})();
+</script>
+<!-- /GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+
+
+  <header class="topbar">
+    <div class="brand"><span>🧭 GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER</span><span class="pill info">Real Company Operating System</span><span id="health-pill" class="pill warn">Memeriksa API...</span></div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><span id="actor-badge" class="pill">Belum Login</span><button id="btn-cmdk" class="btn sec sm no-print" type="button" title="Quick Switcher (Ctrl+K)">⌘K Cepat</button><button id="btn-export-snap" class="btn sec sm no-print" type="button" title="Unduh Snapshot Eksekutif JSON">⬇ JSON</button><button id="btn-print-pdf" class="btn sec sm no-print" type="button" onclick="window.print()" title="Cetak / Simpan PDF Eksekutif">🖨️ PDF</button><button id="btn-refresh" class="btn sm" type="button">↻ Segarkan</button><button id="btn-logout" class="btn sec sm hidden" type="button">Keluar</button></div>
+  </header>
+  <main class="wrap">
+    <section id="auth-gate" class="card" style="max-width:540px;margin:28px auto;">
+      <h3>🛡️ Gerbang Biometrik e-KYC — GIO910 RCOS Command Center</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:0;">Wajib <strong>Muka (cocok KTP/KIA/Paspor) + Suara + Maps</strong> ATAU <strong>Muka (cocok KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</strong>. Sekali verifikasi otomatis aktif di seluruh 18 modul ekosistem PT GIO910.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button id="rcosBioLoginBtn" class="btn" style="width:100%;padding:12px" type="button" onclick="window.KAI_ACCESS_HUB&&window.KAI_ACCESS_HUB.openEcosystemBiometric?window.KAI_ACCESS_HUB.openEcosystemBiometric():window.__KAI_SECURITY__&&window.__KAI_SECURITY__.openBiometricEntryModal({onSuccess:function(){location.reload()}})">🛡️ Verifikasi Biometrik e-KYC &amp; Buka RCOS</button>
+        <button class="btn sec" style="width:100%" type="button" onclick="window.KAI_ACCESS_HUB&&window.KAI_ACCESS_HUB.openInitialKycOnboarding()">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
+      </div>
+      <div style="display:none">
+        <button id="mode-pwd-btn" type="button"></button><button id="mode-otp-btn" type="button"></button>
+        <form id="login-form"><input id="lg-email" /><input id="lg-pass" /><button id="btn-login-submit" type="submit"></button></form>
+        <form id="otp-form"><input id="otp-email" /><button id="btn-send-otp" type="button"></button><div id="otp-preview-box"></div><input id="otp-code" /><button id="btn-verify-otp" type="submit"></button></form>
+        <input id="lg-raw" /><button id="btn-use-token" type="button"></button><button id="btn-use-master" type="button"></button>
+      </div>
+      <div id="login-err" style="color:#fda4af;font-size:12px;margin-top:10px;"></div>
+    </section>    <section id="app-shell" class="hidden">
+      <div id="scorecard-v5-banner" class="card" style="margin-bottom:14px;border-color:rgba(16,185,129,0.38);background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(6,78,59,0.25));"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:11.5px;color:#6ee7b7;font-weight:700;letter-spacing:.4px;">⚡ ENTERPRISE MATURITY SCORECARD · GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER</div><div id="sc-headline" style="font-size:13px;color:#cbd5e1;margin-top:2px;">Memuat skor keamanan, performa indeks FK, akuntansi 51 COA, &amp; integrasi live...</div></div><div id="sc-pills" style="display:flex;flex-wrap:wrap;gap:6px;"></div></div></div>
+      <div class="tabs" id="nav-tabs">
+        <button class="tab-btn active" data-tab="roadmap">🧭 Peta Jalan (18)</button>
+        <button class="tab-btn" data-tab="accounting">🏢 7 PT &amp; Akuntansi</button>
+        <button class="tab-btn" data-tab="tax">🧾 Pajak CoreTax</button>
+        <button class="tab-btn" data-tab="procurement">📦 P2P &amp; BAST 3-Way</button>
+        <button class="tab-btn" data-tab="property">🏙️ Properti 900 Unit</button>
+        <button class="tab-btn" data-tab="hr">👥 HR 183 posisi SDM · 30 agen AI (183 posisi · kapasitas 183 meja SDM) &amp; Payroll</button>
+        <button class="tab-btn" data-tab="pos">🛒 Gerai POS</button>
+        <button class="tab-btn" data-tab="dms">🗄️ Brankas DMS</button>
+        <button class="tab-btn" data-tab="copyhub">🔑 Copy Hub &amp; Notif</button>
+        <button class="tab-btn" data-tab="watchdog">🛡️ Watchdog &amp; Web3</button>
+        <button class="tab-btn" data-tab="consolidation">📊 Konsolidasi 7 PT &amp; Impor Massal</button>
+        <button class="tab-btn" data-tab="integrations">🔌 Hub Integrasi &amp; Webhooks</button>
+        <button class="tab-btn" data-tab="governance">🏛️ Struktur Grup, Pendanaan &amp; Stakeholder 360°</button>
+      </div>
+      <div class="tab-pane" id="tab-roadmap">
+        <div class="grid g-4" id="kpi-cards"></div>
+        <div class="card" style="margin-top:12px;">
+          <h3><span>🗺️ Master Peta Jalan Anti-Hilang-Arah (18 Milestone · Hidup di Database)</span><span id="roadmap-pct" class="pill ok">0%</span></h3>
+          <div class="prog-bar"><div class="prog-fill" id="roadmap-fill" style="width:0%"></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;"><button class="btn sec sm rm-filter" data-st="all">Semua</button><button class="btn sec sm rm-filter" data-st="done">✅ Selesai</button><button class="btn sec sm rm-filter" data-st="ready_for_data">📥 Siap Data Riil</button><button class="btn sec sm rm-filter" data-st="blocked_external">🔒 Eksternal Pemilik</button></div>
+          <div class="scroll-x"><table><thead><tr><th>Kode</th><th>Fase</th><th>Domain &amp; Target</th><th>PIC &amp; Deputy</th><th>Target</th><th>Status &amp; Bukti</th><th>Aksi</th></tr></thead><tbody id="roadmap-tbody"></tbody></table></div>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <h3>📋 Tugas Aktif (0 AI Yatim · Semua PIC &amp; Deputy Manusia)</h3>
+          <div class="scroll-x"><table><thead><tr><th>Kode</th><th>Judul</th><th>Kategori</th><th>PIC Utama</th><th>Deputy</th><th>Jatuh Tempo</th><th>Prioritas</th></tr></thead><tbody id="tasks-tbody"></tbody></table></div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-accounting">
+        <div class="card" id="v84-period-lock-card" style="margin-bottom:14px;border-color:#0284c7;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">🔒 Tutup Buku &amp; Kunci Periode Akuntansi 7 PT (RCOS v9.2.0)</h3>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input id="v84-per-ym" type="month" value="2026-11" style="width:auto;padding:5px 8px;" />
+              <button type="button" class="btn sm" onclick="window.__rcosV84.loadPeriods()">↻ Muat Periode</button>
+            </div>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Didukung trigger PostgreSQL <code>trg_enforce_accounting_period_lock</code> — jurnal baru pada periode <strong>CLOSED</strong> otomatis ditolak di level database.</p>
+          <div style="overflow-x:auto;"><table><thead><tr><th>Entitas</th><th>Periode</th><th>Status</th><th>Catatan</th><th>Aksi Pemilik/Manajemen</th></tr></thead><tbody id="v84-periods-tb"><tr><td colspan="5">Memuat status periode 7 PT...</td></tr></tbody></table></div>
+        </div>
+        <div class="banner info"><strong>Integritas Pembukuan v9.2.0 UNIFIED:</strong> 51 COA aktif + Kunci Periode 7 PT · Validasi COA &amp; Entitas wajib di <code>public.post()</code> · Neraca <code>ENT-PROP</code> 2026-11 Seimbang (<code>Selisih Rp 0</code>) · DEMO <code>KAS-DEMO01..02</code> diarsipkan.</div>
+        <div class="grid g-2">
+          <div class="card">
+            <h3>🏢 Master 7 Entitas Hukum (PT/SPV)</h3>
+            <div class="scroll-x"><table><thead><tr><th>Kode</th><th>Nama Entitas</th><th>NPWP / NIB</th><th>Giro</th><th>Status</th></tr></thead><tbody id="entities-tbody"></tbody></table></div>
+            <form id="entity-form" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+              <strong style="font-size:12.5px;">Perbarui Data Legal &amp; Giro PT Riil</strong>
+              <div class="grid g-2">
+                <div><label>Kode</label><select id="ent-code"><option>ENT-HOLD</option><option>ENT-PROP</option><option>ENT-SSKAI</option><option>ENT-DIGIP</option><option>ENT-AGRI</option><option>ENT-KOLEK</option><option>ENT-GERAI</option></select></div>
+                <div><label>Nama PT</label><input id="ent-name" placeholder="PT Digital & IP" required /></div>
+                <div><label>NPWP</label><input id="ent-npwp" /></div><div><label>NIB</label><input id="ent-nib" /></div>
+                <div><label>Bank Giro</label><input id="ent-bank" /></div><div><label>No Rekening Giro</label><input id="ent-acc" /></div>
+              </div>
+              <button class="btn sm" style="margin-top:10px;" type="submit">Simpan Entitas</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>📊 Neraca, Tutup Buku &amp; Rekon Bank CSV</h3>
+            <div class="scroll-x"><table><thead><tr><th>Entitas</th><th class="num">Aset</th><th class="num">Liabilitas</th><th class="num">Ekuitas</th><th class="num">Selisih</th></tr></thead><tbody id="neraca-tbody"></tbody></table></div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+              <strong style="font-size:12.5px;">🔒 Tutup Buku Otomatis (Pendapatan/Beban → 3101)</strong>
+              <div class="grid g-2" style="margin-top:6px;">
+                <div><label>Periode</label><input id="cls-per" value="2026-11" /></div>
+                <div><label>Entitas</label><select id="cls-ent"><option>ENT-PROP</option><option>ENT-HOLD</option><option>ENT-SSKAI</option><option>ENT-DIGIP</option><option>ENT-AGRI</option><option>ENT-KOLEK</option><option>ENT-GERAI</option></select></div>
+              </div>
+              <button class="btn sec sm" style="margin-top:8px;margin-right:6px;" type="button" onclick="downloadCsv('/api/ops/accounting/gl-csv?entity=ALL','GIO910-GL-Journal-v60.csv')">⬇ Ekspor Buku Besar (CSV)</button><button id="btn-close-period" class="btn amber sm" style="margin-top:8px;" type="button">Jalankan Jurnal Penutup &amp; Kunci Periode</button>
+            </div>
+            <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+              <strong style="font-size:12.5px;">🏦 Impor Mutasi Bank CSV &amp; Auto-Match</strong>
+              <label>Baris CSV: <code>YYYY-MM-DD,Keterangan,Debit,Kredit,Saldo,Ref</code></label>
+              <textarea id="bank-csv" rows="3" placeholder="2026-11-29,Sewa A-101,0,15000000,679200000,INV-01"></textarea>
+              <button id="btn-bank-import" class="btn teal sm" style="margin-top:8px;" type="button">Impor &amp; Rekonsiliasi</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:12px;">
+          <h3>✍️ Posting Jurnal Berimbang Multi-Entitas</h3>
+          <form id="journal-form" class="grid g-3">
+            <div><label>Entitas</label><select id="j-ent"><option>ENT-HOLD</option><option>ENT-PROP</option><option>ENT-SSKAI</option><option>ENT-DIGIP</option><option>ENT-AGRI</option><option>ENT-KOLEK</option><option>ENT-GERAI</option></select></div>
+            <div><label>No Referensi</label><input id="j-ref" placeholder="JRN-202611-001" required /></div>
+            <div><label>Periode</label><input id="j-per" value="2026-11" required /></div>
+            <div><label>COA Debit</label><input id="j-dr-coa" value="1101" required /></div>
+            <div><label>COA Kredit</label><input id="j-cr-coa" value="4301" required /></div>
+            <div><label>Nominal (Rp)</label><input id="j-amt" type="number" min="1" required /></div>
+            <div style="grid-column:1/-1;"><label>Keterangan</label><input id="j-desc" required /></div>
+            <div><button class="btn sm" type="submit">Posting ke Buku Besar</button></div>
+          </form>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-tax">
+        <div class="card">
+          <h3>🧾 Ekspor CSV Pajak Format DJP CoreTax</h3>
+          <div style="max-width:240px;margin-bottom:12px;"><label>Periode Masa Pajak (YYYY-MM)</label><input id="tax-per" value="2026-11" /></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph21&periode='+val('tax-per'),'GIO910-CoreTax-PPh21.csv')">⬇ CSV PPh 21 TER (183 posisi SDM · 30 agen AI)</button>
+            <button class="btn teal" onclick="downloadCsv('/api/ops/tax/coretax-export?type=pph23&periode='+val('tax-per'),'GIO910-CoreTax-PPh23-BAST.csv')">⬇ CSV PPh 23 &amp; PPN Masukan (BAST)</button>
+            <button class="btn amber" onclick="downloadCsv('/api/ops/tax/coretax-export?type=efaktur&periode='+val('tax-per'),'GIO910-CoreTax-eFaktur.csv')">⬇ CSV e-Faktur PPN (Non-PKP 0% / PKP 11%) &amp; PPh 4(2)</button>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-procurement">
+        <div class="grid g-2">
+          <div class="card">
+            <h3>🤝 Master Vendor Relasional (<span id="vnd-cnt">0</span>)</h3>
+            <div class="scroll-x"><table><thead><tr><th>Kode</th><th>Vendor</th><th>Kategori</th><th>PPh</th><th>Status</th></tr></thead><tbody id="vendors-tbody"></tbody></table></div>
+            <form id="vendor-form" style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px;">
+              <div class="grid g-2"><div><label>Kode</label><input id="v-code" placeholder="VND-011" required /></div><div><label>Nama</label><input id="v-name" required /></div><div><label>NPWP</label><input id="v-npwp" /></div><div><label>Kategori</label><input id="v-cat" /></div></div>
+              <button class="btn sm" style="margin-top:8px;" type="submit">Simpan Vendor</button>
+            </form>
+          </div>
+          <div class="card">
+            <h3>✅ 3-Way Match: BAST → Auto-AP + PPh 23 + PPN Masukan</h3>
+            <form id="bast-form">
+              <label>Pilih PO Disetujui</label><select id="bast-po"></select>
+              <div class="grid g-2"><div><label>No Invoice Vendor</label><input id="bast-inv" required /></div><div><label>No Faktur Pajak</label><input id="bast-fp" /></div></div>
+              <div style="display:flex;gap:14px;margin:8px 0;font-size:12px;"><label style="display:inline-flex;align-items:center;gap:5px;"><input id="bast-ppn" type="checkbox" style="width:auto;" /> PPN 11% (Khusus PKP)</label><label style="display:inline-flex;align-items:center;gap:5px;"><input id="bast-pph" type="checkbox" checked style="width:auto;" /> PPh 23 2%</label></div>
+              <button class="btn teal sm" type="submit">Sahkan BAST &amp; Posting AP</button>
+            </form>
+            <div class="scroll-x" style="margin-top:12px;"><table><thead><tr><th>BAST</th><th>Invoice</th><th class="num">DPP</th><th class="num">PPh 23</th><th class="num">Net AP</th><th>GL</th></tr></thead><tbody id="bast-tbody"></tbody></table></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-property">
+        <div class="card" id="v84-ops4-card" style="margin-bottom:14px;border-color:#14b8a6;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">🏢 Buku Operasional 5 Cabang Usaha Non-Gerai (Properti, Agribisnis, Digital IP, Kolektor, Kantor AI)</h3>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select id="v84-ops-ent" style="width:auto;padding:5px 8px;" onchange="window.__rcosV84.loadEntityOps()">
+                <option value="">Semua 5 Cabang Non-Gerai</option>
+                <option value="ENT-PROP">ENT-PROP · PT Properti</option>
+                <option value="ENT-AGRI">ENT-AGRI · PT Aset Produktif &amp; Agri</option>
+                <option value="ENT-DIGIP">ENT-DIGIP · PT Digital &amp; IP</option>
+                <option value="ENT-KOLEK">ENT-KOLEK · PT Koleksi &amp; Kustodian</option>
+                <option value="ENT-SSKAI">ENT-SSKAI · PT Sentra Sistem &amp; Layanan Terpadu</option>
+              </select>
+              <button type="button" class="btn sm" onclick="window.__rcosV84.loadEntityOps()">↻ Muat Ledger</button>
+            </div>
+          </div>
+          <form id="v84-ops-form" class="grid g-3" style="margin-bottom:10px;">
+            <div><label>Entitas</label><select id="v84-of-ent"><option value="ENT-PROP">ENT-PROP (Properti)</option><option value="ENT-AGRI">ENT-AGRI (Agribisnis)</option><option value="ENT-DIGIP">ENT-DIGIP (Digital/IP)</option><option value="ENT-KOLEK">ENT-KOLEK (Kolektor/Lelang)</option></select></div>
+            <div><label>Kategori Operasi</label><select id="v84-of-cat"><option value="property_lease">Sewa / IPL Properti</option><option value="construction_progress">Progres Konstruksi</option><option value="agri_harvest">Hasil Panen / Kebun</option><option value="ip_royalty">Lisensi &amp; Royalti IP</option><option value="collectible_auction">Lelang / Koleksi</option></select></div>
+            <div><label>Judul / Deskripsi</label><input id="v84-of-title" placeholder="Contoh: Termin Sewa Unit A-12 / Lisensi IP" required /></div>
+            <div><label>Nominal (IDR)</label><input id="v84-of-amt" type="number" min="0" value="0" required /></div>
+            <div><label>Status</label><select id="v84-of-st"><option value="active">Active</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option></select></div>
+            <div style="display:flex;align-items:flex-end;"><button type="submit" class="btn teal sm" style="width:100%;">+ Catat Operasi 4-PT</button></div>
+          </form>
+          <div style="overflow-x:auto;"><table><thead><tr><th>Kode</th><th>Entitas</th><th>Kategori</th><th>Judul</th><th class="num">Nominal</th><th>Status</th></tr></thead><tbody id="v84-ops-tb"><tr><td colspan="6">Memuat catatan operasional 5 cabang usaha non-gerai...</td></tr></tbody></table></div>
+        </div>
+        <div class="banner"><strong>Pemisahan Data:</strong> 121 tagihan <code>2026-11</code> ditandai <code>is_seed_data = true</code>. Impor master 900 unit aktual di bawah untuk penagihan riil + GL otomatis.</div>
+        <div class="grid g-2">
+          <div class="card">
+            <h3>📥 Impor Unit Properti Riil (<span id="prop-cnt">0</span>)</h3>
+            <label>CSV: <code>unit_code,tower,floor,unit_type,area_sqm,occupancy_status,tenant_name,sc_rate,rent_idr,parking_idr</code></label>
+            <textarea id="prop-csv" rows="4" placeholder="A-101,Tower A,1,Apartemen,48,Terhuni,Budi Santoso,28000,6500000,250000"></textarea>
+            <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;"><button id="btn-prop-import" class="btn sm" type="button">Impor Unit Riil</button><button id="btn-prop-bill" class="btn teal sm" type="button">⚡ Generate Tagihan Riil + GL</button></div>
+            <div class="scroll-x" style="margin-top:12px;"><table><thead><tr><th>Unit</th><th>Tower</th><th>Penghuni</th><th>Status</th><th class="num">Sewa/Bln</th></tr></thead><tbody id="prop-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>⚡ Meteran kWh/m³ &amp; Surat Teguran SP1–SP3</h3>
+            <form id="meter-form">
+              <div class="grid g-2"><div><label>Unit</label><input id="m-unit" required /></div><div><label>Periode</label><input id="m-per" value="2026-12" required /></div><div><label>kWh Awal / Akhir</label><div style="display:flex;gap:4px;"><input id="m-e1" type="number" /><input id="m-e2" type="number" /></div></div><div><label>Air m³ Awal / Akhir</label><div style="display:flex;gap:4px;"><input id="m-w1" type="number" /><input id="m-w2" type="number" /></div></div></div>
+              <button class="btn sm" style="margin-top:8px;" type="submit">Simpan Meteran</button>
+            </form>
+            <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
+            <form id="sp-form">
+              <div class="grid g-2"><div><label>Unit</label><input id="sp-unit" required /></div><div><label>Surat</label><select id="sp-lvl"><option>SP1</option><option>SP2</option><option>SP3</option><option>Somasi</option></select></div><div><label>Penghuni</label><input id="sp-name" required /></div><div><label>Tunggakan (Rp)</label><input id="sp-amt" type="number" required /></div></div>
+              <button class="btn amber sm" style="margin-top:8px;" type="submit">Terbitkan Surat Teguran</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span>📊 Matriks Aging Piutang (AR Aging PSAK · 121 Tagihan)</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-ar-dry" class="btn sec sm" type="button">🧪 Simulasi Batch SP1–SP3</button>
+              <button id="btn-ar-commit" class="btn amber sm" type="button">⚡ Terbitkan Batch SP1–SP3</button>
+              <button class="btn teal sm" type="button" onclick="downloadCsv('/api/ops/property/ar-aging-csv','GIO910-AR-Aging-v60.csv')">⬇ CSV AR Aging</button>
+            </div>
+          </h3>
+          <div id="ar-aging-kpis" class="grid g-4" style="margin:10px 0;"></div>
+          <pre id="ar-aging-out" class="out hidden"></pre>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-hr">
+        <div class="card" id="v84-geofence-card" style="margin-bottom:14px;border-color:#6366f1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <h3 style="margin:0;">📍 Direktori 11 Titik Multi-Geofence GPS &amp; Unit Bisnis Lintas 7 PT (RCOS v9.2.0)</h3>
+            <button type="button" class="btn sm" onclick="window.__rcosV84.loadGeofences()">↻ Segarkan Titik GPS</button>
+          </div>
+          <div style="overflow-x:auto;"><table><thead><tr><th>Kode Unit</th><th>Nama Lokasi</th><th>Entitas PT</th><th>Tipe / Mode POS</th><th>Koordinat GPS</th><th class="num">Radius</th></tr></thead><tbody id="v84-geo-tb"><tr><td colspan="6">Memuat 11 titik geofence lintas 7 PT...</td></tr></tbody></table></div>
+        </div>
+        <div class="grid g-2">
+          <div class="card">
+            <h3>⏱ Clock-Out GPS, 11 Multi-Geofence Lintas 7 PT &amp; 4 Shift 24/7</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+              <button id="btn-hr-clockout" class="btn teal sm" type="button">⏱ Catat Clock-Out Sekarang</button>
+              <button id="btn-pay-gl" class="btn sm" type="button">📒 Posting Payroll 2026-11 → GL</button>
+              <button class="btn amber sm" type="button" onclick="downloadCsv('/api/ops/hr/payroll/bank-csv?periode=2026-11','GIO910-Payroll-Bank-2026-11.csv')">⬇ CSV Transfer Bank · Payroll</button>
+            </div>
+            <div class="scroll-x"><table><thead><tr><th>Shift</th><th>Jam</th><th>Toleransi</th><th>Unit</th></tr></thead><tbody id="shifts-tbody"></tbody></table></div>
+            <div class="scroll-x" style="margin-top:10px;"><table><thead><tr><th>Kode</th><th>Lokasi Geofence</th><th>Radius</th><th>WFA</th></tr></thead><tbody id="locs-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>📧 Batch Email Asli 183 posisi SDM · 30 agen AI + SPL Lembur</h3>
+            <label>CSV: <code>email_lama,email_kerja_asli,entity_code,shift_code</code></label>
+            <textarea id="hr-onboard-csv" rows="3" placeholder="ops-001.ops@onboarding.gio910.local,andi@gio910-biz.vercel.app,ENT-PROP,OPS-S1"></textarea>
+            <button id="btn-hr-onboard" class="btn sm" style="margin-top:8px;" type="button">Jalankan Batch Update Email</button>
+            <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+            <form id="ot-form">
+              <div class="grid g-3"><div><label>Tanggal</label><input id="ot-date" type="date" value="2026-11-29" /></div><div><label>Jam</label><input id="ot-hrs" type="number" step="0.5" value="2" /></div><div><label>Entitas</label><select id="ot-ent"><option>ENT-PROP</option><option>ENT-SSKAI</option><option>ENT-HOLD</option><option>ENT-GERAI</option></select></div></div>
+              <label>Alasan Lembur</label><input id="ot-reason" required />
+              <button class="btn teal sm" style="margin-top:8px;" type="submit">Kirim SPL Lembur</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-pos">
+        <div class="banner ok" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div><strong>🧾 Multi-Outlet POS v9.2.0 Aktif (4 Mode: Ritel, F&amp;B Meja/Split-Pay, Jasa/Booking, Grosir/B2B):</strong> Dilengkapi Shift Kasir (Buka/Tutup Kas + Selisih), Void Jurnal Balik, dan Transfer Stok Multi-Gudang.</div>
+          <a class="btn teal sm" href="/halaman/pos/pos.html">Buka Terminal POS v9.2.0 →</a>
+        </div>
+        <div class="grid g-2">
+          <div class="card">
+            <h3>🛍️ Katalog Produk &amp; Stok PT Gerai</h3>
+            <form id="prod-form" class="grid g-3"><div><label>SKU</label><input id="p-sku" required /></div><div><label>Nama</label><input id="p-name" required /></div><div><label>Harga</label><input id="p-price" type="number" required /></div><div><label>HPP</label><input id="p-cost" type="number" required /></div><div><label>Stok</label><input id="p-stk" type="number" value="50" required /></div><div style="display:flex;align-items:flex-end;"><button class="btn sm" type="submit">+ Tambah SKU</button></div></form>
+            <div class="scroll-x" style="margin-top:10px;"><table><thead><tr><th>SKU</th><th>Produk</th><th class="num">Harga</th><th class="num">HPP</th><th class="num">Stok</th></tr></thead><tbody id="pos-prod-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>💳 Kasir POS (Atomik: Stok + Auto-GL ENT-GERAI)</h3>
+            <form id="sale-form">
+              <label>Pilih SKU</label><select id="s-prod"></select>
+              <div class="grid g-3"><div><label>Qty</label><input id="s-qty" type="number" min="1" value="1" required /></div><div><label>Cabang</label><input id="s-cab" value="Gerai Flagship" /></div><div><label>Metode</label><select id="s-met"><option>QRIS</option><option>Tunai</option><option>Debit/EDC</option><option>Transfer</option></select></div></div>
+              <button class="btn teal sm" style="margin-top:10px;" type="submit">Catat Penjualan &amp; Posting GL</button>
+            </form>
+            <div class="scroll-x" style="margin-top:12px;"><table><thead><tr><th>Cabang</th><th>Item</th><th class="num">Qty</th><th class="num">Total</th><th>Metode</th></tr></thead><tbody id="pos-sales-tbody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="margin-top:14px;">
+          <div class="card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;"><span>📈 Laporan Z-Report Harian &amp; Valuasi Stok</span><a href="/halaman/gerai/gerai.html" class="btn teal sm" style="text-decoration:none;">🛒 Buka Kasir Storefront</a></h3>
+            <div id="pos-val-kpis" style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;"></div>
+            <div class="scroll-x"><table><thead><tr><th>Tanggal</th><th>Cabang</th><th>Metode</th><th class="num">Tx</th><th class="num">Omzet</th><th class="num">Pajak PPN (0%/11%)</th></tr></thead><tbody id="pos-z-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>📦 Stock Opname / Restock Atomik (Audit Trail)</h3>
+            <form id="stock-adj-form">
+              <label>Pilih SKU</label><select id="adj-prod"></select>
+              <div class="grid g-3"><div><label>Delta (+/-)</label><input id="adj-delta" type="number" value="25" required /></div><div><label>Jenis</label><select id="adj-type"><option value="restock">Restock Masuk</option><option value="opname">Stock Opname</option><option value="shrinkage">Susut / Rusak</option></select></div><div><label>Cabang</label><input id="adj-cab" value="Gerai Flagship" /></div></div>
+              <label>Catatan / No Referensi</label><input id="adj-note" placeholder="SJ-SUPPLIER-001" />
+              <button class="btn teal sm" style="margin-top:8px;" type="submit">Simpan Perubahan Stok</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-dms">
+        <div class="card">
+          <h3>🗄️ Brankas Legal &amp; Keuangan (4 Private Buckets · Storage RLS Aktif)</h3>
+          <form id="dms-form" class="grid g-3">
+            <div><label>Bucket</label><select id="d-bucket"><option value="gio-legal-docs">gio-legal-docs</option><option value="gio-finance-evidences">gio-finance-evidences</option><option value="gio-facility-media">gio-facility-media</option><option value="gio-kyc-docs">gio-kyc-docs</option></select></div>
+            <div><label>Entitas</label><select id="d-ent"><option>ENT-HOLD</option><option>ENT-PROP</option><option>ENT-SSKAI</option><option>ENT-DIGIP</option><option>ENT-AGRI</option><option>ENT-KOLEK</option><option>ENT-GERAI</option></select></div>
+            <div><label>Judul</label><input id="d-title" required /></div>
+            <div><label>Kedaluwarsa</label><input id="d-exp" type="date" /></div>
+            <div><label>File</label><input id="d-file" type="file" required /></div>
+            <div style="display:flex;align-items:flex-end;"><button class="btn teal sm" type="submit">⬆ Unggah Private</button></div>
+          </form>
+          <div class="scroll-x" style="margin-top:14px;"><table><thead><tr><th>Judul</th><th>Entitas</th><th>Bucket</th><th>Kadaluwarsa</th><th>Akses</th></tr></thead><tbody id="dms-tbody"></tbody></table></div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-copyhub">
+        <div class="grid g-2">
+          <div class="card">
+            <h3>🔑 Token Unik Copy Hub (Pengganti GIO910-OK)</h3>
+            <form id="ch-issue-form"><div class="grid g-2"><div><label>Order Ref</label><input id="ch-ord" required /></div><div><label>Email</label><input id="ch-email" type="email" required /></div><div><label>Nama</label><input id="ch-name" required /></div><div><label>Nominal (Rp)</label><input id="ch-amt" type="number" value="1500000" required /></div></div><button class="btn sm" style="margin-top:10px;" type="submit">Terbitkan Token HMAC</button></form>
+            <div style="margin-top:12px;display:flex;gap:8px;"><input id="ch-test-tok" placeholder="Uji GIO910-CH-... atau GIO910-OK" /><button id="btn-ch-verify" class="btn sec sm" type="button">Verifikasi</button></div>
+            <pre id="ch-out" class="out hidden" style="margin-top:10px;"></pre>
+          </div>
+          <div class="card">
+            <h3>📨 Dispatcher Notifikasi Nyata (Resend / WhatsApp)</h3>
+            <div id="notif-status" style="margin-bottom:10px;"></div>
+            <button id="btn-dispatch-notif" class="btn teal sm" type="button">▶ Jalankan Dispatch Notifikasi</button>
+            <pre id="notif-out" class="out hidden" style="margin-top:10px;"></pre>
+            <div style="margin-top:12px;font-size:11.5px;color:var(--muted);">Webhook Payment Gateway: <code>POST /api/ops/copyhub/payment-webhook</code> (Header <code>X-Gio-Signature</code> / <code>X-Callback-Token</code>).</div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-watchdog">
+        <div class="banner"><strong>Web3 / DAO: MODE SANDBOX PAUSED</strong> — Ditangguhkan hingga bisnis inti berjalan penuh &amp; alamat Safe Multi-Sig produksi disahkan Pemilik.</div>
+        <div class="grid g-2">
+          <div class="card">
+            <h3>🛡️ Watchdog &amp; Backup Harian (pg_cron 07:05 + Vercel Cron 07:10 WIB)</h3>
+            <button id="btn-run-watch" class="btn teal sm" type="button">▶ Jalankan Watchdog &amp; Snapshot SHA-256</button>
+            <pre id="watch-out" class="out hidden" style="margin-top:10px;"></pre>
+            <div class="scroll-x" style="margin-top:12px;"><table><thead><tr><th>Waktu</th><th>Sumber</th><th>Status</th><th>SHA-256</th></tr></thead><tbody id="backup-tbody"></tbody></table></div>
+          </div>
+          <div class="card">
+            <h3>🔒 5 Aksi Khusus Pemilik Akun Eksternal</h3>
+            <ol style="font-size:12.5px;padding-left:18px;color:#cbd5e1;">
+              <li>Rotasi Google API Key terekspos di <code>Slam691410/Kantor-AI</code>.</li>
+              <li>Pasang <code>RESEND_API_KEY</code> &amp; <code>WHATSAPP_WEBHOOK_URL</code> di Supabase Secrets.</li>
+              <li>Arahkan DNS <code>gio910-biz.vercel.app</code> di Citrahost ke Vercel (Rank-1: <code>A 216.198.79.1</code> / <code>CNAME aa4d68462c0ea314.vercel-dns-017.com.</code>).</li>
+              <li>Reconnect OAuth Admin WordPress &amp; aktifkan Dropbox di Arena.</li>
+              <li>Lengkapi Excel <code>GIO910-Import-Templates.xlsx</code> &amp; impor data riil 7 PT / 183 posisi SDM · 30 agen AI / 900 Unit / SKU Gerai.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-consolidation">
+        <div class="card" style="margin-bottom:14px;">
+          <h3 style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <span>📊 Laporan Konsolidasi Eksekutif 7 Entitas PT (51 COA · PSAK)</span>
+            <button class="btn teal sm" type="button" onclick="downloadCsv('/api/ops/finance/statements?entity=ALL&amp;format=csv','GIO910-Konsolidasi-7PT-v60-ULTRA.csv')">⬇ Ekspor Neraca Saldo 7 PT (CSV)</button>
+          </h3>
+          <div class="scroll-x"><table><thead><tr><th>Entitas</th><th class="num">Kas &amp; Bank</th><th class="num">Piutang</th><th class="num">Total Aset</th><th class="num">Liabilitas</th><th class="num">Ekuitas</th><th class="num">Laba Bersih</th><th class="num">Curr. Ratio</th><th>Status</th></tr></thead><tbody id="konsol-tbody"></tbody></table></div>
+          <h4 style="margin:14px 0 8px;font-size:13px;color:#7dd3fc;">💧 Laporan Arus Kas Per Entitas (Operasi · Investasi · Pendanaan)</h4>
+          <div class="scroll-x"><table><thead><tr><th>Entitas</th><th>Periode</th><th class="num">Arus Kas Operasi</th><th class="num">Investasi</th><th class="num">Pendanaan</th><th class="num">Perubahan Kas Bersih</th></tr></thead><tbody id="cashflow-tbody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>📥 Mesin Impor Massal Tervalidasi dengan Mode Dry-Run (v9.2.0 UNIFIED)</h3>
+          <p style="font-size:12px;color:var(--muted);margin:4px 0 10px;">Tempel JSON Array dari <code>GIO910-Import-Templates-v6.0-ULTRA.xlsx</code>. Jalankan <strong>Uji Validasi (Dry-Run)</strong> terlebih dahulu sebelum menyimpan permanen.</p>
+          <div class="grid g-2">
+            <div><label>Dataset Target</label><select id="bulk-ds"><option value="entities">1. Legalitas 7 PT (code, npwp, nib, bank_name, bank_account_no)</option><option value="users_emails">2. Migrasi Email Kerja SDM (old_email, new_email, entity_code)</option><option value="property_units">3. Master 900 Unit Properti (unit_code, tower, tenant_name, monthly_rent_idr)</option><option value="vendors">4. Master Vendor P2P (vendor_code, name, npwp, category)</option><option value="products">5. Katalog SKU PT Gerai POS (sku, name, price, cost, stock_quantity)</option></select></div>
+            <div style="display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;"><button id="btn-bulk-dry" class="btn sec sm" type="button">🧪 Uji Validasi (Dry-Run)</button><button id="btn-bulk-commit" class="btn teal sm" type="button">🚀 Commit Permanen ke Postgres</button></div>
+          </div>
+          <textarea id="bulk-json" rows="5" style="width:100%;margin-top:10px;font-family:monospace;font-size:12px;" placeholder='[{"code":"ENT-HOLD","npwp":"0123456789012345","nib":"1234567890123","bank_name":"BCA","bank_account_no":"1234567890"}]'></textarea>
+          <pre id="bulk-out" class="out hidden" style="margin-top:10px;"></pre>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-governance">
+        <div class="card" style="margin-bottom:14px;border-color:rgba(56,189,248,0.4);background:linear-gradient(135deg,rgba(15,23,42,0.95),rgba(14,116,144,0.16));">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+            <div>
+              <span class="pill ok">RCOS v9.2.0 · CORPORATE GOVERNANCE &amp; OPEN FUNDING</span>
+              <h3 style="margin:8px 0 4px;">🏛️ Arsitektur Kepemilikan Grup, Pendanaan Terbuka (18 Jalur) &amp; Ekosistem Stakeholder 360°</h3>
+              <p style="font-size:12.5px;color:var(--muted);margin:0;">
+                <span id="model38">Model kepemilikan mengikuti register. Perlu konfirmasi legal.</span>
+              </p>
+            </div>
+            <button id="btn-gov-refresh" class="btn teal sm" type="button">🔄 Muat Ulang Live v9.2.0</button>
+          </div>
+          <div id="gov-kpis" class="grid g-4" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;border-color:rgba(250,204,21,0.38);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">🚀 Pusat Kesiapan Go-Live Perusahaan (7 Pilar · 28 Checklist Operasional v9.2.0)</h3>
+              <p id="golive-headline" style="font-size:12px;color:var(--muted);margin:3px 0 0;">Memuat progres kesiapan legalitas, giro/PKP, payment webhook, SDM tim inti, produk riil, DNS &amp; asuransi...</p>
+            </div>
+            <select id="gov-golive-pillar" style="max-width:260px;">
+              <option value="">Semua 7 Pilar (28 Item)</option>
+              <option value="1">Pilar 1: Legalitas &amp; Struktur 60/40/20</option>
+              <option value="2">Pilar 2: Uang Nyata, Payment &amp; Neraca</option>
+              <option value="3">Pilar 3: Pendanaan &amp; IPO Tbk</option>
+              <option value="4">Pilar 4: SDM Tim Inti &amp; BPJS</option>
+              <option value="5">Pilar 5: Produk, Kurir &amp; Properti</option>
+              <option value="6">Pilar 6: DNS, Secrets &amp; Cloud</option>
+              <option value="7">Pilar 7: Asuransi &amp; Kontrol Risiko</option>
+            </select>
+          </div>
+          <div class="scroll-x">
+            <table>
+              <thead><tr><th>Kode</th><th>Pilar &amp; Tahap</th><th>Prioritas</th><th>Aksi Konkret &amp; Bukti</th><th>PIC</th><th>Status</th><th>Aksi Pemilik</th></tr></thead>
+              <tbody id="gov-golive-tbody"><tr><td colspan="7">Memuat 28 checklist Go-Live...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <h3>🏢 Peta Kepemilikan 7 PT (Model induk dan 6 anak usaha · bukan status bursa · 51 COA PSAK 65/71)</h3>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode &amp; Entitas</th>
+                  <th>Status Hukum</th>
+                  <th>Rencana Ticker</th>
+                  <th class="num">Induk</th>
+                  <th class="num">Keluarga</th>
+                  <th class="num">Kendali Grup</th>
+                  <th class="num">Ekonomis Kel.</th>
+                  <th class="num">Publik / Ekst.</th>
+                  <th class="num">Target PPh</th>
+                  <th>Mandat Pendanaan Terbuka</th>
+                </tr>
+              </thead>
+              <tbody id="gov-entities-tbody"><tr><td colspan="10">Memuat struktur kepemilikan live...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid g-2" style="margin-bottom:14px;">
+          <div class="card">
+            <h3>⚡ Simulator Pendanaan Terbuka &amp; Guardrail Kendali ≥60%</h3>
+            <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">Uji skenario pendanaan apa pun (IPO, Rights Issue, PE Privat, Obligasi/Sukuk, Kredit Sindikasi, DIRE/REIT, Green Loan, JV/KSO) dan pantau dampaknya terhadap kendali 60%, ekonomis keluarga &amp; insentif PPh 19%.</p>
+            <form id="gov-sim-form" class="grid g-2" style="gap:10px;">
+              <div><label>Entitas Target</label><select id="sim-ent"></select></div>
+              <div><label>Jalur Pendanaan (18 Opsi Terbuka)</label><select id="sim-chan"></select></div>
+              <div><label>Target Dana Dihimpun (Rp)</label><input id="sim-raise" type="number" value="120000000000" min="0" step="1000000000" /></div>
+              <div><label>Valuasi Pre-Money (Rp, untuk ekuitas)</label><input id="sim-pre" type="number" value="180000000000" min="1000000" step="1000000000" /></div>
+              <div style="grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);">
+                <label style="display:flex;align-items:center;gap:6px;margin:0;"><input id="sim-quota40" type="checkbox" checked style="width:auto;" /> Gunakan ruang kuota 40% publik/eksternal (IPO/penempatan perdana)</label>
+                <label style="display:flex;align-items:center;gap:6px;margin:0;"><input id="sim-hold-pr" type="checkbox" style="width:auto;" /> Induk ikut pro-rata</label>
+                <label style="display:flex;align-items:center;gap:6px;margin:0;"><input id="sim-fam-pr" type="checkbox" style="width:auto;" /> Keluarga ikut pro-rata</label>
+              </div>
+              <div style="grid-column:1/-1;"><button class="btn teal sm" type="submit">▶ Simulasikan Dampak Kepemilikan &amp; PPh</button></div>
+            </form>
+            <div id="gov-sim-out" style="margin-top:12px;font-size:12.5px;color:var(--muted);">Pilih entitas &amp; instrumen lalu klik tombol simulasi.</div>
+          </div>
+
+          <div class="card">
+            <h3>📋 Pipeline Pendanaan Aktif &amp; Template Aksi Korporasi</h3>
+            <div class="scroll-x">
+              <table>
+                <thead><tr><th>Kode</th><th>Entitas</th><th>Aksi / Instrumen</th><th class="num">Target Dana</th><th>Kendali Pasca</th><th>Tahap</th></tr></thead>
+                <tbody id="gov-deals-tbody"><tr><td colspan="6">Memuat pipeline...</td></tr></tbody>
+              </table>
+            </div>
+            <details style="margin-top:10px;">
+              <summary style="cursor:pointer;font-size:12.5px;color:#7dd3fc;font-weight:700;">+ Tambah Rencana Pendanaan ke Pipeline (Pemilik/Manajemen)</summary>
+              <form id="gov-deal-form" class="grid g-2" style="gap:8px;margin-top:8px;">
+                <div><label>Entitas</label><select id="deal-ent"></select></div>
+                <div><label>Jalur Pendanaan</label><select id="deal-chan"></select></div>
+                <div style="grid-column:1/-1;"><label>Judul Rencana / Transaksi</label><input id="deal-title" required placeholder="Contoh: Penerbitan Obligasi Berkelanjutan Tahap I" /></div>
+                <div><label>Target Dana (Rp)</label><input id="deal-amt" type="number" value="50000000000" min="0" /></div>
+                <div><label>Mitra / Counterparty</label><input id="deal-cp" placeholder="Bank / Underwriter / Investor" /></div>
+                <div><label>Estimasi Kendali Grup Pasca (%)</label><input id="deal-ctrl" type="number" value="60" min="0" max="100" step="0.1" /></div>
+                <div><label>Tahap</label><select id="deal-stage"><option value="exploratory">Exploratory</option><option value="mandate">Mandate</option><option value="due_diligence">Due Diligence</option><option value="term_sheet">Term Sheet</option><option value="regulatory_filing">Filing OJK/BEI</option><option value="closed">Closed</option></select></div>
+                <div style="grid-column:1/-1;"><button class="btn teal sm" type="submit">💾 Simpan ke Pipeline Supabase</button></div>
+              </form>
+            </details>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <h3 style="margin:0;">💰 Matriks 18 Jalur Pendanaan Terbuka (Semua Opsi Pertumbuhan Aktif)</h3>
+            <select id="gov-chan-filter" style="max-width:280px;">
+              <option value="">Semua 6 Kategori (18 Jalur)</option>
+              <option value="public_equity">Ekuitas Publik (Bursa BEI)</option>
+              <option value="private_equity">Ekuitas Privat &amp; Strategis</option>
+              <option value="capital_market_debt_hybrid">Utang Pasar Modal &amp; Hibrida</option>
+              <option value="banking_financing">Perbankan &amp; Pembiayaan</option>
+              <option value="gov_esg_nondilutive">Pemerintah, Insentif &amp; ESG</option>
+              <option value="structured_alternative_rwa">Alternatif, Vendor &amp; RWA</option>
+            </select>
+          </div>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode</th>
+                  <th>Kategori &amp; Instrumen</th>
+                  <th>Berlaku Untuk</th>
+                  <th>Dilutif?</th>
+                  <th>Guardrail Kendali 60%</th>
+                  <th>Estimasi Tiket</th>
+                  <th>Biaya / Imbal Hasil</th>
+                  <th>Pihak Terkait Utama</th>
+                </tr>
+              </thead>
+              <tbody id="gov-channels-tbody"><tr><td colspan="8">Memuat 18 jalur pendanaan...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+            <div>
+              <h3 style="margin:0;">🌐 Direktori Ekosistem Stakeholder 360° (12 Klaster · Seluruh Pihak Eksternal &amp; Internal)</h3>
+              <p style="font-size:12px;color:var(--muted);margin:3px 0 0;">Bukan hanya Investor, Bursa, Bank &amp; Pemerintah — mencakup Profesi Penunjang, Rantai Pasok, Pelanggan/Tenant, 183 posisi SDM · 30 agen AI &amp; Komisaris Independen, Masyarakat/ESG, Media/Asosiasi, Mitra Digital/AI/Payment hingga Arbitrase/HKI.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <select id="gov-stk-cluster" style="min-width:210px;"><option value="">Semua 12 Klaster</option></select>
+              <input id="gov-stk-search" placeholder="Cari pihak terkait, regulasi, PIC..." style="min-width:210px;" />
+            </div>
+          </div>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr>
+                  <th>Klaster</th>
+                  <th>Pihak Terkait / Stakeholder</th>
+                  <th>Entitas</th>
+                  <th>Peran &amp; Ruang Lingkup Interaksi</th>
+                  <th>Dasar Regulasi / Kontrak</th>
+                  <th>Ritme</th>
+                  <th>PIC Divisi</th>
+                </tr>
+              </thead>
+              <tbody id="gov-stk-tbody"><tr><td colspan="7">Memuat 12 klaster stakeholder...</td></tr></tbody>
+            </table>
+          </div>
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:12.5px;color:#7dd3fc;font-weight:700;">+ Daftarkan Stakeholder / Mitra Baru ke Direktori 360° (Pemilik/Manajemen)</summary>
+            <form id="gov-stk-form" class="grid g-2" style="gap:8px;margin-top:8px;">
+              <div><label>Klaster</label><select id="stk-cluster-in">
+                <option value="CL-01|Pemegang Saham &amp; Investor">CL-01 Pemegang Saham &amp; Investor</option>
+                <option value="CL-02|Bursa &amp; Pasar Modal">CL-02 Bursa &amp; Pasar Modal</option>
+                <option value="CL-03|Perbankan &amp; Lembaga Keuangan">CL-03 Perbankan &amp; Lembaga Keuangan</option>
+                <option value="CL-04|Pemerintah &amp; Regulator">CL-04 Pemerintah &amp; Regulator</option>
+                <option value="CL-05|Profesi Penunjang &amp; Penasihat">CL-05 Profesi Penunjang &amp; Penasihat</option>
+                <option value="CL-06|Mitra Bisnis &amp; Rantai Pasok" selected>CL-06 Mitra Bisnis &amp; Rantai Pasok</option>
+                <option value="CL-07|Pelanggan, Konsumen &amp; Member">CL-07 Pelanggan, Konsumen &amp; Member</option>
+                <option value="CL-08|SDM, Organ Tata Kelola &amp; Talenta">CL-08 SDM, Organ Tata Kelola &amp; Talenta</option>
+                <option value="CL-09|Komunitas, Masyarakat &amp; ESG">CL-09 Komunitas, Masyarakat &amp; ESG</option>
+                <option value="CL-10|Media, PR &amp; Asosiasi Industri">CL-10 Media, PR &amp; Asosiasi Industri</option>
+                <option value="CL-11|Ekosistem Digital, AI &amp; Payment">CL-11 Ekosistem Digital, AI &amp; Payment</option>
+                <option value="CL-12|Hukum, HKI &amp; Penyelesaian Sengketa">CL-12 Hukum, HKI &amp; Penyelesaian Sengketa</option>
+              </select></div>
+              <div><label>Nama Pihak / Institusi</label><input id="stk-name-in" required placeholder="Contoh: KAP Big-4 / Bank Mandiri / Asosiasi Kopi" /></div>
+              <div><label>Jenis Relasi</label><input id="stk-rel-in" value="Strategic Partner" /></div>
+              <div><label>Berlaku Untuk</label><select id="stk-tier-in"><option value="both">Induk Privat &amp; 6 anak usaha (model)</option><option value="holding_private">Khusus Induk Privat</option><option value="subsidiary_public">Khusus Anak usaha (model)</option></select></div>
+              <div style="grid-column:1/-1;"><label>Peran &amp; Ruang Lingkup</label><input id="stk-scope-in" required placeholder="Uraian interaksi, kewajiban, atau kolaborasi..." /></div>
+              <div><label>Dasar Regulasi / Kontrak</label><input id="stk-reg-in" placeholder="POJK / Perjanjian / SLA" /></div>
+              <div><label>PIC Divisi</label><input id="stk-pic-in" value="S8 Stakeholder Rel" /></div>
+              <div style="grid-column:1/-1;"><button class="btn teal sm" type="submit">💾 Simpan Stakeholder ke Supabase</button></div>
+            </form>
+          </details>
+        </div>
+      </div>
+      <div class="tab-pane hidden" id="tab-integrations">
+        <div class="grid g-2" style="margin-bottom:14px;">
+          <div class="card">
+            <h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><span>⚡ Pemantau Latensi Fleet 3-Proyek Vercel &amp; Supabase</span><button id="btn-fleet-ping" class="btn teal sm" type="button">▶ Uji Latensi Live</button></h3>
+            <div id="fleet-ping-out" style="font-size:12.5px;color:var(--muted);">Klik tombol untuk menguji status HTTP &amp; latensi langsung pada <code>gio910-portal-cermin</code>, <code>gio910</code>, <code>gio910gerai</code>, &amp; <code>gio910-api</code>.</div>
+          </div>
+          <div class="card">
+            <h3>🪝 Langganan Webhook Aktif (Event-Driven Bus)</h3>
+            <div class="scroll-x"><table><thead><tr><th>Provider</th><th>Nama</th><th>Status HTTP</th><th>Terkirim Terakhir</th></tr></thead><tbody id="webhooks-tbody"></tbody></table></div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <h3>🔌 Matriks Sinkronisasi 14 Konektor Ekosistem GIO910</h3>
+          <div class="scroll-x"><table><thead><tr><th>Konektor</th><th>Status</th><th>Mode Runtime</th><th class="num">Resource</th><th class="num">Events</th><th>Sinkron Terakhir</th></tr></thead><tbody id="connectors-tbody"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h3>📡 Log Penerimaan Webhook Live (HMAC-SHA1 / SHA-256 Verified)</h3>
+          <div class="scroll-x"><table><thead><tr><th>Waktu</th><th>Provider</th><th>Event</th><th>Sumber</th><th>HMAC</th><th>Status</th></tr></thead><tbody id="deliveries-tbody"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="cmdk-modal" class="cmdk-backdrop hidden" role="dialog" aria-label="Command Palette">
+    <div class="cmdk-box">
+      <input id="cmdk-input" class="cmdk-input" placeholder="Ketik perintah, tab, atau modul (mis. Aging, POS, GL CSV, Gerai, Ekosistem)..." autocomplete="off" />
+      <div id="cmdk-list" class="cmdk-list"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script>
+    const $=(id)=>document.getElementById(id),val=(id)=>($(id)?.value||"").trim(),rp=(n)=>"Rp "+Number(n||0).toLocaleString("id-ID");
+    let STATE={token:"",masterKey:"",data:null,rmFilter:"all"};
+    function toast(m){const el=$("toast");el.textContent=m;el.classList.remove("hidden");clearTimeout(window.__t);window.__t=setTimeout(()=>el.classList.add("hidden"),4200);}
+    const AUTH_API="/api/auth";
+    const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    function persistSharedSession(token,user){if(!token||!UUID_RE.test(token))return;try{const exp=Date.now()+8*3600*1000;localStorage.setItem("rcos_session_token",token);localStorage.setItem("gio910_shared_session_v1",JSON.stringify({token,user:user||null,exp}));const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");m[token]={user:user||null,savedAt:Date.now()};sessionStorage.setItem("kai_supa_sessions_v1",JSON.stringify(m));if(user){sessionStorage.setItem("hi_session_v1",JSON.stringify({token,user,exp}));}}catch(_){}}
+    function clearSharedSession(){try{localStorage.removeItem("rcos_session_token");localStorage.removeItem("gio910_shared_session_v1");sessionStorage.removeItem("hi_session_v1");sessionStorage.removeItem("kai_supa_sessions_v1");}catch(_){}}
+    function detectExistingSession(){try{const mh=String(location.hash||"").match(/(?:^#|&)sso=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);if(mh&&mh[1]){persistSharedSession(mh[1],null);const ch=String(location.hash||"").replace(/(^#|&)sso=[0-9a-f-]+/i,"").replace(/^&/,"#");history.replaceState(null,"",location.pathname+location.search+(ch==="#"?"":ch));return mh[1];}}catch(_){}try{const h=JSON.parse(sessionStorage.getItem("hi_session_v1")||"null");if(h&&h.token&&UUID_RE.test(h.token)){persistSharedSession(h.token,h.user||null);return h.token;}}catch(_){}try{const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");const k=Object.keys(m);if(k.length&&UUID_RE.test(k[k.length-1])){persistSharedSession(k[k.length-1],m[k[k.length-1]]?.user||null);return k[k.length-1];}}catch(_){}try{const sh=JSON.parse(localStorage.getItem("gio910_shared_session_v1")||"null");if(sh&&sh.token&&UUID_RE.test(sh.token)&&(!sh.exp||sh.exp>Date.now())){persistSharedSession(sh.token,sh.user||null);return sh.token;}}catch(_){}const lt=localStorage.getItem("rcos_session_token")||"";return UUID_RE.test(lt)?lt:"";}
+    function authHeaders(x={}){const h={"Content-Type":"application/json",...x};if(STATE.masterKey)h["X-Master-Key"]=STATE.masterKey;else if(STATE.token)h["X-Session-Token"]=STATE.token;return h;}
+    async function opsFetch(p,o={}){const r=await fetch("/api/ops"+p,{...o,headers:authHeaders(o.headers||{})});const d=await r.json().catch(()=>({ok:false,error:"HTTP "+r.status}));if(!r.ok||d.ok===false)throw new Error(d.error||"HTTP "+r.status);return d;}
+    async function downloadCsv(u,fn){try{const r=await fetch(u,{headers:authHeaders()});if(!r.ok)throw new Error("HTTP "+r.status);const a=document.createElement("a");a.href=URL.createObjectURL(await r.blob());a.download=fn;a.click();toast("Unduhan "+fn+" dimulai!");}catch(e){toast("CSV Error: "+e.message);}}
+    async function checkHealth(){try{const d=await(await fetch("/api/ops/health")).json();$("health-pill").textContent=d.ok?"API Live · "+d.version:"API Gangguan";$("health-pill").className="pill "+(d.ok?"ok":"err");}catch(_){$("health-pill").textContent="Offline";$("health-pill").className="pill err";}}
+    async function loadCommandCenter(){try{const d=await opsFetch("/command-center");STATE.data=d;if(STATE.token&&d.actor){persistSharedSession(STATE.token,{id:d.actor.userId||"",ID:d.actor.userId||"",Nama:d.actor.name,name:d.actor.name,Email:d.actor.email,email:d.actor.email,Tier:d.actor.role,role:d.actor.role});}$("auth-gate").classList.add("hidden");$("app-shell").classList.remove("hidden");$("btn-logout").classList.remove("hidden");$("actor-badge").textContent=`${d.actor.name} (${d.actor.role})`;$("actor-badge").className="pill ok";renderOverview(d);loadTabDetails();}catch(e){$("auth-gate").classList.remove("hidden");$("app-shell").classList.add("hidden");if(STATE.token||STATE.masterKey){$("login-err").textContent="Sesi tidak valid / kedaluwarsa: "+e.message+" — silakan masuk kembali dengan Password/PIN atau OTP 1-Klik.";clearSharedSession();STATE.token="";}}}
+    function renderOverview(d){
+      const h=d.health||{};
+      const cards=[["Peta Jalan RCOS",`${h.roadmap_done||0} / ${h.roadmap_total||18}`,"Milestone sistem selesai","ok"],["Akun SDM",`${h.users_total||0}`,`Email asli: ${h.users_real_email||0} · Onboarded: ${h.users_onboarded||0} · Kapasitas rancangan: 183 meja SDM`,"info"],["Tugas AI Yatim / Overdue",`${h.orphan_ai_tasks||0} / ${h.overdue_tasks||0}`,"Semua tugas punya PIC manusia",(h.orphan_ai_tasks||h.overdue_tasks)?"warn":"ok"],["7 PT · Vendor",`${h.entities_count||0} PT · ${h.vendors_count||0} Vnd`,`Terverifikasi: ${h.entities_verified_real||0}/7`,"info"],["Tagihan: Nyata vs Seed",`${h.real_tagihan_count||0} nyata`,`${h.seed_tagihan_count||0} tagihan contoh (seed, 2026-11) — bukan penjualan riil`,h.real_tagihan_count>0?"ok":"warn"],["Unit Properti Riil",`${h.real_property_units||0} riil`,`Master 900 unit belum diimpor (0 = belum ada unit riil)`,"warn"],["DMS · POS · Backup",`${h.dms_uploaded_files||0} · ${h.pos_products_count||0} · ${h.backup_logs_count||0}`,"Brankas · SKU · SHA-256 Cron","info"]];
+      $("kpi-cards").innerHTML=cards.map(([t,v,s,c])=>`<div class="card"><div class="kpi-lbl">${t}</div><div class="kpi-val">${v}</div><div class="kpi-lbl"><span class="pill ${c}">${s}</span></div></div>`).join("");
+      const pct=Math.round(((h.roadmap_done||0)/Math.max(1,h.roadmap_total||18))*100);$("roadmap-pct").textContent=`${h.roadmap_done||0}/${h.roadmap_total||18} (${pct}%)`;$("roadmap-fill").style.width=pct+"%";
+      renderMilestones(d.milestones||[]);
+      $("tasks-tbody").innerHTML=(d.activeTasks||[]).map(t=>`<tr><td><code>${t.code}</code></td><td>${t.title}</td><td>${t.category}</td><td>${t.pic_name||"-"}</td><td>${t.deputy_name||"-"}</td><td>${t.due_date||"-"}</td><td><span class="pill ${t.priority==="high"?"err":"warn"}">${t.priority}</span></td></tr>`).join("")||`<tr><td colspan="7">Semua tugas selesai!</td></tr>`;
+      $("entities-tbody").innerHTML=(d.entities||[]).map(e=>`<tr><td><code>${e.code}</code></td><td><strong>${e.name}</strong></td><td>${e.npwp||"<em>Belum</em>"}<br/><small>${e.nib||""}</small></td><td>${e.bank_name||"-"} ${e.bank_account_no||""}</td><td><span class="pill ${e.is_verified_real?"ok":"warn"}">${e.is_verified_real?"Terverifikasi":"Perlu NPWP/Giro"}</span></td></tr>`).join("");
+      $("neraca-tbody").innerHTML=(d.neraca||[]).map(n=>`<tr><td><strong>${n.entity_code}</strong> · ${n.entity_name}</td><td class="num">${rp(n.total_aset)}</td><td class="num">${rp(n.total_liabilitas)}</td><td class="num">${rp(n.total_ekuitas)}</td><td class="num"><span class="pill ${Math.abs(Number(n.selisih_neraca))<1?"ok":"err"}">${rp(n.selisih_neraca)}</span></td></tr>`).join("")||`<tr><td colspan="5">Kosong</td></tr>`;
+      $("backup-tbody").innerHTML=(d.backups||[]).map(b=>`<tr><td>${new Date(b.created_at).toLocaleString("id-ID")}</td><td><code>${b.source}</code></td><td><span class="pill ok">${b.status}</span></td><td><code>${(b.metadata?.sha256_checksum||"-").slice(0,18)}…</code></td></tr>`).join("");
+      const sc=d.scorecard||{};const dm=sc.dimensions||{};const am=sc.advisor_metrics||{};
+      if($("sc-headline")){$("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="/halaman/ekosistem/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;$("sc-pills").innerHTML=[["Security",dm.security_hardening,"ok"],["Perf",dm.database_performance,"ok"],["Accounting",dm.accounting_integrity,"ok"],["Integrations",dm.ecosystem_integration,"info"],["Roadmap",dm.roadmap_execution,"info"],["Real Data",dm.real_company_data_readiness,"warn"]].map(([k,v,c])=>`<span class="pill ${c}">${k}: ${v??0}</span>`).join("");}
+      if($("konsol-tbody")){$("konsol-tbody").innerHTML=(d.konsolidasi||[]).map(k=>`<tr><td><strong>${k.entity_code}</strong><br/><small style="color:var(--muted)">${k.entity_name}</small></td><td class="num">${rp(k.kas_bank_idr)}</td><td class="num">${rp(k.piutang_idr)}</td><td class="num">${rp(k.total_aset_idr)}</td><td class="num">${rp(k.total_liabilitas_idr)}</td><td class="num">${rp(k.total_ekuitas_idr)}</td><td class="num">${rp(k.laba_bersih_idr)}</td><td class="num">${k.current_ratio!=null?k.current_ratio+"x":"-"}</td><td><span class="pill ${k.is_verified_real?"ok":"warn"}">${k.is_verified_real?"Verified":"Pending NPWP"}</span></td></tr>`).join("");}
+      if($("cashflow-tbody")){$("cashflow-tbody").innerHTML=(d.arusKas||[]).map(a=>`<tr><td><strong>${a.entity_code}</strong> · ${a.entity_name}</td><td>${a.periode}</td><td class="num">${rp(a.arus_kas_operasi)}</td><td class="num">${rp(a.arus_kas_investasi)}</td><td class="num">${rp(a.arus_kas_pendanaan)}</td><td class="num"><strong>${rp(a.perubahan_kas_bersih)}</strong></td></tr>`).join("")||`<tr><td colspan="6">Belum ada arus kas.</td></tr>`;}
+      if($("webhooks-tbody")){$("webhooks-tbody").innerHTML=(d.webhooks||[]).map(w=>`<tr><td><code>${w.provider}</code></td><td>${w.name}</td><td><span class="pill ${w.is_active?"ok":"warn"}">${w.last_status_code||"Siap"}</span></td><td>${w.last_delivered_at?new Date(w.last_delivered_at).toLocaleString("id-ID"):"Menunggu event"}</td></tr>`).join("")||`<tr><td colspan="4">Belum ada webhook.</td></tr>`;}
+      if($("connectors-tbody")){$("connectors-tbody").innerHTML=(d.connectors||[]).map(c=>`<tr><td><strong>${c.name}</strong><br/><small><code>${c.slug}</code></small></td><td><span class="pill ${c.arena_status==="on"?"ok":"warn"}">${c.arena_status}</span></td><td><code>${c.runtime_mode}</code></td><td class="num">${c.resources_count||0}</td><td class="num">${c.events_count||0}</td><td>${c.last_synced_at?new Date(c.last_synced_at).toLocaleString("id-ID"):"-"}</td></tr>`).join("");}
+      const ir=d.integrations_ready||{};$("notif-status").innerHTML=`<span class="pill ${ir.resend_email?"ok":"warn"}">Resend: ${ir.resend_email?"AKTIF":"Belum ada API Key"}</span> <span class="pill ${ir.whatsapp_webhook?"ok":"warn"}">WA: ${ir.whatsapp_webhook?"AKTIF":"Belum ada Webhook"}</span> <span class="pill ok">CopyHub HMAC: AKTIF</span>`;
+    }
+    function renderMilestones(list){
+      const f=STATE.rmFilter,badge=(s)=>s==="done"?"ok":(s==="blocked_external"?"err":(s==="ready_for_data"?"info":"warn"));
+      $("roadmap-tbody").innerHTML=list.filter(m=>f==="all"||m.status===f).map(m=>`<tr><td><code>${m.code}</code></td><td><small>${m.phase.replace(/_/g," ")}</small></td><td><strong>${m.domain}</strong><br/>${m.title}<br/><small style="color:var(--muted)">${m.acceptance_criteria}</small></td><td>${m.owner_pic}<br/><small style="color:var(--muted)">Deputy: ${m.deputy_pic}</small></td><td>${m.due_date||"-"}</td><td><span class="pill ${badge(m.status)}">${m.status}</span><br/><small style="color:var(--muted)">${m.evidence_note||""}</small></td><td><select id="rm-sel-${m.code}" style="min-width:120px;margin-bottom:4px;">${["done","in_progress","ready_for_data","blocked_external","pending"].map(s=>`<option value="${s}" ${s===m.status?"selected":""}>${s}</option>`).join("")}</select><button class="btn sec sm" type="button" onclick="updateMilestone('${m.code}')">Simpan</button></td></tr>`).join("");
+    }
+    async function updateMilestone(c){const s=val("rm-sel-"+c),n=prompt("Catatan bukti "+c+":");try{await opsFetch("/roadmap/update",{method:"POST",body:JSON.stringify({code:c,status:s,evidence_note:n??undefined})});toast("Milestone "+c+" -> "+s);loadCommandCenter();}catch(e){toast(e.message);}}
+    async function loadTabDetails(){
+      try{
+        const[p2p,prop,hr,pos,dms]=await Promise.all([opsFetch("/procurement/vendors"),opsFetch("/property/units"),opsFetch("/hr/overview"),opsFetch("/pos/catalog"),opsFetch("/dms/files")]);
+        $("vnd-cnt").textContent=(p2p.vendors||[]).length;$("vendors-tbody").innerHTML=(p2p.vendors||[]).map(v=>`<tr><td><code>${v.vendor_code}</code></td><td>${v.name}</td><td>${v.category}</td><td>${v.pph_type} (${Math.round(Number(v.pph_rate||0)*100)}%)</td><td><span class="pill ok">${v.status}</span></td></tr>`).join("");
+        $("bast-po").innerHTML=(p2p.orders||[]).map(o=>`<option value="${o.id}">${o.po_number} · ${o.vendor} · ${rp(o.nilai)} (${o.status})</option>`).join("");
+        $("bast-tbody").innerHTML=(p2p.goods_receipts||[]).map(g=>`<tr><td><code>${g.bast_number}</code></td><td>${g.vendor_invoice_no||"-"}</td><td class="num">${rp(g.dpp_amount)}</td><td class="num">${rp(g.pph23_amount)}</td><td class="num">${rp(g.net_payable)}</td><td>#${g.ap_journal_id||"-"}</td></tr>`).join("")||`<tr><td colspan="6">Belum ada BAST.</td></tr>`;
+        $("prop-cnt").textContent=(prop.units||[]).length;$("prop-tbody").innerHTML=(prop.units||[]).slice(0,30).map(u=>`<tr><td><code>${u.unit_code}</code></td><td>${u.tower}</td><td>${u.tenant_name||"-"}</td><td><span class="pill ${u.occupancy_status==="Terhuni"?"ok":"warn"}">${u.occupancy_status}</span></td><td class="num">${rp(u.monthly_rent_idr)}</td></tr>`).join("")||`<tr><td colspan="5">Belum ada unit riil.</td></tr>`;
+        $("shifts-tbody").innerHTML=(hr.shifts||[]).map(s=>`<tr><td><code>${s.code}</code> · ${s.name}</td><td>${s.start_time}–${s.end_time}</td><td>${s.grace_minutes}m</td><td>${s.applicable_units}</td></tr>`).join("");
+        $("locs-tbody").innerHTML=(hr.locations||[]).map(l=>`<tr><td><code>${l.code}</code></td><td>${l.name}</td><td>${l.radius_m}m</td><td>${l.is_remote_allowed?"Ya":"WFO"}</td></tr>`).join("");
+        $("pos-prod-tbody").innerHTML=(pos.products||[]).map(p=>`<tr><td><code>${p.sku}</code></td><td>${p.name}</td><td class="num">${rp(p.price)}</td><td class="num">${rp(p.cost)}</td><td class="num">${p.stock_quantity}</td></tr>`).join("")||`<tr><td colspan="5">Belum ada SKU.</td></tr>`;
+        $("s-prod").innerHTML=(pos.products||[]).map(p=>`<option value="${p.id}">${p.sku} · ${p.name} (${rp(p.price)} · Stok ${p.stock_quantity})</option>`).join("")||`<option value="">-- Tambah SKU --</option>`;
+        $("pos-sales-tbody").innerHTML=(pos.sales||[]).map(s=>`<tr><td>${s.cabang}</td><td>${s.item}</td><td class="num">${s.qty}</td><td class="num">${rp(s.total)}</td><td>${s.metode}</td></tr>`).join("")||`<tr><td colspan="5">Belum ada transaksi.</td></tr>`;
+        $("dms-tbody").innerHTML=(dms.documents||[]).map(doc=>`<tr><td><strong>${doc.title||doc.name||"-"}</strong></td><td><code>${doc.entity_code||"ENT-HOLD"}</code></td><td><code>${doc.storage_bucket||"-"}</code></td><td>${doc.expiry_date||"-"}</td><td>${doc.storage_path?`<button class="btn sec sm" onclick="dmsDownload('${doc.storage_bucket}','${doc.storage_path}')">⬇ Unduh</button>`:`<span class="pill warn">Belum upload</span>`}</td></tr>`).join("");
+      }catch(e){console.warn(e.message);}
+    }
+    async function dmsDownload(b,p){try{const r=await opsFetch("/dms/signed-download",{method:"POST",body:JSON.stringify({bucket:b,path:p})});window.open(r.signed_url,"_blank","noopener");}catch(e){toast(e.message);}}
+    document.querySelectorAll(".tab-btn").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab-btn").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".tab-pane").forEach(x=>x.classList.add("hidden"));b.classList.add("active");$("tab-"+b.dataset.tab).classList.remove("hidden");}));
+    document.querySelectorAll(".rm-filter").forEach(b=>b.addEventListener("click",()=>{STATE.rmFilter=b.dataset.st;renderMilestones(STATE.data?.milestones||[]);}));
+    $("mode-pwd-btn").addEventListener("click",()=>{$("login-form").classList.remove("hidden");$("otp-form").classList.add("hidden");$("mode-pwd-btn").className="btn sm";$("mode-otp-btn").className="btn sec sm";$("login-err").textContent="";});
+    $("mode-otp-btn").addEventListener("click",()=>{$("otp-form").classList.remove("hidden");$("login-form").classList.add("hidden");$("mode-otp-btn").className="btn sm";$("mode-pwd-btn").className="btn sec sm";if(val("lg-email")&&!val("otp-email"))$("otp-email").value=val("lg-email");$("login-err").textContent="";});
+    $("login-form").addEventListener("submit",async ev=>{ev.preventDefault();$("login-err").textContent="";const btn=$("btn-login-submit");btn.disabled=true;btn.textContent="Memverifikasi...";try{const r=await fetch(AUTH_API+"/login-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:val("lg-email"),password:val("lg-pass")})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||"Login gagal");STATE.token=d.token;STATE.masterKey="";persistSharedSession(d.token,d.user||null);toast("Login SSO berhasil! Otomatis aktif di RCOS, Investment OS & Gerai POS.");loadCommandCenter();}catch(e){$("login-err").textContent=e.message;}finally{btn.disabled=false;btn.textContent="Masuk Sekarang";}});
+    $("btn-send-otp").addEventListener("click",async()=>{$("login-err").textContent="";const id=val("otp-email")||val("lg-email");if(!id){$("login-err").textContent="Masukkan Email atau ID akun terlebih dahulu (mis. slametsugiono.studio@gmail.com atau OWN1).";return;}const btn=$("btn-send-otp");btn.disabled=true;btn.textContent="Mengirim OTP...";try{const r=await fetch(AUTH_API+"/send-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:id})});const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||"Gagal kirim OTP");const box=$("otp-preview-box");box.classList.remove("hidden");if(d.previewOtp){box.innerHTML=`✅ <strong>Kode OTP Anda: <code style="font-size:15px;letter-spacing:2px;color:#fff">${d.previewOtp}</code></strong> (otomatis terisi, tinggal klik Verifikasi)`;$("otp-code").value=d.previewOtp;}else{box.textContent="✅ "+d.message;}}catch(e){$("login-err").textContent=e.message;}finally{btn.disabled=false;btn.textContent="📩 Kirim Kode OTP (6 Digit)";}});
+    $("otp-form").addEventListener("submit",async ev=>{ev.preventDefault();$("login-err").textContent="";const btn=$("btn-verify-otp");btn.disabled=true;btn.textContent="Memverifikasi OTP...";try{const r=await fetch(AUTH_API+"/verify-otp",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identifier:val("otp-email"),code:val("otp-code")})});const d=await r.json();if(!r.ok||!d.token)throw new Error(d.error||"Verifikasi OTP gagal");STATE.token=d.token;STATE.masterKey="";persistSharedSession(d.token,d.user||null);toast("Login OTP berhasil! Sesi SSO aktif di seluruh portal.");loadCommandCenter();}catch(e){$("login-err").textContent=e.message;}finally{btn.disabled=false;btn.textContent="✅ Verifikasi OTP & Masuk";}});
+    $("btn-use-token").addEventListener("click",()=>{STATE.token=val("lg-raw");STATE.masterKey="";persistSharedSession(STATE.token,null);loadCommandCenter();});
+    $("btn-use-master").addEventListener("click",()=>{STATE.masterKey=val("lg-raw");STATE.token="";loadCommandCenter();});
+    $("btn-logout").addEventListener("click",()=>{if(STATE.token){fetch(AUTH_API+"/logout",{method:"POST",headers:{"X-Session-Token":STATE.token}}).catch(()=>{});}STATE.token="";STATE.masterKey="";clearSharedSession();location.reload();});
+    $("btn-refresh").addEventListener("click",()=>{checkHealth();loadCommandCenter();});
+    $("entity-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/entities/upsert",{method:"POST",body:JSON.stringify({code:val("ent-code"),name:val("ent-name"),npwp:val("ent-npwp"),nib:val("ent-nib"),bank_name:val("ent-bank"),bank_account_no:val("ent-acc")})});toast("Entitas disimpan!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-close-period").addEventListener("click",async()=>{if(!confirm("Tutup buku & kunci periode "+val("cls-per")+"?"))return;try{await opsFetch("/accounting/close-period",{method:"POST",body:JSON.stringify({periode:val("cls-per"),entity_code:val("cls-ent")})});toast("Tutup buku sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-bank-import").addEventListener("click",async()=>{const rows=val("bank-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[tx_date,description,debit,credit,balance,ref]=l.split(",");return{tx_date,description,debit:Number(debit||0),credit:Number(credit||0),balance:Number(balance||0),ref};});try{const r=await opsFetch("/accounting/bank-import",{method:"POST",body:JSON.stringify({entity_code:val("cls-ent"),rows})});toast(`Impor ${r.imported} · Cocok: ${r.auto_matched}`);}catch(e){toast(e.message);}});
+    $("journal-form").addEventListener("submit",async ev=>{ev.preventDefault();const a=Number(val("j-amt"));try{const r=await opsFetch("/accounting/post-journal",{method:"POST",body:JSON.stringify({entity_code:val("j-ent"),ref:val("j-ref"),periode:val("j-per"),keterangan:val("j-desc"),lines:[{kode:val("j-dr-coa"),debit:a,kredit:0},{kode:val("j-cr-coa"),debit:0,kredit:a}]})});toast("Jurnal #"+r.journal_id+" diposting!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("vendor-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/procurement/vendors",{method:"POST",body:JSON.stringify({vendor_code:val("v-code"),name:val("v-name"),npwp:val("v-npwp"),category:val("v-cat")})});toast("Vendor disimpan!");loadTabDetails();}catch(e){toast(e.message);}});
+    $("bast-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/procurement/bast",{method:"POST",body:JSON.stringify({po_id:val("bast-po"),invoice_no:val("bast-inv"),faktur_no:val("bast-fp"),apply_ppn:$("bast-ppn").checked,apply_pph23:$("bast-pph").checked})});toast("BAST "+r.result.bast_number+" & GL #"+r.result.ap_journal_id+" sukses!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-prop-import").addEventListener("click",async()=>{const units=val("prop-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[unit_code,tower,floor,unit_type,area_sqm,occupancy_status,tenant_name,service_charge_rate_sqm,monthly_rent_idr,parking_fee_idr]=l.split(",");return{unit_code,tower,floor:Number(floor||1),unit_type,area_sqm:Number(area_sqm||45),occupancy_status,tenant_name,service_charge_rate_sqm:Number(service_charge_rate_sqm||28000),monthly_rent_idr:Number(monthly_rent_idr||0),parking_fee_idr:Number(parking_fee_idr||0)};});try{const r=await opsFetch("/property/units/import",{method:"POST",body:JSON.stringify({units})});toast(r.imported+" unit diimpor!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-prop-bill").addEventListener("click",async()=>{const p=prompt("Periode (YYYY-MM):","2026-12");if(!p)return;try{const r=await opsFetch("/property/generate-billing",{method:"POST",body:JSON.stringify({periode:p})});toast(r.result.units_billed+" unit ditagih · "+rp(r.result.total_ar_idr));}catch(e){toast(e.message);}});
+    $("meter-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/property/meters",{method:"POST",body:JSON.stringify({unit_code:val("m-unit"),periode:val("m-per"),electric_prev_kwh:Number(val("m-e1")||0),electric_curr_kwh:Number(val("m-e2")||0),water_prev_m3:Number(val("m-w1")||0),water_curr_m3:Number(val("m-w2")||0)})});toast("Meteran disimpan!");}catch(e){toast(e.message);}});
+    $("sp-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/property/collection-notice",{method:"POST",body:JSON.stringify({unit_code:val("sp-unit"),level:val("sp-lvl"),tenant_name:val("sp-name"),arrears_idr:Number(val("sp-amt"))})});toast("Surat "+val("sp-lvl")+" diterbitkan!");}catch(e){toast(e.message);}});
+    $("btn-hr-clockout").addEventListener("click",()=>{const s=async(la,ln)=>{try{const r=await opsFetch("/hr/clock-out",{method:"POST",body:JSON.stringify({lat:la,lng:ln,note:"GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER"})});toast(`Clock-Out ${r.result.worked_minutes}m (OT ${r.result.overtime_minutes}m)`);}catch(e){toast(e.message);}};if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>s(p.coords.latitude,p.coords.longitude),()=>s(-6.2297,106.8095));else s(-6.2297,106.8095);});
+    $("btn-pay-gl").addEventListener("click",async()=>{if(!confirm("Posting payroll periode 2026-11 ke GL sesuai entitas terdaftar?"))return;try{const r=await opsFetch("/hr/payroll/post-gl",{method:"POST",body:JSON.stringify({periode:"2026-11"})});toast("Payroll diposting ke "+(r.result.entities_posted||[]).length+" PT!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("btn-hr-onboard").addEventListener("click",async()=>{const employees=val("hr-onboard-csv").split(/\r?\n/).filter(Boolean).map(l=>{const[current_email,real_email,entity_code,shift_code]=l.split(",");return{current_email,real_email,entity_code,shift_code};});try{const r=await opsFetch("/hr/onboarding-batch",{method:"POST",body:JSON.stringify({employees})});toast("Onboarding: "+r.updated+" akun diperbarui!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("ot-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/hr/overtime",{method:"POST",body:JSON.stringify({ot_date:val("ot-date"),hours:Number(val("ot-hrs")),entity_code:val("ot-ent"),reason:val("ot-reason")})});toast("SPL Lembur tercatat!");}catch(e){toast(e.message);}});
+    $("prod-form").addEventListener("submit",async ev=>{ev.preventDefault();try{await opsFetch("/pos/product",{method:"POST",body:JSON.stringify({sku:val("p-sku"),name:val("p-name"),price:Number(val("p-price")),cost:Number(val("p-cost")),stock_quantity:Number(val("p-stk"))})});toast("SKU ditambahkan!");loadTabDetails();}catch(e){toast(e.message);}});
+    $("sale-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/pos/sale",{method:"POST",body:JSON.stringify({product_id:val("s-prod"),qty:Number(val("s-qty")),cabang:val("s-cab"),metode:val("s-met")})});toast(`POS sukses ${rp(r.result.total)} · Stok ${r.result.remaining_stock} · GL #${r.result.journal_id}`);loadCommandCenter();}catch(e){toast(e.message);}});
+    $("dms-form").addEventListener("submit",async ev=>{ev.preventDefault();const f=$("d-file").files[0];if(!f)return toast("Pilih file.");try{const s=await opsFetch("/dms/signed-upload",{method:"POST",body:JSON.stringify({bucket:val("d-bucket"),entity_code:val("d-ent"),title:val("d-title"),filename:f.name,expiry_date:val("d-exp")||null})});const p=await fetch(s.signed_url,{method:"PUT",headers:{"Content-Type":f.type||"application/octet-stream"},body:f});if(!p.ok)throw new Error("HTTP "+p.status);toast("File diunggah ke "+s.bucket+"!");loadCommandCenter();}catch(e){toast(e.message);}});
+    $("ch-issue-form").addEventListener("submit",async ev=>{ev.preventDefault();try{const r=await opsFetch("/copyhub/issue-token",{method:"POST",body:JSON.stringify({order_ref:val("ch-ord"),buyer_email:val("ch-email"),buyer_name:val("ch-name"),amount_idr:Number(val("ch-amt"))})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=JSON.stringify(r,null,2);toast("Token: "+r.token_code);}catch(e){toast(e.message);}});
+    $("btn-ch-verify").addEventListener("click",async()=>{const r=await fetch("/api/ops/copyhub/verify-token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code:val("ch-test-tok")})});$("ch-out").classList.remove("hidden");$("ch-out").textContent=`HTTP ${r.status}\n`+JSON.stringify(await r.json(),null,2);});
+    $("btn-dispatch-notif").addEventListener("click",async()=>{try{const r=await opsFetch("/notifications/dispatch",{method:"POST",body:"{}"});$("notif-out").classList.remove("hidden");$("notif-out").textContent=JSON.stringify(r,null,2);toast("Dispatch selesai!");}catch(e){toast(e.message);}});
+    $("btn-run-watch").addEventListener("click",async()=>{try{const r=await opsFetch("/cron/daily",{method:"POST",body:"{}"});$("watch-out").classList.remove("hidden");$("watch-out").textContent=JSON.stringify(r,null,2);toast("Watchdog SHA-256 selesai!");loadCommandCenter();}catch(e){toast(e.message);}});
+    async function loadIntegrationHub(){try{const h=await opsFetch("/integrations/hub");if($("deliveries-tbody")){$("deliveries-tbody").innerHTML=(h.deliveries||[]).map(x=>`<tr><td>${new Date(x.created_at).toLocaleString("id-ID")}</td><td><code>${x.provider}</code></td><td><code>${x.event_name}</code></td><td>${x.target_or_source||"-"}</td><td><span class="pill ${x.signature_valid?"ok":"err"}">${x.signature_valid?"VALID":"INVALID"}</span></td><td><span class="pill ${x.status==="delivered"?"ok":"warn"}">${x.http_status} ${x.status}</span></td></tr>`).join("")||`<tr><td colspan="6">Belum ada webhook delivery.</td></tr>`;}}catch(_){}}
+    async function runBulkImport(dryRun){try{const rows=JSON.parse(val("bulk-json")||"[]");if(!dryRun&&!confirm("Commit permanen "+rows.length+" baris ke dataset "+val("bulk-ds")+"?"))return;const r=await opsFetch("/import/bulk",{method:"POST",body:JSON.stringify({dataset:val("bulk-ds"),rows,dry_run:dryRun})});$("bulk-out").classList.remove("hidden");$("bulk-out").textContent=JSON.stringify(r.result,null,2);toast((dryRun?"Dry-Run selesai: ":"Commit selesai: ")+r.result.valid_rows+"/"+r.result.total_rows+" valid ("+r.result.error_count+" error)");if(!dryRun)loadCommandCenter();}catch(e){toast("Bulk Import Error: "+e.message);}}
+    $("btn-bulk-dry")?.addEventListener("click",()=>runBulkImport(true));
+    $("btn-bulk-commit")?.addEventListener("click",()=>runBulkImport(false));
+    $("btn-fleet-ping")?.addEventListener("click",async()=>{$("fleet-ping-out").textContent="Menguji latensi 3 proyek Vercel + Supabase...";try{const r=await opsFetch("/integrations/ping",{method:"POST",body:"{}"});$("fleet-ping-out").innerHTML=(r.checks||[]).map(c=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.12);"><span>${c.name}</span><span><span class="pill ${c.ok?"ok":"err"}">HTTP ${c.http_status} · ${c.latency_ms} ms</span></span></div>`).join("");}catch(e){$("fleet-ping-out").textContent="Error: "+e.message;}});
+    const _origLoadTab=loadTabDetails;loadTabDetails=async function(){await _origLoadTab();await loadIntegrationHub();};
+    
+    // === GIO910 RCOS v9.2.0 UNIFIED COMMAND CENTER ENHANCEMENTS ===
+    const CMDK_ITEMS = [
+      { label: "🧭 Tab 1: Peta Jalan (18) & Scorecard v6.0", hint: "Tab", run: () => switchTab("roadmap") },
+      { label: "🏢 Tab 2: 7 Entitas PT & Akuntansi 51 COA", hint: "Tab", run: () => switchTab("accounting") },
+      { label: "🧾 Tab 3: Pajak CoreTax (e-Faktur/PPh21/23)", hint: "Tab", run: () => switchTab("tax") },
+      { label: "📦 Tab 4: Procure-to-Pay & BAST 3-Way", hint: "Tab", run: () => switchTab("procurement") },
+      { label: "🏙️ Tab 5: Properti 900 Unit & AR Aging PSAK", hint: "Tab", run: () => switchTab("property") },
+      { label: "👥 Tab 6: HR 183 posisi SDM · 30 agen AI, Shift & Payroll", hint: "Tab", run: () => switchTab("hr") },
+      { label: "🛒 Tab 7: Gerai POS, Z-Report & Stock Opname", hint: "Tab", run: () => switchTab("pos") },
+      { label: "🗄️ Tab 8: Brankas DMS (6 Bucket Storage RLS)", hint: "Tab", run: () => switchTab("dms") },
+      { label: "🔑 Tab 9: Copy Hub HMAC Token & Notifikasi", hint: "Tab", run: () => switchTab("copyhub") },
+      { label: "🛡️ Tab 10: Watchdog SHA-256 & Web3 Sandbox", hint: "Tab", run: () => switchTab("watchdog") },
+      { label: "📊 Tab 11: Konsolidasi 7 PT & Bulk Importer", hint: "Tab", run: () => switchTab("consolidation") },
+      { label: "🔌 Tab 12: Hub 14 Konektor & Live Fleet Probe", hint: "Tab", run: () => switchTab("integrations") },
+      { label: "🏛️ Tab 13: Struktur Grup (Privat/Tbk), 18 Pendanaan & Stakeholder 360°", hint: "Tab", run: () => switchTab("governance") },
+      { label: "⬇ Unduh Buku Besar GL (CSV)", hint: "Export", run: () => downloadCsv("/api/ops/accounting/gl-csv?entity=ALL", "GIO910-GL-Journal-v60.csv") },
+      { label: "⬇ Unduh AR Aging Matrix (CSV)", hint: "Export", run: () => downloadCsv("/api/ops/property/ar-aging-csv", "GIO910-AR-Aging-v60.csv") },
+      { label: "⬇ Unduh Snapshot Eksekutif (JSON)", hint: "Export", run: () => exportSnapshotJson() },
+      { label: "🖨️ Cetak / Simpan Executive PDF", hint: "Print", run: () => window.print() },
+      { label: "📊 Buka Investment OS v7.0 (183 Aset · Skrining · Valuasi · IC)", hint: "App", run: () => location.href = "/halaman/investasi/investasi.html" }, { label: "🛒 Buka PT Gerai Storefront & Kasir POS", hint: "App", run: () => location.href = "/halaman/gerai/gerai.html" },
+      { label: "🌐 Buka Pusat Ekosistem Terpadu v6.0", hint: "App", run: () => location.href = "/halaman/ekosistem/ekosistem.html" },
+      { label: "🏛️ Kembali ke Portal Kantor AI (B1–Lt.7)", hint: "App", run: () => location.href = "/" }
+    ];
+    function switchTab(id){ const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`); if(btn) btn.click(); }
+    function renderCmdk(q=""){
+      const f = q.trim().toLowerCase();
+      const hits = CMDK_ITEMS.filter(i => !f || i.label.toLowerCase().includes(f) || i.hint.toLowerCase().includes(f));
+      $("cmdk-list").innerHTML = hits.map((it, idx) => `<div class="cmdk-item" data-idx="${idx}"><span>${it.label}</span><span class="pill info">${it.hint}</span></div>`).join("") || '<div style="padding:12px;color:var(--muted);">Tidak ada perintah cocok.</div>';
+      $("cmdk-list").querySelectorAll(".cmdk-item").forEach((el, idx) => el.addEventListener("click", () => { $("cmdk-modal").classList.add("hidden"); hits[idx].run(); }));
+    }
+    function openCmdk(){ $("cmdk-modal").classList.remove("hidden"); $("cmdk-input").value=""; renderCmdk(""); setTimeout(()=>$("cmdk-input").focus(), 30); }
+    $("btn-cmdk")?.addEventListener("click", openCmdk);
+    $("cmdk-modal")?.addEventListener("click", (e) => { if(e.target === $("cmdk-modal")) $("cmdk-modal").classList.add("hidden"); });
+    $("cmdk-input")?.addEventListener("input", (e) => renderCmdk(e.target.value));
+    document.addEventListener("keydown", (e) => {
+      if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k"){ e.preventDefault(); openCmdk(); }
+      else if(e.key === "Escape") $("cmdk-modal")?.classList.add("hidden");
+    });
+    async function exportSnapshotJson(){
+      try{
+        const snap = await opsFetch("/export/snapshot");
+        const blob = new Blob([JSON.stringify(snap, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "GIO910-Live-Snapshot-v6.0-ULTRA-" + new Date().toISOString().slice(0,10) + ".json";
+        a.click();
+        toast("Snapshot JSON v9.2.0 UNIFIED diunduh!");
+      }catch(e){ toast("Snapshot error: " + e.message); }
+    }
+    $("btn-export-snap")?.addEventListener("click", exportSnapshotJson);
+    const _origRenderOverviewV6 = renderOverview;
+    renderOverview = function(d){
+      _origRenderOverviewV6(d);
+      const sc = d.scorecard || {};
+      const am = sc.advisor_metrics || {};
+      if($("sc-headline")){
+        $("sc-headline").innerHTML=`Indikator grup · <a style="color:#7dd3fc" href="/halaman/ekosistem/ekosistem.html">Lihat sumber dan waktu pemeriksaan ↗</a>`;
+      }
+      const ag = d.ar_aging?.aging_summary || {};
+      if($("ar-aging-kpis")){
+        $("ar-aging-kpis").innerHTML = [
+          ["Total Piutang Terbuka", rp(ag.total_outstanding||0), `${ag.open_count||0} tagihan`],
+          ["Belum Jatuh Tempo", rp(ag.current||0), "Current"],
+          ["Lewat 1–60 Hari", rp(Number(ag.days_1_30||0)+Number(ag.days_31_60||0)), "SP1 / SP2"],
+          ["Lewat >60 Hari", rp(Number(ag.days_61_90||0)+Number(ag.over_90_days||0)), "SP3 / Somasi"]
+        ].map(([k,v,s]) => `<div class="card" style="padding:10px;"><div class="kpi-lbl">${k}</div><div style="font-weight:800;font-size:15px;">${v}</div><small style="color:var(--muted)">${s}</small></div>`).join("");
+      }
+      if($("pos-z-tbody")){
+        $("pos-z-tbody").innerHTML = (d.pos_z_report||[]).map(z => `<tr><td>${z.sale_date_wib}</td><td>${z.cabang}</td><td>${z.metode}</td><td class="num">${z.tx_count}</td><td class="num">${rp(z.gross_sales_idr)}</td><td class="num">${rp(z.est_ppn_11_idr)}</td></tr>`).join("") || `<tr><td colspan="6">Belum ada transaksi Z-Report (0 penjualan riil).</td></tr>`;
+      }
+      if($("adj-prod")){
+        const inv = d.pos_inventory || [];
+        $("adj-prod").innerHTML = inv.map(p => `<option value="${p.id}">${p.sku} · ${p.name} (Stok: ${p.stock_quantity} ${p.unit||"pcs"})</option>`).join("") || '<option value="">-- Tambah SKU terlebih dahulu --</option>';
+        if($("pos-val-kpis")){
+          const costV = inv.reduce((s,i)=>s+Number(i.stock_cost_value_idr||0),0);
+          const retV = inv.reduce((s,i)=>s+Number(i.stock_retail_value_idr||0),0);
+          const low = inv.filter(i=>i.stock_status!=="HEALTHY").length;
+          $("pos-val-kpis").innerHTML = `<span class="pill info">SKU: ${inv.length}</span><span class="pill ${low?"warn":"ok"}">Stok Rendah/Habis: ${low}</span><span class="pill ok">Valuasi HPP: ${rp(costV)}</span><span class="pill info">Valuasi Ritel: ${rp(retV)}</span>`;
+        }
+      }
+    };
+    $("btn-ar-dry")?.addEventListener("click", async () => {
+      try { const r = await opsFetch("/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: true }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Simulasi AR Aging selesai!"); }
+      catch(e){ toast(e.message); }
+    });
+    $("btn-ar-commit")?.addEventListener("click", async () => {
+      if(!confirm("Terbitkan batch surat teguran SP1-SP3 untuk seluruh tagihan jatuh tempo?")) return;
+      try { const r = await opsFetch("/property/ar-aging/run-notices", { method: "POST", body: JSON.stringify({ dry_run: false }) }); $("ar-aging-out").classList.remove("hidden"); $("ar-aging-out").textContent = JSON.stringify(r.result, null, 2); toast("Batch SP diterbitkan: " + (r.result?.created_notices||0)); loadCommandCenter(); }
+      catch(e){ toast(e.message); }
+    });
+    $("stock-adj-form")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if(!val("adj-prod")) return toast("Pilih SKU terlebih dahulu.");
+      try {
+        const r = await opsFetch("/pos/stock-adjust", { method: "POST", body: JSON.stringify({ product_id: val("adj-prod"), qty_delta: Number(val("adj-delta")), movement_type: val("adj-type"), cabang: val("adj-cab"), notes: val("adj-note") }) });
+        toast(`Stok ${r.result.sku}: ${r.result.old_qty} -> ${r.result.new_qty}`);
+        loadCommandCenter();
+      } catch(e){ toast(e.message); }
+    });
+    const fleetBtn = $("btn-fleet-ping");
+    if(fleetBtn){
+      const cloned = fleetBtn.cloneNode(true);
+      fleetBtn.parentNode.replaceChild(cloned, fleetBtn);
+      cloned.addEventListener("click", async () => {
+        $("fleet-ping-out").textContent = "Menguji latensi & 7 header keamanan (HSTS/CSP/XFO/XCTO/Referrer/Permissions/COOP) across 8 endpoint...";
+        try {
+          const r = await opsFetch("/integrations/ping", { method: "POST", body: "{}" });
+          $("fleet-ping-out").innerHTML = (r.probes || r.checks || []).map(c => {
+            const sec = c.security_score_pct != null ? ` <span class="pill ${c.security_score_pct===100?"ok":"warn"}">Sec ${c.security_score_pct}%</span>` : "";
+            const rel = c.release_header ? ` <code>${c.release_header}</code>` : "";
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.12);flex-wrap:wrap;"><span><strong>${c.name}</strong>${rel}</span><span><span class="pill ${c.ok?"ok":"err"}">HTTP ${c.http_status} · ${c.latency_ms} ms</span>${sec}</span></div>`;
+          }).join("");
+        } catch(e){ $("fleet-ping-out").textContent = "Error: " + e.message; }
+      });
+    }
+    // === RCOS v9.2.0 CORPORATE GOVERNANCE, OPEN FUNDING & 360 STAKEHOLDERS ===
+    let GOV_STATE = null;
+    async function hubGovFetch(path, opts = {}) {
+      const r = await fetch("/api/hub/governance" + path, { ...opts, headers: authHeaders(opts.headers || {}) });
+      const d = await r.json().catch(() => ({ ok: false, error: "HTTP " + r.status }));
+      if (!r.ok || d.ok === false) throw new Error(d.error || "HTTP " + r.status);
+      return d;
+    }
+    function renderGovernanceChannels() {
+      if (!GOV_STATE || !$("gov-channels-tbody")) return;
+      const cat = val("gov-chan-filter");
+      const rows = (GOV_STATE.funding_channels || []).filter((c) => !cat || c.category === cat);
+      const tierBadge = (t) => t === "holding_private" ? '<span class="pill warn">Induk Privat</span>' : t === "subsidiary_public" ? '<span class="pill info">Anak usaha (model)</span>' : '<span class="pill ok">Induk &amp; Anak</span>';
+      $("gov-channels-tbody").innerHTML = rows.map((c) => `<tr>
+        <td><code>${c.code}</code></td>
+        <td><strong>${c.name}</strong><br/><small style="color:var(--muted)">${c.category_label} · ${c.regulatory_framework}</small></td>
+        <td>${tierBadge(c.eligible_tier)}</td>
+        <td><span class="pill ${c.is_dilutive ? "warn" : "ok"}">${c.is_dilutive ? "Dilutif (Guardrail 60%)" : "Non-Dilutif 100%"}</span></td>
+        <td style="font-size:12px;">${c.preserves_60pct_control}</td>
+        <td>${c.typical_ticket_idr}</td>
+        <td style="font-size:12px;">${c.cost_or_return_range}</td>
+        <td style="font-size:12px;color:var(--muted);">${c.key_counterparties}</td>
+      </tr>`).join("") || '<tr><td colspan="8">Tidak ada jalur pendanaan di kategori ini.</td></tr>';
+    }
+    function renderGovernanceStakeholders() {
+      if (!GOV_STATE || !$("gov-stk-tbody")) return;
+      const cl = val("gov-stk-cluster");
+      const q = val("gov-stk-search").toLowerCase();
+      const rows = (GOV_STATE.stakeholders || []).filter((s) => {
+        if (cl && s.cluster_code !== cl) return false;
+        if (q && ![s.cluster_name, s.stakeholder_name, s.relationship_type, s.role_scope, s.regulatory_basis, s.pic_division].some((x) => String(x || "").toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const tierLbl = (t) => t === "holding_private" ? "Induk Privat" : t === "subsidiary_public" ? "6 anak usaha (model)" : "Seluruh Grup (7 PT)";
+      $("gov-stk-tbody").innerHTML = rows.map((s) => `<tr>
+        <td><span class="pill info">${s.cluster_code}</span><br/><small style="color:var(--muted)">${s.cluster_name}</small></td>
+        <td><strong>${s.stakeholder_name}</strong><br/><small style="color:#7dd3fc;">${s.relationship_type}</small></td>
+        <td><span class="pill ok">${tierLbl(s.applies_to_tier)}</span></td>
+        <td style="font-size:12px;">${s.role_scope}</td>
+        <td style="font-size:11.5px;color:var(--muted);">${s.regulatory_basis || "-"}</td>
+        <td style="font-size:12px;">${s.engagement_cadence}</td>
+        <td><code>${s.pic_division}</code></td>
+      </tr>`).join("") || '<tr><td colspan="7">Tidak ada stakeholder cocok dengan pencarian.</td></tr>';
+    }
+    async function loadGovernanceHub() {
+      try {
+        const d = await hubGovFetch("/overview");
+        GOV_STATE = d;
+        const sm = d.summary || {};
+        if ($("gov-kpis")) {
+          $("gov-kpis").innerHTML = [
+            ["Induk Holding (ENT-HOLD)", "75% Keluarga · model", "25% Publik / Ruang Investor · Kendali 75%", "warn"],
+            ["6 Anak usaha · skenario", "40% + 20% = 60%", "Blok gabungan 60% · Ekonomi keluarga 50% (model)", "ok"],
+            ["Free Float & Insentif Pajak", "40% Publik · 19% PPh", "Diskon 3% PPh Badan PP 30/2020 · NCI COA 3105", "info"],
+            ["Pendanaan & Stakeholder 360°", `${sm.funding_channels_total || 18} Jalur · ${sm.stakeholder_clusters_total || 12} Klaster`, `${sm.stakeholders_total || 33} Pihak Terkait · 51 COA PSAK`, "ok"]
+          ].map(([k, v, s, c]) => `<div class="card" style="padding:10px;"><div class="kpi-lbl">${k}</div><div style="font-weight:800;font-size:16px;margin:3px 0;">${v}</div><span class="pill ${c}">${s}</span></div>`).join("");
+        }
+        const ents = d.entities || [];
+        if ($("gov-entities-tbody")) {
+          $("gov-entities-tbody").innerHTML = ents.map((e) => {
+            const isH = e.entity_tier === "holding_private";
+            return `<tr>
+              <td><code>${e.code}</code><br/><strong>${e.name}</strong></td>
+              <td><span class="pill ${isH ? "warn" : "ok"}">${isH ? "Privat (PT Tertutup)" : "Skenario publik · belum bukti pencatatan"}</span></td>
+              <td>${e.planned_ticker ? `<code>${e.planned_ticker}</code>` : "<span style='color:var(--muted)'>Non-Listed (Privat)</span>"}</td>
+              <td class="num">${Number(e.parent_ownership_pct || 0).toFixed(0)}%</td>
+              <td class="num">${Number(e.family_direct_ownership_pct || 0).toFixed(0)}%</td>
+              <td class="num"><strong style="color:#4ade80;">${Number(e.group_control_pct || 0).toFixed(0)}%</strong></td>
+              <td class="num"><strong>${Number(e.family_effective_economic_pct || 0).toFixed(0)}%</strong></td>
+              <td class="num">${Number(e.external_public_pct || 0).toFixed(0)}%</td>
+              <td class="num"><span class="pill ${Number(e.target_pph_rate_pct) <= 19 ? "ok" : "info"}">${Number(e.target_pph_rate_pct || 22).toFixed(0)}%</span></td>
+              <td style="font-size:11.5px;color:var(--muted);min-width:240px;">${e.funding_mandate || "-"}</td>
+            </tr>`;
+          }).join("");
+        }
+        const entOpts = ents.map((e) => `<option value="${e.code}">${e.code} · ${e.name} (${e.entity_tier === "holding_private" ? "Holding 75%/25%" : "Model anak 40%+20%"})</option>`).join("");
+        const chanOpts = (d.funding_channels || []).map((c) => `<option value="${c.code}">${c.code} · ${c.name} (${c.is_dilutive ? "Dilutif" : "Non-Dilutif"})</option>`).join("");
+        if ($("sim-ent")) { $("sim-ent").innerHTML = entOpts; $("sim-ent").value = "ENT-GERAI"; }
+        if ($("deal-ent")) $("deal-ent").innerHTML = entOpts;
+        if ($("sim-chan")) $("sim-chan").innerHTML = chanOpts;
+        if ($("deal-chan")) $("deal-chan").innerHTML = chanOpts;
+        if ($("gov-deals-tbody")) {
+          $("gov-deals-tbody").innerHTML = (d.funding_deals || []).map((dl) => `<tr>
+            <td><code>${dl.deal_code}</code></td>
+            <td><code>${dl.entity_code}</code></td>
+            <td><strong>${dl.title}</strong><br/><small style="color:var(--muted)">${dl.channel_code} · ${dl.counterparty_name || "-"}</small></td>
+            <td class="num">${rp(dl.target_amount_idr)}</td>
+            <td><span class="pill ${dl.control_guardrail_ok ? "ok" : "err"}">${Number(dl.post_group_control_pct || 60).toFixed(1)}%</span></td>
+            <td><span class="pill info">${dl.stage}${dl.is_template ? " (Tpl)" : ""}</span></td>
+          </tr>`).join("") || '<tr><td colspan="6">Belum ada rencana pendanaan.</td></tr>';
+        }
+        if ($("gov-stk-cluster")) {
+          const curVal = val("gov-stk-cluster");
+          $("gov-stk-cluster").innerHTML = '<option value="">Semua 12 Klaster (' + (d.stakeholders || []).length + ' Pihak)</option>' +
+            (d.stakeholder_clusters || []).map((c) => `<option value="${c.code}">${c.code} · ${c.name} (${c.count})</option>`).join("");
+          if (curVal) $("gov-stk-cluster").value = curVal;
+        }
+        renderGovernanceChannels();
+        renderGovernanceStakeholders();
+        renderGoLiveChecklist();
+      } catch (e) {
+        if ($("gov-entities-tbody")) $("gov-entities-tbody").innerHTML = `<tr><td colspan="10">Gagal memuat tata kelola v9.2.0: ${e.message}</td></tr>`;
+      }
+    }
+    $("btn-gov-refresh")?.addEventListener("click", () => { loadGovernanceHub(); toast("Data Struktur Grup, 18 Pendanaan & Stakeholder 360° diperbarui!"); });
+    $("gov-chan-filter")?.addEventListener("change", renderGovernanceChannels);
+    $("gov-stk-cluster")?.addEventListener("change", renderGovernanceStakeholders);
+    function renderGoLiveChecklist() {
+      if (!GOV_STATE || !$("gov-golive-tbody")) return;
+      const pil = val("gov-golive-pillar");
+      const all = GOV_STATE.golive_checklist || [];
+      const done = all.filter((x) => x.status === "completed").length;
+      const wip = all.filter((x) => x.status === "in_progress").length;
+      const pct = all.length ? Math.round((done / all.length) * 1000) / 10 : 0;
+      const sm = GOV_STATE.summary || {};
+      if ($("golive-headline")) {
+        $("golive-headline").innerHTML = `Progres Nyata: <strong>${done}/${all.length} selesai (${pct}%)</strong> · Berjalan: <strong>${wip}</strong> · Status PKP: <span class="pill ${sm.is_pkp_registered ? "ok" : "warn"}">${sm.is_pkp_registered ? "PKP 11%" : "Non-PKP 0% (Aman UU PPN)"}</span> · Checkout Online: <span class="pill ok">${sm.online_checkout_mode || "awaiting_payment_webhook"}</span>`;
+      }
+      const rows = all.filter((x) => !pil || String(x.pillar_no) === pil);
+      const stCls = (s) => s === "completed" ? "ok" : s === "in_progress" ? "info" : "warn";
+      const prCls = (p) => p === "critical" ? "err" : p === "high" ? "warn" : "info";
+      $("gov-golive-tbody").innerHTML = rows.map((g) => `<tr>
+        <td><code>${g.code}</code></td>
+        <td style="font-size:11.5px;"><strong>${g.pillar_name}</strong><br/><span style="color:var(--muted)">${g.launch_phase}</span></td>
+        <td><span class="pill ${prCls(g.priority)}">${g.priority}</span></td>
+        <td style="font-size:12px;"><strong>${g.title}</strong><br/><span style="color:var(--muted)">${g.action_detail}</span>${g.evidence_note ? `<br/><small style="color:#7dd3fc;">Bukti: ${g.evidence_note}</small>` : ""}</td>
+        <td style="font-size:11.5px;">${g.owner_role}</td>
+        <td><span class="pill ${stCls(g.status)}">${g.status}</span></td>
+        <td><div style="display:flex;gap:4px;flex-wrap:wrap;">
+          <button class="btn sec sm" type="button" onclick="updateGoLiveStatus('${g.code}','in_progress')">WIP</button>
+          <button class="btn teal sm" type="button" onclick="updateGoLiveStatus('${g.code}','completed')">✓</button>
+        </div></td>
+      </tr>`).join("") || '<tr><td colspan="7">Tidak ada checklist di pilar ini.</td></tr>';
+    }
+    window.updateGoLiveStatus = async function (code, status) {
+      try {
+        await hubGovFetch("/golive/update", { method: "POST", body: JSON.stringify({ code, status }) });
+        toast("Checklist " + code + " diperbarui -> " + status);
+        loadGovernanceHub();
+      } catch (e) { toast("Gagal update checklist: " + e.message); }
+    };
+    $("gov-golive-pillar")?.addEventListener("change", renderGoLiveChecklist);
+    $("gov-stk-search")?.addEventListener("input", renderGovernanceStakeholders);
+    $("gov-sim-form")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      $("gov-sim-out").innerHTML = "Menghitung simulasi dilusi, konsolidasi PSAK 65 & PPh 19%...";
+      try {
+        const r = await hubGovFetch("/funding-simulate", {
+          method: "POST",
+          body: JSON.stringify({
+            entity_code: val("sim-ent"),
+            channel_code: val("sim-chan"),
+            raise_amount_idr: Number(val("sim-raise") || 0),
+            pre_money_valuation_idr: Number(val("sim-pre") || 150000000000),
+            use_existing_40pct_quota: Boolean($("sim-quota40")?.checked),
+            holding_participates_pro_rata: Boolean($("sim-hold-pr")?.checked),
+            family_participates_pro_rata: Boolean($("sim-fam-pr")?.checked),
+          }),
+        });
+        const ok60 = r.guardrail_60_status === "SAFE";
+        $("gov-sim-out").innerHTML = `
+          <div class="card" style="padding:10px;border-color:${ok60 ? "rgba(74,222,128,0.45)" : "rgba(248,113,113,0.55)"};">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <span class="pill ${ok60 ? "ok" : "err"}">Guardrail 60%: ${ok60 ? "AMAN (" + r.after.group_control_pct + "%)" : "WASPADA (" + r.after.group_control_pct + "%)"}</span>
+              <span class="pill ${r.pph_19_incentive_eligible ? "ok" : "info"}">Simulasi PPh 19% · verifikasi pajak: ${r.pph_19_incentive_eligible ? "MEMENUHI (Free Float >= 40%)" : "Tarif Normal 22%"}</span>
+              <span class="pill info">${r.psak_65_consolidation}</span>
+            </div>
+            <div style="font-size:12px;line-height:1.6;">
+              <div><strong>Post-Money:</strong> ${rp(r.inputs.post_money_valuation_idr)} · <strong>Emisi Baru:</strong> ${r.inputs.new_equity_issued_pct}%</div>
+              <div><strong>Sebelum:</strong> Induk ${r.before.holding_pct}% · Keluarga ${r.before.family_direct_pct}% (Kendali <strong>${r.before.group_control_pct}%</strong> · Ekonomis Kel. ${r.before.family_effective_economic_pct}% · Publik/Ekst. ${r.before.external_public_pct}%)</div>
+              <div><strong>Sesudah:</strong> Induk ${r.after.holding_pct}% · Keluarga ${r.after.family_direct_pct}% (Kendali <strong>${r.after.group_control_pct}%</strong> · Ekonomis Kel. <strong>${r.after.family_effective_economic_pct}%</strong> · Publik/Ekst. ${r.after.external_public_pct}%)</div>
+              ${r.cash_required_pro_rata_idr.total_group_idr > 0 ? `<div><strong>Setoran Kas Pro-Rata Grup:</strong> Induk ${rp(r.cash_required_pro_rata_idr.holding_idr)} + Keluarga ${rp(r.cash_required_pro_rata_idr.family_idr)} = <strong>${rp(r.cash_required_pro_rata_idr.total_group_idr)}</strong></div>` : ""}
+              <div style="margin-top:6px;color:#e2e8f0;">${(r.recommendations || []).map((x) => "• " + x).join("<br/>")}</div>
+            </div>
+          </div>`;
+      } catch (e) {
+        $("gov-sim-out").innerHTML = `<span class="pill err">Error: ${e.message}</span>`;
+      }
+    });
+    $("gov-deal-form")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      try {
+        await hubGovFetch("/deal", {
+          method: "POST",
+          body: JSON.stringify({
+            entity_code: val("deal-ent"),
+            channel_code: val("deal-chan"),
+            title: val("deal-title"),
+            target_amount_idr: Number(val("deal-amt") || 0),
+            counterparty_name: val("deal-cp"),
+            post_group_control_pct: Number(val("deal-ctrl") || 60),
+            stage: val("deal-stage"),
+          }),
+        });
+        toast("Rencana pendanaan berhasil disimpan ke Supabase!");
+        $("deal-title").value = "";
+        loadGovernanceHub();
+      } catch (e) { toast("Gagal simpan pipeline: " + e.message); }
+    });
+    $("gov-stk-form")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      try {
+        const [clCode, clName] = val("stk-cluster-in").split("|");
+        await hubGovFetch("/stakeholder", {
+          method: "POST",
+          body: JSON.stringify({
+            cluster_code: clCode,
+            cluster_name: clName,
+            stakeholder_name: val("stk-name-in"),
+            relationship_type: val("stk-rel-in"),
+            applies_to_tier: val("stk-tier-in"),
+            role_scope: val("stk-scope-in"),
+            regulatory_basis: val("stk-reg-in"),
+            pic_division: val("stk-pic-in"),
+          }),
+        });
+        toast("Stakeholder baru berhasil didaftarkan ke Direktori 360°!");
+        $("stk-name-in").value = "";
+        $("stk-scope-in").value = "";
+        loadGovernanceHub();
+      } catch (e) { toast("Gagal simpan stakeholder: " + e.message); }
+    });
+    const _origLoadTabV81 = loadTabDetails;
+    loadTabDetails = async function () { await _origLoadTabV81(); await loadGovernanceHub(); };
+    if (location.hash === "#governance") {
+      setTimeout(() => { switchTab("governance"); if (!GOV_STATE) loadGovernanceHub(); }, 450);
+    }
+    checkHealth();STATE.token=detectExistingSession();if(STATE.token)loadCommandCenter();
+  </script>
+  <script>
+  (function(){
+    const OPS_URL = "/api/commerce";
+    function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function rp(n){ return "Rp " + Math.round(Number(n||0)).toLocaleString("id-ID"); }
+    async function opsReq(path, opts){
+      const tok = (window.__GIO_AUTH_GATE__ && window.__GIO_AUTH_GATE__.getTok()) || localStorage.getItem("gio_session_token") || localStorage.getItem("rcos_session_token") || "";
+      const h = Object.assign({ "Content-Type": "application/json" }, (opts && opts.headers) || {});
+      if (tok) { h["X-Session-Token"] = tok; h["X-Gio-Session"] = tok; }
+      const r = await fetch(OPS_URL + path, Object.assign({}, opts || {}, { headers: h }));
+      const j = await r.json().catch(()=>({}));
+      if (!r.ok || j.ok === false) throw new Error(j.error || ("HTTP " + r.status));
+      return j;
+    }
+    async function loadPeriods(){
+      const tb = document.getElementById("v84-periods-tb");
+      if (!tb) return;
+      try {
+        const d = await opsReq("/periods");
+        const rows = d.periods || [];
+        const ents = ["ENT-HOLD","ENT-GERAI","ENT-PROP","ENT-AGRI","ENT-DIGIP","ENT-KOLEK","ENT-SSKAI"];
+        const ym = (document.getElementById("v84-per-ym") && document.getElementById("v84-per-ym").value) || "2026-11";
+        const byKey = new Map(rows.map(x => [x.entity_code + "|" + x.period_ym, x]));
+        tb.innerHTML = ents.map(ec => {
+          const rec = byKey.get(ec + "|" + ym);
+          const st = rec ? rec.status : "open";
+          const isClosed = st === "closed" || st === "locked";
+          return `<tr>
+            <td><code>${esc(ec)}</code></td>
+            <td><strong>${esc(ym)}</strong></td>
+            <td><span class="pill ${isClosed ? "warn" : "ok"}">${esc(st.toUpperCase())}</span></td>
+            <td style="font-size:12px;color:var(--muted)">${esc((rec && rec.notes) || "Periode aktif terbuka untuk jurnal")}</td>
+            <td><button type="button" class="btn sm ${isClosed ? "sec" : "amber"}" onclick="window.__rcosV84.togglePeriod('${esc(ec)}','${esc(ym)}','${isClosed ? "reopen" : "close"}')">${isClosed ? "🔓 Buka Kembali" : "🔒 Tutup Buku"}</button></td>
+          </tr>`;
+        }).join("");
+      } catch(e){
+        tb.innerHTML = `<tr><td colspan="5" style="color:#fda4af">Login SSO Pemilik/Manajemen untuk mengelola Tutup Buku: ${esc(e.message)}</td></tr>`;
+      }
+    }
+    async function togglePeriod(entity_code, period_ym, action){
+      const reason = prompt((action === "close" ? "Catatan Tutup Buku " : "Alasan Buka Kembali ") + entity_code + " " + period_ym + ":", action === "close" ? "Closing bulanan terverifikasi" : "Revisi audit manajemen");
+      if (reason === null) return;
+      try {
+        await opsReq("/periods/lock", { method: "POST", body: JSON.stringify({ entity_code, period_ym, action, notes: reason }) });
+        if (typeof toast === "function") toast("Status periode " + entity_code + " " + period_ym + " diperbarui.");
+        loadPeriods();
+      } catch(e){ alert("Gagal: " + e.message); }
+    }
+    async function loadEntityOps(){
+      const tb = document.getElementById("v84-ops-tb");
+      if (!tb) return;
+      try {
+        const ent = (document.getElementById("v84-ops-ent") && document.getElementById("v84-ops-ent").value) || "";
+        const d = await opsReq("/entities/ops" + (ent ? "?entity_code=" + encodeURIComponent(ent) : ""));
+        const rows = d.records || d.items || [];
+        tb.innerHTML = rows.length ? rows.map(r => `<tr>
+          <td><code>${esc(r.op_code || r.record_code || r.id)}</code></td>
+          <td><code>${esc(r.entity_code)}</code></td>
+          <td>${esc(r.module || r.category || r.operation_type)}</td>
+          <td><strong>${esc(r.title)}</strong></td>
+          <td class="num">${rp(r.amount_idr)}</td>
+          <td><span class="pill ok">${esc(r.status || "active")}</span></td>
+        </tr>`).join("") : '<tr><td colspan="6">Belum ada catatan operasional untuk filter ini. Gunakan form di atas untuk mencatat.</td></tr>';
+      } catch(e){
+        tb.innerHTML = `<tr><td colspan="6" style="color:#fda4af">${esc(e.message)}</td></tr>`;
+      }
+    }
+    async function loadGeofences(){
+      const tb = document.getElementById("v84-geo-tb");
+      if (!tb) return;
+      try {
+        const d = await opsReq("/geofences");
+        const rows = d.geofences || d.outlets || [];
+        tb.innerHTML = rows.map(g => `<tr>
+          <td><code>${esc(g.outlet_code || g.code)}</code></td>
+          <td><strong>${esc(g.name)}</strong><div style="font-size:11px;color:var(--muted)">${esc(g.city || g.address || "")}</div></td>
+          <td><code>${esc(g.entity_code)}</code></td>
+          <td>${esc(g.business_mode || g.outlet_type || "-")}</td>
+          <td><code>${Number(g.geo_lat||g.latitude||0).toFixed(5)}, ${Number(g.geo_lng||g.longitude||0).toFixed(5)}</code></td>
+          <td class="num">${Number(g.geo_radius_meter || g.geofence_radius_m || g.radius_m || 150)} m</td>
+        </tr>`).join("") || '<tr><td colspan="6">Tidak ada data geofence.</td></tr>';
+      } catch(e){
+        tb.innerHTML = `<tr><td colspan="6" style="color:#fda4af">${esc(e.message)}</td></tr>`;
+      }
+    }
+    const f = document.getElementById("v84-ops-form");
+    if (f) f.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      try {
+        await opsReq("/entities/ops", {
+          method: "POST",
+          body: JSON.stringify({
+            entity_code: document.getElementById("v84-of-ent").value,
+            module: document.getElementById("v84-of-cat").value,
+            title: document.getElementById("v84-of-title").value.trim(),
+            amount_idr: Number(document.getElementById("v84-of-amt").value || 0),
+            status: document.getElementById("v84-of-st").value
+          })
+        });
+        document.getElementById("v84-of-title").value = "";
+        document.getElementById("v84-of-amt").value = "0";
+        if (typeof toast === "function") toast("Operasional anak usaha tercatat!");
+        loadEntityOps();
+      } catch(e){ alert("Gagal mencatat operasi: " + e.message); }
+    });
+    window.__rcosV84 = { loadPeriods, togglePeriod, loadEntityOps, loadGeofences };
+    setTimeout(() => { loadPeriods(); loadEntityOps(); loadGeofences(); }, 900);
+  })();
+  </script>
+<section id="gioDaoEcosystemDock" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(135deg,#0b1324 0%,#16213e 100%);border:1px solid rgba(56,189,248,.35);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+    <div>
+      <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(56,189,248,.14);color:#38bdf8;font-size:11px;font-weight:700">RCOS COMMAND CENTER · HYBRID DAO + FULL DAO (7 ENTITAS PT)</span>
+      <h2 style="margin:6px 0 4px;font-size:20px;color:#fff">Pusat Ratifikasi Direksi, Closing GL &amp; Kas Holding DAO</h2>
+      <p style="margin:0;font-size:13px;color:#94a3b8">Gunakan Hybrid DAO untuk ratifikasi closing periode &amp; SOP harian (Rp 0) serta Full DAO untuk eksekusi kas Timelock &amp; Safe Multi-Sig. POS kasir &amp; PII e-KYC tetap tertutup di Supabase RLS.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a href="/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#0284c7;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Ratifikasi Hybrid DAO</a>
+      <a href="/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Eksekusi Full DAO</a>
+      <a href="/halaman/investasi/investasi.html#gioDaoEcosystemDock" style="padding:9px 14px;border-radius:10px;background:#1e293b;color:#facc15;text-decoration:none;font-size:13px;border:1px solid #334155">📊 DAO Investasi</a>
+    </div>
+  </div>
+  <div id="gioRcosDaoFeed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;font-size:12.5px">
+    <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid #1e293b;color:#94a3b8">Memuat ringkasan proposal lintas 7 entitas…</div>
+  </div>
+</section>
+<script>
+(function(){
+  const box = document.getElementById("gioRcosDaoFeed");
+  if (!box) return;
+  const tok = localStorage.getItem("gio910_session_token") || localStorage.getItem("kai_session_token") || localStorage.getItem("rcos_token") || localStorage.getItem("gio_token") || "";
+  const hdr = tok ? { "x-gio-session": tok, "Authorization": "Bearer " + tok } : {};
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+  fetch("/api/dao/proposals", { headers: hdr }).then(async (r) => {
+    if (r.status === 401) {
+      box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#cbd5e1">🔐 Login Biometrik e-KYC RCOS untuk memantau &amp; mengesahkan proposal lintas 7 entitas PT GIO910.</div>';
+      return;
+    }
+    const d = await r.json();
+    const list = (d.proposals || []).slice(0, 6);
+    box.innerHTML = list.length ? list.map((p) => `<div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid #334155">
+      <div style="display:flex;justify-content:space-between;gap:6px;margin-bottom:4px">
+        <span style="padding:2px 7px;border-radius:999px;background:#1e3a5f;color:#93c5fd;font-size:10.5px;font-weight:700">${esc(p.entity_code || "ENT-HOLD")}</span>
+        <span style="font-size:10.5px;color:${p.mode === "onchain" ? "#d8b4fe" : "#6ee7b7"}">${esc((p.mode || "hybrid").toUpperCase())} · ${esc(p.state || "active")}</span>
+      </div>
+      <div style="font-weight:600;color:#f8fafc;margin-bottom:4px">${esc(p.proposal_code)} · ${esc(p.title)}</div>
+      <div style="font-size:11.5px;color:#94a3b8">For: <b style="color:#6ee7b7">${Number(p.votes_for || 0)}</b> · Against: <b>${Number(p.votes_against || 0)}</b> · Abstain: ${Number(p.votes_abstain || 0)}</div>
+    </div>`).join("") : '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155">Belum ada proposal aktif.</div>';
+  }).catch(() => {
+    box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#94a3b8">Gunakan tombol Hybrid DAO atau Full DAO di atas untuk membuka konsol tata kelola.</div>';
+  });
+})();
+</script>
+<script src="/aset/assets/kai-config.js?v=20261217fix1"></script>
+<script src="/aset/assets/kai-security-v46.js?v=group49"></script>
+<script src="/aset/assets/kai-kyc-v47.js?v=20261130v846"></script>
+<script src="/aset/assets/kai-enterprise-v49.js?v=20261130v846"></script>
+
+<span hidden data-version="group38"></span><script>(function summary(){
+const $=id=>document.getElementById(id),write=(id,s)=>{if($(id))$(id).textContent=s},time=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB':'tidak tersedia';let serial=0;
+let last49='—';function render49(){for(const x of document.querySelectorAll('[data-rls38]'))if(x.textContent!==last49)x.textContent=last49}new MutationObserver(ms=>{if(ms.some(m=>Array.from(m.addedNodes).some(x=>x.nodeType===1&&(x.matches('[data-rls38]')||x.querySelector('[data-rls38]')))))render49()}).observe(document.documentElement,{childList:true,subtree:true});window.refresh38=async()=>{const ticket=++serial;write('live-pill','Memeriksa sumber…');try{let r=await fetch('https://bhgaryezfehvfrhzlgaa.supabase.co/functions/v1/gio-summary38',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();let d=await r.json();if(ticket!==serial)return;if(!d.checked||![d.coa,d.tables,d.forced,d.entities,d.done,d.roadmap,d.agents,d.classes].every(Number.isInteger)||!d.tables)throw Error();
+write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
+let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
+if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>
+<!-- align39 -->

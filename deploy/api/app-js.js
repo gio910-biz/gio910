@@ -4,8 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const { applyZeroTrustCors } = require("../lib/zero-trust");
 
-const LOCAL_APP_PATH = path.join(__dirname, "..", "assets", "kai-app.js");
-const LOCAL_BACKEND_PATH = path.join(__dirname, "..", "assets", "kai-backend.js");
+const LOCAL_APP_PATH = path.join(__dirname, "..", "aset", "assets", "kai-app.js");
+const LOCAL_BACKEND_PATH = path.join(__dirname, "..", "aset", "assets", "kai-backend.js");
 
 const PATCHES_URL =
   (process.env.KAI_SUPABASE_URL || "https://bhgaryezfehvfrhzlgaa.supabase.co").replace(/\/+$/, "") +

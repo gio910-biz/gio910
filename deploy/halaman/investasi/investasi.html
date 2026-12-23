@@ -1,0 +1,1033 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GIO910 Investment OS (I-OS · RCOS v9.2.0) — 183 Kategori, Skrining, Valuasi &amp; Komite Investasi</title>
+  <meta name="theme-color" content="#070d19" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <style>
+    :root{--bg:#070d19;--bg2:#0d1629;--card:#111d36;--card2:#162544;--line:#22355c;--txt:#e2e8f0;--mut:#94a3b8;--acc:#38bdf8;--teal:#14b8a6;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--vio:#8b5cf6}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,sans-serif;background:var(--bg);color:var(--txt);font-size:13px;line-height:1.45}
+    a{color:var(--acc);text-decoration:none}
+    .topbar{position:sticky;top:0;z-index:40;background:rgba(7,13,25,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:10px}
+    .brand h1{margin:0;font-size:15px;letter-spacing:.2px;color:#fff}
+    .brand small{display:block;color:var(--mut);font-size:11px}
+    .pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#1e293b;border:1px solid var(--line);color:#cbd5e1;white-space:nowrap}
+    .pill.ok{background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.4);color:#4ade80}
+    .pill.warn{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);color:#fbbf24}
+    .pill.err{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.5);color:#fca5a5}
+    .pill.info{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.4);color:#7dd3fc}
+    .pill.vio{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.45);color:#c4b5fd}
+    .btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:#e2e8f0;font-size:12px;font-weight:600;cursor:pointer;transition:.15s}
+    .btn:hover{border-color:var(--acc);color:#fff}
+    .btn.prim{background:linear-gradient(135deg,#0284c7,#0d9488);border-color:transparent;color:#fff}
+    .btn.ok{background:rgba(22,163,74,.24);border-color:rgba(34,197,94,.5);color:#86efac}
+    .btn.err{background:rgba(220,38,38,.22);border-color:rgba(239,68,68,.55);color:#fecaca}
+    .btn.sm{padding:4px 8px;font-size:11px}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .wrap{max-width:1520px;margin:0 auto;padding:14px 16px 60px}
+    .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:14px}
+    @media(max-width:1200px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    @media(max-width:680px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    .kpi{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+    .kpi small{display:block;color:var(--mut);font-size:11px;margin-bottom:3px}
+    .kpi strong{display:block;font-size:18px;color:#fff;font-variant-numeric:tabular-nums}
+    .kpi span{display:block;font-size:11px;color:#94a3b8;margin-top:3px}
+    .ticker{display:flex;gap:12px;overflow-x:auto;padding:7px 12px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin-bottom:12px;font-size:11.5px;white-space:nowrap}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+    .tab{padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:var(--bg2);color:#cbd5e1;font-size:12px;font-weight:700;cursor:pointer}
+    .tab.active{background:linear-gradient(135deg,#0284c7,#0f766e);border-color:transparent;color:#fff}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px}
+    .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+    .card-h h2,.card-h h3{margin:0;font-size:14px;color:#fff}
+    .g2{display:grid;grid-template-columns:1.15fr 1fr;gap:12px}
+    .g2e{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    @media(max-width:980px){.g2,.g2e,.g3{grid-template-columns:1fr}}
+    .tbl-wrap{overflow:auto;max-height:520px;border:1px solid var(--line);border-radius:9px}
+    table{width:100%;border-collapse:collapse;font-size:12px}
+    th,td{padding:7px 8px;border-bottom:1px solid rgba(34,53,92,.65);text-align:left;vertical-align:top}
+    th{position:sticky;top:0;background:#0d1a33;color:#93c5fd;font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.3px;z-index:2}
+    tr:hover td{background:rgba(56,189,248,.06)}
+    tr.row-blacklist td{background:rgba(239,68,68,.10)}
+    .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .inp,.sel,.txt{background:#091224;border:1px solid var(--line);color:#f1f5f9;border-radius:7px;padding:6px 9px;font-size:12px;width:100%}
+    .inp:focus,.sel:focus,.txt:focus{outline:none;border-color:var(--acc)}
+    label.lbl{display:block;font-size:11px;color:#93c5fd;margin-bottom:3px;font-weight:600}
+    .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
+    .prog{height:8px;background:#091224;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+    .prog>i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22c55e)}
+    .modal-bg{position:fixed;inset:0;background:rgba(3,7,18,.82);z-index:80;display:none;align-items:center;justify-content:center;padding:14px}
+    .modal-bg.open{display:flex}
+    .modal{background:var(--bg2);border:1px solid var(--acc);border-radius:14px;max-width:980px;width:100%;max-height:92vh;overflow:auto;padding:16px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
+    .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#0f172a;border:1px solid var(--acc);color:#fff;padding:9px 16px;border-radius:10px;z-index:99;font-size:12.5px;display:none;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+    .alert-box{padding:10px 12px;border-radius:9px;margin-bottom:10px;font-size:12px}
+    .alert-err{background:rgba(239,68,68,.16);border:1px solid rgba(239,68,68,.55);color:#fecaca}
+    .alert-warn{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:#fde68a}
+    .alert-ok{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.45);color:#bbf7d0}
+    .hidden{display:none!important}
+  </style>
+
+<style id="kai-universal-responsive-shield">
+/* ==========================================================================
+   GIO910 UNIFIED MOBILE & TABLET RESPONSIVE SHIELD (ALL PLATFORMS)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box !important;
+}
+
+html, body {
+  max-width: 100vw !important;
+  overflow-x: hidden !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+/* Ensure no element breaches viewport width */
+.container, .wrap, .wrapper, .main, [class*="container"], [class*="layout"] {
+  max-width: 100vw !important;
+  box-sizing: border-box !important;
+}
+
+/* Media, Canvas, and SVG Auto-Fit */
+img, svg, canvas, video, iframe, embed, object {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* Automatic Horizontally Scrollable Tables */
+table {
+  max-width: 100% !important;
+}
+
+/* Force table containers to scroll smoothly on touch without page blowouts */
+table, pre, code {
+  display: block;
+  max-width: 100% !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+
+/* Restore normal table display when enclosed inside designated scroll boxes */
+.table-responsive table, .kai-tbl-wrap table, .overflow-x-auto table {
+  display: table !important;
+}
+
+/* Universal Mobile Breakpoints */
+@media (max-width: 768px) {
+  /* Flatten rigid multi-column desktop grids into mobile-friendly stacks */
+  [style*="grid-template-columns"], .grid, .grid-3, .grid-4, .card-grid, .cols-3, .cols-4 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  /* Make fixed width panels fluid */
+  [style*="width: 1"], [style*="width:1"], [style*="width: 9"], [style*="width:9"], [style*="width: 8"], [style*="width:8"], [style*="width: 7"], [style*="width:7"], [style*="width: 6"], [style*="width:6"], [style*="width: 5"], [style*="width:5"] {
+    max-width: 100% !important;
+  }
+
+  /* Sticky Topbars and Navbars */
+  header, nav, #gio-ecosystem-topbar, #kai-unified-hub {
+    max-width: 100vw !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Touch scrolling pills */
+  .kuh-links, .nav-links, .tabs, .tab-bar, [role="tablist"] {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  /* Modals */
+  .modal, .modalbox, .dialog, [role="dialog"] {
+    width: 94vw !important;
+    max-width: 94vw !important;
+    margin: 10px auto !important;
+  }
+
+  /* Form controls */
+  input, select, textarea, button {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 13px !important;
+  }
+  h1 { font-size: 1.4rem !important; }
+  h2 { font-size: 1.25rem !important; }
+  h3 { font-size: 1.1rem !important; }
+}
+</style>
+
+</head>
+<body>
+<!-- GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+<style>
+  #gioV84Gate{position:fixed;inset:0;z-index:9500;background:rgba(9,14,26,.97);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,system-ui,sans-serif;color:#e8eefc}
+  #gioV84Gate .gcard{width:100%;max-width:430px;background:#111b2e;border:1px solid #233556;border-radius:16px;padding:26px;box-shadow:0 20px 55px rgba(0,0,0,.6)}
+  #gioV84Gate input{width:100%;padding:10px 12px;margin:6px 0 10px;border-radius:9px;border:1px solid #233556;background:#0b1220;color:#e8eefc;font-size:13px;box-sizing:border-box}
+  #gioV84Gate button{width:100%;padding:10px 14px;border-radius:9px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+</style>
+<script>
+(function(){
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function saveTok(tok, user){
+    if (!UUID_RE.test(tok || "")) return;
+    try {
+      localStorage.setItem("gio_session_token", tok);
+      localStorage.setItem("kai_session_token", tok);
+      localStorage.setItem("gio910_session", tok);
+      localStorage.setItem("rcos_session_token", tok);
+      if (user) localStorage.setItem("rcos_session_user", JSON.stringify(user));
+      localStorage.setItem("gio910_shared_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc", ts: Date.now() }));
+      sessionStorage.setItem("hi_session_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+      localStorage.setItem("kai_copyhub_admin_sess_v1", JSON.stringify({ token: tok, user: user || null, authMethod: "biometric-ekyc" }));
+    } catch(_){}
+  }
+  function getTok(){
+    try {
+      const m = (location.hash || "").match(/sso=([0-9a-f-]{36})/i);
+      if (m && UUID_RE.test(m[1])) { saveTok(m[1], null); history.replaceState(null, "", location.pathname + location.search); return m[1]; }
+    } catch(_){}
+    for (const k of ["gio_session_token","kai_session_token","gio910_session","rcos_session_token"]) {
+      const t = localStorage.getItem(k) || "";
+      if (UUID_RE.test(t.trim())) return t.trim();
+    }
+    try { const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null"); if (sh && sh.token && UUID_RE.test(sh.token)) return sh.token; } catch(_){}
+    try { const hi = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null"); if (hi && hi.token && UUID_RE.test(hi.token)) return hi.token; } catch(_){}
+    try { const ks = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}"); const last = Object.keys(ks).pop(); if (last && UUID_RE.test(last)) return last; } catch(_){}
+    return "";
+  }
+  const origFetch = window.fetch.bind(window);
+  window.fetch = function(input, init) {
+    const url = typeof input === "string" ? input : (input && input.url) || "";
+    const tok = getTok();
+    if (tok && (url.includes("/api/") || url.includes("gio910-hub") || url.includes("gio910-commerce-ops") || url.includes("gio910-api") || url.includes("gio910-ops") || url.includes("gio910-investment"))) {
+      init = Object.assign({}, init || {});
+      const h = new Headers(init.headers || (input instanceof Request ? input.headers : undefined) || {});
+      if (url.includes("gio910-api")) {
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      } else if (url.includes("gio910-ops")) {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+      } else {
+        if (!h.has("X-Session-Token")) h.set("X-Session-Token", tok);
+        if (!h.has("X-Gio-Session")) h.set("X-Gio-Session", tok);
+      }
+      init.headers = h;
+    }
+    return origFetch(input, init);
+  };
+  function mountGate() {
+    const existing = getTok();
+    if (existing) { saveTok(existing, null); return; }
+    const div = document.createElement("div");
+    div.id = "gioV84Gate";
+    div.style.zIndex = "9500";
+    div.innerHTML = `<div class="gcard" style="max-width:460px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap">
+        <span style="padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.45)">BIOMETRIK e-KYC · KTP/KIA/PASPOR</span>
+        <span style="font-size:11px;color:#93a6c8">Zero-Downgrade RBAC</span>
+      </div>
+      <h2 style="margin:6px 0 6px;font-size:18px">🛡️ Gerbang Biometrik e-KYC PT GIO910</h2>
+      <p style="margin:0 0 12px;font-size:12.5px;color:#93a6c8;line-height:1.55">Modul internal PT GIO910 wajib verifikasi <b>Muka (cocok KTP/KIA/Paspor) + Maps</b> dengan 1 dari 2 jalur resmi (sekali verifikasi aktif di seluruh 18 modul ekosistem):</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+        <div style="background:#0b241d;border:1px solid #175c49;border-radius:8px;padding:7px 10px;font-size:12px;color:#6ee7b7">🎙️ <b>Jalur 1:</b> Muka (KTP/KIA/Paspor) + Suara + Maps</div>
+        <div style="background:#0e2139;border:1px solid #264b7a;border-radius:8px;padding:7px 10px;font-size:12px;color:#7dd3fc">🔐 <b>Jalur 2:</b> Muka (KTP/KIA/Paspor) + OTP + ZIP Terenkripsi + Maps</div>
+      </div>
+      <button id="gioGateBtn" type="button" style="width:100%;padding:12px;border-radius:10px;border:none;background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;font-weight:800;font-size:13.5px;cursor:pointer">🛡️ Verifikasi Biometrik e-KYC &amp; Masuk</button>
+      <button id="gioGateOnboardBtn" type="button" style="width:100%;margin-top:8px;padding:9px;border-radius:9px;border:1px solid #2b4370;background:#13203b;color:#cbd5e1;font-weight:700;font-size:12px;cursor:pointer">🪪 Belum Daftar KTP/KIA/Paspor? Aktivasi Awal e-KYC →</button>
+      <div id="gioGateMsg" style="margin-top:10px;font-size:12px;color:#fda4af"></div>
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;font-size:12px">
+        <a href="/halaman/gerai/gerai.html" style="color:#7dd3fc;text-decoration:none">🛍️ Toko Publik PT Gerai</a>
+        <a href="/halaman/karir/karir.html" style="color:#93a6c8;text-decoration:none">💼 Karir &amp; Publik</a>
+      </div>
+    </div>`;
+    document.body.appendChild(div);
+    const launchBio = () => {
+      const msg = document.getElementById("gioGateMsg");
+      if (window.__KAI_SECURITY__ && typeof window.__KAI_SECURITY__.openBiometricEntryModal === "function") {
+        window.__KAI_SECURITY__.openBiometricEntryModal({
+          onSuccess: (res) => {
+            if (res && res.token) saveTok(res.token, res.user || null);
+            div.remove();
+            location.reload();
+          }
+        }).catch((e) => { if (msg && e && e.message) msg.textContent = e.message; });
+      } else if (msg) {
+        msg.textContent = "Memuat modul Biometrik e-KYC, silakan klik ulang dalam 1 detik…";
+      }
+    };
+    document.getElementById("gioGateBtn").addEventListener("click", launchBio);
+    document.getElementById("gioGateOnboardBtn").addEventListener("click", () => {
+      if (window.KAI_ACCESS_HUB && typeof window.KAI_ACCESS_HUB.openInitialKycOnboarding === "function") {
+        window.KAI_ACCESS_HUB.openInitialKycOnboarding();
+      }
+    });
+  }
+  window.__GIO_AUTH_GATE__ = { getTok, saveTok, mountGate };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountGate);
+  else mountGate();
+})();
+</script>
+<!-- /GIO910 v9.2.0 INTERNAL SSO AUTH GATE -->
+
+
+  <header class="topbar">
+    <div class="brand">
+      <div style="width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#0284c7,#14b8a6);display:grid;place-items:center;font-weight:900;color:#fff;font-size:14px">I·OS</div>
+      <div>
+        <h1>GIO910 Investment Operating System <span class="pill info">RCOS v9.2.0</span></h1>
+        <small>Holding Investasi · 183 Aset · IPS &amp; Blacklist · Skrining Rubrik A–N · Valuasi Bull/Base/Bear · 5-Pilar DD · Komite Investasi (IC) · Auto-GL PSAK 71</small>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+      <span id="actor-pill" class="pill warn" style="cursor:pointer" title="Klik untuk Login Cepat SSO">Mode Tinjau (Publik)</span>
+      <button class="btn prim sm" id="btn-inv-login" type="button">🛡️ Masuk Biometrik</button>
+      <button class="btn sm hidden" id="btn-inv-logout" type="button">Keluar</button>
+      
+      
+      
+      <button class="btn ok sm" id="btn-refresh-feeds" type="button">📡 Segarkan data pasar</button>
+      <button class="btn prim sm" id="btn-reload" type="button">↻ Muat Ulang</button>
+    </div>
+  </header>
+  <main class="wrap"><img src="/aset/assets/hero-aset-digital.jpg" alt="Ilustrasi aset digital" style="width:100%;max-height:200px;object-fit:cover;border-radius:14px;margin-bottom:14px">
+    <div id="auth-banner" class="alert-box alert-warn hidden" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+      <span><b>Mode Baca Eksekutif:</b> Sesi SSO otomatis terhubung dari Portal Utama / RCOS / Gerai POS. Untuk menyimpan skrining, voting IC, atau eksekusi transaksi, klik tombol Login Cepat di samping.</span>
+      <button class="btn prim sm" id="btn-inv-banner-login" type="button">🛡️ Masuk Biometrik e-KYC (Muka KTP · Suara / OTP+ZIP · Maps)</button>
+    </div>
+    <p id="fresh38" style="color:#f9d58c;font:13px/1.5 system-ui;padding:12px;border:1px solid #665638;border-radius:12px;background:#282419">Memeriksa umur data…</p><div class="ticker" id="market-ticker">Memuat data pasar (USD/IDR, Emas XAU, IHSG, S&amp;P500, BTC/ETH/USDT, SBN 10Y)…</div>
+    <section class="kpis" id="kpi-strip"></section>
+    <nav class="tabs" id="main-tabs">
+      <button class="tab active" data-tab="catalog">1 · 183 Aset, IPS &amp; Skrining</button>
+      <button class="tab" data-tab="valuation">2 · Analisa &amp; Valuasi (Bull/Base/Bear)</button>
+      <button class="tab" data-tab="dd">3 · Deal Pipeline &amp; 5-Pilar DD</button>
+      <button class="tab" data-tab="ic">4 · Komite Investasi (IC Memo &amp; Voting)</button>
+      <button class="tab" data-tab="trade">5 · Eksekusi Trade &amp; Rekonsiliasi NAV↔GL</button>
+      <button class="tab" data-tab="risk">6 · Risiko IPS, MOIC/Exit &amp; 30 Agent AI</button>
+    </nav>
+    <section id="panel-catalog"></section>
+    <section id="panel-valuation" class="hidden"></section>
+    <section id="panel-dd" class="hidden"></section>
+    <section id="panel-ic" class="hidden"></section>
+    <section id="panel-trade" class="hidden"></section>
+    <section id="panel-risk" class="hidden"></section>
+  </main>
+  <div class="modal-bg" id="dossier-modal"><div class="modal" id="dossier-body"></div></div>
+  <div class="modal-bg" id="inv-auth-modal">
+    <div class="modal" style="max-width:460px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">🛡️ Verifikasi Biometrik e-KYC Investment OS</h3>
+        <button class="btn sm" type="button" id="inv-auth-close">✕</button>
+      </div>
+      <p style="font-size:12px;color:#94a3b8;margin-top:0;">Sekali login otomatis aktif di Portal Utama, RCOS v9.2.0, Investment OS &amp; Gerai POS (tanpa File .ZIP).</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button id="inv-tab-pwd" class="btn prim sm" type="button">🔑 Password / PIN</button>
+        <button id="inv-tab-otp" class="btn sm" type="button">⚡ OTP 1-Klik</button>
+      </div>
+      <form id="inv-pwd-form" style="display:grid;gap:10px;">
+        <div><label class="lbl">Email atau ID Akun</label><input id="inv-id" class="inp" type="text" placeholder="slametsugiono.studio@gmail.com atau OWN1" required /></div>
+        <div><label class="lbl">Password atau PIN Aktif</label><input id="inv-pwd" class="inp" type="password" placeholder="Masukkan password atau PIN" required /></div>
+        <button id="inv-pwd-btn" class="btn ok" type="submit">Masuk Sekarang</button>
+      </form>
+      <form id="inv-otp-form" class="hidden" style="display:grid;gap:10px;">
+        <div><label class="lbl">Email atau ID Akun</label><input id="inv-otp-id" class="inp" type="text" placeholder="slametsugiono.studio@gmail.com atau OWN1" required /></div>
+        <button id="inv-send-otp" class="btn prim sm" type="button">📩 Kirim Kode OTP 6 Digit</button>
+        <div id="inv-otp-box" class="hidden" style="padding:8px 10px;border-radius:8px;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.4);color:#6ee7b7;font-size:12px;"></div>
+        <div><label class="lbl">Kode OTP 6 Digit</label><input id="inv-otp-code" class="inp" type="text" inputmode="numeric" maxlength="6" placeholder="6 digit kode OTP" /></div>
+        <button id="inv-otp-btn" class="btn ok" type="submit">✅ Verifikasi OTP &amp; Masuk</button>
+      </form>
+      <div id="inv-auth-err" style="color:#fda4af;font-size:12px;margin-top:8px;"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+<script>
+(() => {
+  "use strict";
+  const API = "/api/invest";
+  const S = { tab: "catalog", data: null, fGrp: "ALL", fIps: "ALL", fRisk: "ALL", q: "", selDealId: null };
+  const $ = (id) => document.getElementById(id);
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const rp = (n) => "Rp " + Math.round(Number(n || 0)).toLocaleString("id-ID");
+  const pct = (n, d = 2) => (Number(n || 0)).toLocaleString("id-ID", { maximumFractionDigits: d }) + "%";
+  function toast(msg) { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => el.style.display = "none", 4200); }
+  const AUTH_API = "/api/auth";
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  function persistInvSession(token, user) {
+    if (!token || !UUID_RE.test(token)) return;
+    try {
+      const exp = Date.now() + 8 * 3600 * 1000;
+      localStorage.setItem("rcos_session_token", token);
+      localStorage.setItem("gio910_shared_session_v1", JSON.stringify({ token, user: user || null, exp }));
+      const m = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}");
+      m[token] = { user: user || null, savedAt: Date.now() };
+      sessionStorage.setItem("kai_supa_sessions_v1", JSON.stringify(m));
+      if (user) sessionStorage.setItem("hi_session_v1", JSON.stringify({ token, user, exp }));
+      window.__KAI_ACTIVE_SUPA_TOKEN__ = token;
+    } catch (_) {}
+  }
+  function clearInvSession() {
+    try {
+      localStorage.removeItem("rcos_session_token");
+      localStorage.removeItem("gio910_shared_session_v1");
+      sessionStorage.removeItem("hi_session_v1");
+      sessionStorage.removeItem("kai_supa_sessions_v1");
+      window.__KAI_ACTIVE_SUPA_TOKEN__ = "";
+    } catch (_) {}
+  }
+  function getToken() {
+    try {
+      const mh = String(location.hash || "").match(/(?:^#|&)sso=([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i);
+      if (mh && mh[1]) {
+        persistInvSession(mh[1], null);
+        const ch = String(location.hash || "").replace(/(^#|&)sso=[0-9a-f-]+/i, "").replace(/^&/, "#");
+        history.replaceState(null, "", location.pathname + location.search + (ch === "#" ? "" : ch));
+        return mh[1];
+      }
+    } catch (_) {}
+    if (window.__KAI_ACTIVE_SUPA_TOKEN__ && UUID_RE.test(window.__KAI_ACTIVE_SUPA_TOKEN__)) return window.__KAI_ACTIVE_SUPA_TOKEN__;
+    try { const h = JSON.parse(sessionStorage.getItem("hi_session_v1") || "null"); if (h && h.token && UUID_RE.test(h.token)) { persistInvSession(h.token, h.user || null); return h.token; } } catch (_) {}
+    try { const m = JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1") || "{}"); const k = Object.keys(m); if (k.length && UUID_RE.test(k[k.length - 1])) { persistInvSession(k[k.length - 1], m[k[k.length - 1]]?.user || null); return k[k.length - 1]; } } catch (_) {}
+    try { const sh = JSON.parse(localStorage.getItem("gio910_shared_session_v1") || "null"); if (sh && sh.token && UUID_RE.test(sh.token) && (!sh.exp || sh.exp > Date.now())) { persistInvSession(sh.token, sh.user || null); return sh.token; } } catch (_) {}
+    const lt = localStorage.getItem("rcos_session_token") || "";
+    return UUID_RE.test(lt) ? lt : "";
+  }
+  async function apiFetch(path, opts = {}) {
+    const headers = { "Accept": "application/json", ...(opts.headers || {}) };
+    const tok = getToken();
+    if (tok) headers["X-Session-Token"] = tok;
+    if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+    const r = await fetch(API + path, { ...opts, headers });
+    const d = await r.json().catch(() => ({ ok: false, error: `HTTP ${r.status}` }));
+    if (!r.ok || d.ok === false) throw new Error(d.error || `HTTP ${r.status}`);
+    return d;
+  }
+  function ipsBadge(tier, blacklisted) {
+    if (blacklisted || tier === "BLACKLIST") return `<span class="pill err">🚫 BLACKLIST</span>`;
+    if (tier === "CORE") return `<span class="pill ok">CORE</span>`;
+    if (tier === "SATELLITE") return `<span class="pill info">SATELLITE</span>`;
+    if (tier === "CONDITIONAL") return `<span class="pill warn">CONDITIONAL</span>`;
+    return `<span class="pill">WATCHLIST</span>`;
+  }
+  function riskBadge(tier) {
+    const n = Number(tier || 0);
+    if (n >= 5) return `<span class="pill err">T5 · Ekstrem</span>`;
+    if (n === 4) return `<span class="pill warn">T4 · Tinggi</span>`;
+    if (n === 3) return `<span class="pill vio">T3 · Menengah</span>`;
+    if (n === 2) return `<span class="pill info">T2 · Moderat</span>`;
+    return `<span class="pill ok">T1 · Rendah</span>`;
+  }
+  function statusBadge(st) {
+    const u = String(st || "").toUpperCase();
+    if (["COMPLIANT", "RECONCILED", "APPROVED", "PASSED", "PASS_CORE", "SETTLED", "HOLD", "ADD", "BERSIH"].includes(u)) return `<span class="pill ok">${esc(st)}</span>`;
+    if (["BREACH", "REJECTED", "FAILED", "BLACKLISTED", "REJECT", "STOP_LOSS_HIT", "EXIT", "VARIANCE_ALERT"].includes(u)) return `<span class="pill err">${esc(st)}</span>`;
+    return `<span class="pill warn">${esc(st)}</span>`;
+  }
+  function renderTop() {
+    const d = S.data, sc = d.scorecard || {}, inv = sc.investment_metrics || {}, recon = d.nav_gl_reconciliation || [], pos = d.positions || [];
+    const totalNav = pos.reduce((a, p) => a + Number(p.market_value_idr || 0), 0);
+    const totalCost = pos.reduce((a, p) => a + Number(p.cost_basis_idr || 0), 0);
+    const totalCashYield = pos.reduce((a, p) => a + Number(p.cumulative_cash_yield_idr || 0), 0);
+    const totalElim = recon.reduce((a, r) => a + Number(r.intercompany_elimination_idr || 0), 0);
+    const totalVar = recon.reduce((a, r) => a + Math.abs(Number(r.variance_idr || 0)), 0);
+    const moic = totalCost > 0 ? ((totalNav + totalCashYield) / totalCost).toFixed(3) : "1.000";
+    const breaches = (d.risk_breaches || []).filter((x) => x.compliance_status === "BREACH");
+    const dp = (d.risk_breaches || [])[0] || {};
+    const coreCnt = (d.assets || []).filter((x) => x.ips_tier === "CORE").length;
+    const satCnt = (d.assets || []).filter((x) => x.ips_tier === "SATELLITE").length;
+    const blCnt = (d.assets || []).filter((x) => x.is_blacklisted).length;
+    const openIc = (d.ic_memos || []).filter((m) => ["DRAFT", "UNDER_REVIEW"].includes(m.decision_status)).length;
+    if (d.authenticated && d.actor) {
+      $("actor-pill").className = "pill ok";
+      $("actor-pill").textContent = `✓ ${d.actor.name} (${d.actor.role})`;
+      $("auth-banner").classList.add("hidden");
+      $("btn-inv-login").classList.add("hidden");
+      $("btn-inv-logout").classList.remove("hidden");
+      const curTok = getToken();
+      if (curTok) persistInvSession(curTok, { id: d.actor.userId || "", ID: d.actor.userId || "", Nama: d.actor.name, name: d.actor.name, Email: d.actor.email, email: d.actor.email, Tier: d.actor.role, role: d.actor.role });
+    } else {
+      $("actor-pill").className = "pill warn";
+      $("actor-pill").textContent = "Mode Baca (Klik untuk Login)";
+      $("auth-banner").classList.remove("hidden");
+      $("btn-inv-login").classList.remove("hidden");
+      $("btn-inv-logout").classList.add("hidden");
+    }
+    $("market-ticker").innerHTML = (d.market_feeds || []).map((f) => {
+      const age38=Date.now()-Date.parse(f.fetched_at);if(!Number.isFinite(age38)||age38<0||age38>86400000)return '<span style="color:#ffd58a">'+esc(f.symbol)+' · harga belum terverifikasi (cek waktu sumber)</span>';const ch = f.change_24h_pct==null?null:Number(f.change_24h_pct);
+      const col = ch > 0 ? "#4ade80" : ch < 0 ? "#f87171" : "#94a3b8";
+      return `<span><b>${esc(f.symbol)}</b> ${f.symbol === "IDX:IHSG" ? Number(f.price_idr).toLocaleString("id-ID") : rp(f.price_idr)} <small style="color:${col}">(${ch >= 0 ? "+" : ""}${ch??"—"}%)</small></span>`;
+    }).join(" <span style='color:#334155'>|</span> ");
+    $("kpi-strip").innerHTML = `
+      <div class="kpi"><small>Total NAV Holding (${pos.length} Posisi) · Konsolidasi</small><strong>${rp(totalNav)}</strong><span>Konsolidasi: <b>${rp(totalNav - totalElim)}</b> (Eliminasi IC ${rp(totalElim)})</span></div>
+      <div class="kpi"><small>Rekonsiliasi NAV ↔ Buku Besar COA 1401–1407</small><strong style="color:${totalVar === 0 ? "#4ade80" : "#f87171"}">${totalVar === 0 ? "SEIMBANG (Rp 0)" : rp(totalVar)}</strong><span>PSAK 71 OCI 3103 aktif · periksa jurnal per entitas</span></div>
+      <div class="kpi"><small>Kinerja Portofolio (TVPI / MOIC + Cash Yield)</small><strong style="color:#38bdf8">${moic}x MOIC</strong><span>Cash Yield: <b>${rp(totalCashYield)}</b> · PnL ${rp(totalNav - totalCost)}</span></div>
+      <div class="kpi"><small>Cakupan Skrining &amp; IPS (183 Aset)</small><strong>${inv.screened_assets_count || 0} / 183 Aset</strong><span>${coreCnt} Core · ${satCnt} Satellite · <b style="color:#fca5a5">${blCnt} Blacklist (N-07..09)</b></span></div>
+      <div class="kpi"><small>IPS Risk Guardrails &amp; Komite Investasi</small><strong style="color:${breaches.length ? "#f87171" : "#4ade80"}">${breaches.length} Breach · ${openIc} IC Open</strong><span>Engine Maturity: <b>${sc.dimensions?.investment_engine_maturity ?? 100}/100</b> · Platform ${sc.platform_engineering_score}/100</span></div>
+      <div class="kpi"><small>Dry Powder (Kas + Grup A) vs Pipeline (6 Deal)</small><strong>${rp(dp.available_cash_idr || 0)}</strong><span>Pipeline: <b>${rp(dp.pipeline_need_idr || 0)}</b> · Gap ${rp(Math.max(0, Number(dp.pipeline_need_idr || 0) - Number(dp.available_cash_idr || 0)))}</span></div>`;
+  }
+  function renderCatalog() {
+    const list = (S.data.assets || []).filter((a) => {
+      if (S.fGrp !== "ALL" && a.asset_group !== S.fGrp) return false;
+      if (S.fIps !== "ALL" && a.ips_tier !== S.fIps) return false;
+      if (S.fRisk !== "ALL" && String(a.risk_tier) !== S.fRisk) return false;
+      if (S.q) {
+        const hay = `${a.code} ${a.symbol} ${a.name} ${a.asset_class} ${a.desk_code} ${a.entity_name} ${a.custodian_channel} ${a.valuation_method}`.toLowerCase();
+        if (!hay.includes(S.q.toLowerCase())) return false;
+      }
+      return true;
+    });
+    const groups = ["ALL", "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N"];
+    $("panel-catalog").innerHTML = `
+      <div class="card">
+        <div class="card-h">
+          <div><h2>Matriks IPS &amp; Skrining 183 Aset Holding (${list.length} / ${(S.data.assets || []).length})</h2><small style="color:var(--mut)">Klik <b>Bedah &amp; Skrining</b> pada salah satu dari 183 aset untuk membuka Dossier 360°, Kalkulator Rubrik Khusus Grup A–N (0–100), &amp; Kontrol IPS/Blacklist.</small></div>
+          <div class="frow">
+            <select id="f-grp" class="sel" style="width:120px">${groups.map((g) => `<option value="${g}" ${S.fGrp === g ? "selected" : ""}>${g === "ALL" ? "Grup A–N" : "Grup " + g}</option>`).join("")}</select>
+            <select id="f-ips" class="sel" style="width:140px">${["ALL", "CORE", "SATELLITE", "WATCHLIST", "CONDITIONAL", "BLACKLIST"].map((x) => `<option value="${x}" ${S.fIps === x ? "selected" : ""}>${x === "ALL" ? "Semua IPS" : x}</option>`).join("")}</select>
+            <select id="f-risk" class="sel" style="width:125px">${["ALL", "1", "2", "3", "4", "5"].map((x) => `<option value="${x}" ${S.fRisk === x ? "selected" : ""}>${x === "ALL" ? "Semua Risk" : "Risk Tier " + x}</option>`).join("")}</select>
+            <input id="f-q" class="inp" style="width:230px" value="${esc(S.q)}" placeholder="Cari kode, nama, desk, pajak, metode…" />
+          </div>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Kode</th><th>Aset &amp; Metode Valuasi</th><th>Desk / PT / COA</th><th>Risk Tier</th><th>IPS Tier</th><th class="num">Hurdle / Pajak</th><th class="num">Skor Skrining</th><th class="num">MoS / Spread</th><th class="num">Posisi NAV (%)</th><th>Aksi</th></tr></thead>
+          <tbody>${list.map((a) => `
+            <tr class="${a.is_blacklisted ? "row-blacklist" : ""}">
+              <td><b>${esc(a.code)}</b><br><small style="color:#7dd3fc">${esc(a.asset_group)} · ${esc(a.liquidity_bucket)}</small></td>
+              <td><b>${esc(a.name)}</b><br><small style="color:var(--mut)">${esc(a.valuation_method)} · Siklus ${a.appraisal_cycle_days}h${a.benchmark_symbol ? ` · Feed: <b style="color:#38bdf8">${esc(a.benchmark_symbol)}</b>` : ""}</small>${a.is_blacklisted ? `<div style="color:#fca5a5;font-size:11px;margin-top:2px">🚫 ${esc(a.blacklist_reason)}</div>` : ""}</td>
+              <td><b>${esc(a.desk_code)}</b> · COA ${esc(a.coa_code)}<br><small style="color:var(--mut)">${esc(a.entity_name)}</small></td>
+              <td>${riskBadge(a.risk_tier)}</td>
+              <td>${ipsBadge(a.ips_tier, a.is_blacklisted)}</td>
+              <td class="num"><b>${pct(a.hurdle_rate_pct, 1)}</b><br><small style="color:var(--mut)">PPh ${pct(a.tax_rate_pct, 1)} · Cap ${pct(a.max_weight_pct, 0)}</small></td>
+              <td class="num"><b>${a.screening_score != null ? Number(a.screening_score).toFixed(1) : "—"}/100</b><br>${statusBadge(a.screening_verdict || "BELUM")}</td>
+              <td class="num">${a.margin_of_safety_pct != null ? `MoS <b>${pct(a.margin_of_safety_pct, 1)}</b><br><small style="color:${Number(a.spread_vs_hurdle_pct) >= 0 ? "#4ade80" : "#fbbf24"}">Spread ${Number(a.spread_vs_hurdle_pct) >= 0 ? "+" : ""}${pct(a.spread_vs_hurdle_pct, 1)}</small>` : `<small style="color:var(--mut)">Belum dimodel</small>`}</td>
+              <td class="num">${Number(a.position_mv_idr) > 0 ? `<b>${rp(a.position_mv_idr)}</b><br><small style="color:#38bdf8">${pct(a.nav_weight_pct, 2)} NAV</small>` : `<small style="color:#64748b">Rp 0</small>`}</td>
+              <td><button class="btn sm prim" data-open-dossier="${esc(a.code)}">🔍 Bedah &amp; Skrining</button></td>
+            </tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    $("f-grp").onchange = (e) => { S.fGrp = e.target.value; renderCatalog(); };
+    $("f-ips").onchange = (e) => { S.fIps = e.target.value; renderCatalog(); };
+    $("f-risk").onchange = (e) => { S.fRisk = e.target.value; renderCatalog(); };
+    $("f-q").oninput = (e) => { S.q = e.target.value; renderCatalog(); };
+    $("panel-catalog").querySelectorAll("[data-open-dossier]").forEach((b) => { b.onclick = () => openDossier(b.getAttribute("data-open-dossier")); });
+  }
+  async function openDossier(code) {
+    $("dossier-modal").classList.add("open");
+    $("dossier-body").innerHTML = `<div style="padding:24px;text-align:center;color:var(--acc)">Memuat Dossier 360° untuk aset <b>${esc(code)}</b>…</div>`;
+    try {
+      const res = await apiFetch("/asset/" + encodeURIComponent(code));
+      const a = res.asset, rub = res.rubric || { criteria: [], mandatory_negative_checks: [] };
+      const crits = Array.isArray(rub.criteria) ? rub.criteria : [], negs = Array.isArray(rub.mandatory_negative_checks) ? rub.mandatory_negative_checks : [];
+      const latestSc = (res.screenings || [])[0] || {}, existingScores = latestSc.scores_json || {}, canEdit = Boolean(S.data.authenticated);
+      $("dossier-body").innerHTML = `
+        <div class="card-h" style="border-bottom:1px solid var(--line);padding-bottom:10px">
+          <div><h2 style="margin:0">${esc(a.code)} · ${esc(a.name)} ${ipsBadge(a.ips_tier, a.is_blacklisted)} ${riskBadge(a.risk_tier)}</h2><small style="color:var(--mut)">Grup ${esc(a.asset_group)} (${esc(rub.group_label || a.asset_class)}) · Desk ${esc(a.desk_code)} · ${esc(a.entity_name)} · COA ${esc(a.coa_code)} · Pajak: ${esc(a.tax_regime)}</small></div>
+          <button class="btn sm err" id="btn-close-dossier">✕ Tutup</button>
+        </div>
+        ${a.is_blacklisted ? `<div class="alert-box alert-err"><b>🚫 HARD BLACKLIST IPS AKTIF:</b> ${esc(a.blacklist_reason)} — Trigger database menolak seluruh transaksi aset ini.</div>` : ""}
+        <div class="g2e">
+          <div class="card">
+            <h3 style="margin:0 0 8px">1. Kalkulator Skrining Khusus (${esc(rub.rubric_code || "RUBRIC-" + a.asset_group)})</h3>
+            <div style="font-size:11px;color:#fbbf24;margin-bottom:8px"><b>Negative Screening Wajib:</b> ${negs.map(esc).join(" · ")}</div>
+            <div id="sc-sliders">${crits.map((c) => { const initVal = Number(existingScores[c.key] ?? (a.is_blacklisted ? 0 : 78)); return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>${esc(c.label)} (Bobot ${c.weight}%)</span><b id="sv-${esc(c.key)}">${initVal}</b></div><input type="range" min="0" max="100" value="${initVal}" data-crit="${esc(c.key)}" data-weight="${c.weight}" style="width:100%" /></div>`; }).join("")}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0;padding:8px;background:#091224;border-radius:8px"><label style="font-size:11.5px;display:flex;align-items:center;gap:6px"><input type="checkbox" id="sc-neg-ok" ${a.is_blacklisted ? "" : "checked"} /> Lolos Negative Screening (OJK/Legal/No-Fraud)</label><strong id="sc-preview" style="color:#38bdf8;font-size:14px">Skor: ${a.screening_score ?? 0}/100</strong></div>
+            <label class="lbl">Ringkasan Tesis Skrining</label><textarea id="sc-thesis" class="txt" rows="2">${esc(latestSc.thesis_summary || "")}</textarea>
+            <label class="lbl" style="margin-top:6px">Risiko Utama Teridentifikasi</label><textarea id="sc-risks" class="txt" rows="2">${esc(latestSc.key_risks || "")}</textarea>
+            <button class="btn prim" id="btn-save-screen" style="margin-top:9px;width:100%" ${canEdit ? "" : "disabled"}>💾 Simpan Hasil Skrining &amp; Perbarui Status IPS</button>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px">2. Kebijakan IPS &amp; Dossier Aset 360°</h3>
+            <div class="g2e" style="gap:8px;margin-bottom:10px">
+              <div><label class="lbl">IPS Tier</label><select id="ips-e-tier" class="sel">${["CORE", "SATELLITE", "WATCHLIST", "CONDITIONAL", "BLACKLIST"].map((t) => `<option value="${t}" ${a.ips_tier === t ? "selected" : ""}>${t}</option>`).join("")}</select></div>
+              <div><label class="lbl">Max Bobot (% NAV)</label><input id="ips-e-cap" class="inp" type="number" step="0.5" value="${a.max_weight_pct}" /></div>
+              <div><label class="lbl">Hurdle Rate (%)</label><input id="ips-e-hurdle" class="inp" type="number" step="0.25" value="${a.hurdle_rate_pct}" /></div>
+              <div><label class="lbl">Alasan Blacklist (jika dipilih)</label><input id="ips-e-reason" class="inp" value="${esc(a.blacklist_reason || "")}" placeholder="Opsional" /></div>
+            </div>
+            <button class="btn ok sm" id="btn-save-ips-asset" ${canEdit ? "" : "disabled"}>Simpan Aturan IPS Aset Ini</button>
+            <hr style="border:0;border-top:1px solid var(--line);margin:12px 0" />
+            <div style="font-size:12px">
+              <div><b>Metode Valuasi:</b> ${esc(a.valuation_method)} (Siklus ${a.appraisal_cycle_days} hari)</div>
+              <div><b>Likuiditas &amp; Kustodian:</b> ${esc(a.liquidity_sla)} · ${esc(a.custodian_channel)}</div>
+              <div><b>Posisi Aktif (${(res.positions || []).length}):</b> ${(res.positions || []).map((p) => `${p.position_code} ${rp(p.market_value_idr)} (MOIC ${p.tvpi_moic}x)`).join(", ") || "Belum ada posisi aktif"}</div>
+              <div><b>Deal Terkait (${(res.deals || []).length}):</b> ${(res.deals || []).map((d) => `${d.deal_code} (${d.tahap}, ${rp(d.nilai_estimasi)})`).join(", ") || "Belum ada deal"}</div>
+              <div><b>IC Memo (${(res.ic_memos || []).length}):</b> ${(res.ic_memos || []).map((m) => `${m.memo_code} [${m.decision_status}]`).join(", ") || "Belum ada IC Memo"}</div>
+            </div>
+          </div>
+        </div>`;
+      const recalc = () => {
+        const negOk = $("sc-neg-ok").checked && !a.is_blacklisted;
+        let sum = 0, wsum = 0;
+        $("sc-sliders").querySelectorAll("input[type=range]").forEach((sl) => { const v = Number(sl.value), w = Number(sl.dataset.weight || 25); $("sv-" + sl.dataset.crit).textContent = v; sum += v * w; wsum += w; });
+        $("sc-preview").textContent = `Skor: ${negOk && wsum > 0 ? (sum / wsum).toFixed(1) : "0.0"}/100`;
+      };
+      $("sc-sliders").querySelectorAll("input[type=range]").forEach((sl) => sl.oninput = recalc);
+      $("sc-neg-ok").onchange = recalc;
+      recalc();
+      $("btn-close-dossier").onclick = () => $("dossier-modal").classList.remove("open");
+      $("btn-save-screen").onclick = async () => {
+        try {
+          const scores = {};
+          $("sc-sliders").querySelectorAll("input[type=range]").forEach((sl) => scores[sl.dataset.crit] = Number(sl.value));
+          const out = await apiFetch("/screen", { method: "POST", body: JSON.stringify({ asset_code: a.code, scores, negative_screen_passed: $("sc-neg-ok").checked, thesis_summary: $("sc-thesis").value, key_risks: $("sc-risks").value, apply_ips_tier: true }) });
+          toast(`Skrining ${a.code} tersimpan: Skor ${out.total_score}/100 -> ${out.verdict}`);
+          $("dossier-modal").classList.remove("open"); await loadAll();
+        } catch (e) { toast("Gagal: " + e.message); }
+      };
+      $("btn-save-ips-asset").onclick = async () => {
+        try {
+          await apiFetch("/ips/asset", { method: "POST", body: JSON.stringify({ asset_code: a.code, ips_tier: $("ips-e-tier").value, max_weight_pct: Number($("ips-e-cap").value), hurdle_rate_pct: Number($("ips-e-hurdle").value), blacklist_reason: $("ips-e-reason").value }) });
+          toast(`Kebijakan IPS aset ${a.code} diperbarui.`);
+          $("dossier-modal").classList.remove("open"); await loadAll();
+        } catch (e) { toast("Gagal: " + e.message); }
+      };
+    } catch (e) { $("dossier-body").innerHTML = `<div class="alert-box alert-err">${esc(e.message)}</div><button class="btn" onclick="document.getElementById('dossier-modal').classList.remove('open')">Tutup</button>`; }
+  }
+  function renderValuation() {
+    const vals = S.data.valuations || [], assets = (S.data.assets || []).filter((a) => !a.is_blacklisted), canEdit = Boolean(S.data.authenticated);
+    $("panel-valuation").innerHTML = `
+      <div class="g2">
+        <div class="card">
+          <div class="card-h"><h2>Model Valuasi Multi-Metode (${vals.length} Model Aktif)</h2><span class="pill info">Bull / Base / Bear · After-Tax · Hurdle Spread</span></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Aset &amp; Metode</th><th class="num">Harga Kini</th><th class="num">Intrinsik (MoS)</th><th class="num">Bear / Base / Bull</th><th class="num">Net Yield vs Hurdle</th></tr></thead>
+            <tbody>${vals.map((v) => `
+              <tr>
+                <td><b>${esc(v.asset_code)}</b><br><small style="color:var(--mut)">${esc(v.method)} · ${esc(v.valued_by)}</small></td>
+                <td class="num">${rp(v.current_price_idr)}</td>
+                <td class="num"><b>${rp(v.intrinsic_value_idr)}</b><br><span class="pill ${Number(v.margin_of_safety_pct) >= 10 ? "ok" : Number(v.margin_of_safety_pct) >= 0 ? "info" : "err"}">MoS ${pct(v.margin_of_safety_pct, 1)}</span></td>
+                <td class="num"><small style="color:#fca5a5">${rp(v.bear_price_idr)}</small><br><b style="color:#fff">${rp(v.base_price_idr)}</b><br><small style="color:#4ade80">${rp(v.bull_price_idr)}</small></td>
+                <td class="num"><b>${pct(v.net_after_tax_yield_pct, 2)}</b> <small>(PPh ${pct(v.tax_rate_pct, 0)})</small><br><span class="pill ${Number(v.spread_vs_hurdle_pct) >= 0 ? "ok" : "warn"}">Spread ${Number(v.spread_vs_hurdle_pct) >= 0 ? "+" : ""}${pct(v.spread_vs_hurdle_pct, 2)}</span></td>
+              </tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Buat / Perbarui Model Analisa &amp; Valuasi Per Aset</h3></div>
+          <div class="g2e" style="gap:8px">
+            <div><label class="lbl">Kode Aset</label><select id="v-code" class="sel">${assets.map((a) => `<option value="${a.code}">${a.code} — ${esc(a.name.slice(0, 38))}</option>`).join("")}</select></div>
+            <div><label class="lbl">Metode Valuasi</label><select id="v-method" class="sel"><option>DCF + Fundamental Multiples</option><option>Cap Rate + Appraisal KJPP</option><option>YTM &amp; Credit Spread vs SBN 10Y</option><option>EBITDA Multiple + Unit Economics</option><option>On-Chain TVL &amp; Custody Audit</option><option>Auction Comps &amp; Provenance</option></select></div>
+            <div><label class="lbl">Harga Saat Ini (IDR)</label><input id="v-cur" class="inp" type="number" value="100000000" /></div>
+            <div><label class="lbl">Nilai Intrinsik / Base (IDR)</label><input id="v-int" class="inp" type="number" value="125000000" /></div>
+            <div><label class="lbl">Skenario Bear (IDR)</label><input id="v-bear" class="inp" type="number" value="85000000" /></div>
+            <div><label class="lbl">Skenario Bull (IDR)</label><input id="v-bull" class="inp" type="number" value="155000000" /></div>
+            <div><label class="lbl">Gross Yield / IRR (%)</label><input id="v-gy" class="inp" type="number" step="0.1" value="14.5" /></div>
+            <div><label class="lbl">Tarif Pajak PPh (%)</label><input id="v-tax" class="inp" type="number" step="0.5" value="10" /></div>
+            <div><label class="lbl">Hurdle Rate IPS (%)</label><input id="v-hurd" class="inp" type="number" step="0.25" value="11" /></div>
+            <div><label class="lbl">Payback (Tahun)</label><input id="v-pb" class="inp" type="number" step="0.1" value="6.5" /></div>
+          </div>
+          <label class="lbl" style="margin-top:8px">Kesimpulan Analis</label><textarea id="v-conc" class="txt" rows="2" placeholder="Ringkasan margin of safety &amp; kelayakan vs acuan SBN 6,4%…"></textarea>
+          <div id="v-calc-preview" class="alert-box alert-ok" style="margin-top:8px"></div>
+          <button class="btn prim" id="btn-save-val" style="width:100%" ${canEdit ? "" : "disabled"}>💾 Simpan Model Valuasi ke Postgres</button>
+        </div>
+      </div>`;
+    const updPrev = () => {
+      const cur = Number($("v-cur").value || 0), intr = Number($("v-int").value || 0), gy = Number($("v-gy").value || 0), tx = Number($("v-tax").value || 0), hd = Number($("v-hurd").value || 0);
+      const mos = intr > 0 ? (((intr - cur) / intr) * 100).toFixed(2) : "0.00", net = (gy * (1 - tx / 100)).toFixed(2), sp = (Number(net) - hd).toFixed(2);
+      $("v-calc-preview").innerHTML = `<b>Simulasi Real-Time:</b> Margin of Safety: <b>${mos}%</b> · After-Tax Yield: <b>${net}%</b> · Spread vs Hurdle: <b>${Number(sp) >= 0 ? "+" : ""}${sp}%</b>`;
+    };
+    ["v-cur", "v-int", "v-gy", "v-tax", "v-hurd"].forEach((id) => $(id).oninput = updPrev);
+    updPrev();
+    $("btn-save-val").onclick = async () => {
+      try {
+        await apiFetch("/valuate", { method: "POST", body: JSON.stringify({ asset_code: $("v-code").value, method: $("v-method").value, current_price_idr: Number($("v-cur").value), intrinsic_value_idr: Number($("v-int").value), bear_price_idr: Number($("v-bear").value), base_price_idr: Number($("v-int").value), bull_price_idr: Number($("v-bull").value), gross_yield_pct: Number($("v-gy").value), tax_rate_pct: Number($("v-tax").value), hurdle_rate_pct: Number($("v-hurd").value), expected_irr_pct: Number($("v-gy").value), payback_years: Number($("v-pb").value), conclusion: $("v-conc").value }) });
+        toast("Model valuasi tersimpan."); await loadAll();
+      } catch (e) { toast("Gagal: " + e.message); }
+    };
+  }
+  function renderDD() {
+    const deals = S.data.deals || [], ddAll = S.data.dd_items || [];
+    if (!S.selDealId && deals.length) S.selDealId = deals[0].id;
+    const selDeal = deals.find((d) => d.id === S.selDealId) || deals[0], selItems = selDeal ? ddAll.filter((x) => x.deal_id === selDeal.id) : [], canEdit = Boolean(S.data.authenticated);
+    $("panel-dd").innerHTML = `
+      <div class="g2">
+        <div class="card">
+          <div class="card-h"><h2>Deal Pipeline Terhubung 183 Aset (${deals.length} Deal)</h2></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Deal &amp; Aset</th><th>Entitas / Sumber Dana</th><th class="num">Nilai &amp; IRR</th><th>Tahap &amp; Progres 5-Pilar DD</th></tr></thead>
+            <tbody>${deals.map((d) => {
+              const items = ddAll.filter((x) => x.deal_id === d.id), passed = items.filter((x) => ["PASSED", "WAIVED"].includes(x.status)).length, pctDD = items.length ? Math.round((passed / items.length) * 100) : 0;
+              return `<tr style="cursor:pointer;${selDeal && selDeal.id === d.id ? "background:rgba(56,189,248,.13)" : ""}" data-sel-deal="${d.id}">
+                <td><b>${esc(d.deal_code)}</b> · <span class="pill info">${esc(d.asset_code || "UNLINKED")}</span><br>${esc(d.nama_deal)}</td>
+                <td><b>${esc(d.entity_code || "-")}</b><br><small style="color:var(--mut)">${esc(d.funding_source || "-")}</small></td>
+                <td class="num"><b>${rp(d.nilai_estimasi)}</b><br><small style="color:#4ade80">IRR ${d.expected_irr_pct ?? "-"}%</small></td>
+                <td>${statusBadge(d.tahap)}<div style="margin-top:5px"><div class="prog"><i style="width:${pctDD}%"></i></div><small style="color:var(--mut)">${passed}/${items.length} Pilar DD Lulus (${pctDD}%)</small></div></td>
+              </tr>`;
+            }).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Checklist Due Diligence 5 Pilar · ${selDeal ? esc(selDeal.deal_code + " (" + selDeal.asset_code + ")") : ""}</h3></div>
+          ${selItems.map((it) => `
+            <div style="padding:9px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:#0b152a">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div><span class="pill vio">${esc(it.workstream)}</span> <b style="margin-left:4px">${esc(it.item_title)}</b></div>${statusBadge(it.status)}</div>
+              <div style="font-size:11.5px;color:var(--mut);margin:5px 0">${esc(it.evidence_note || "-")} · PIC: ${esc(it.pic_name || "-")}</div>
+              <div class="frow">
+                <select class="sel" style="width:140px" data-dd-st="${it.id}">${["PENDING", "IN_PROGRESS", "PASSED", "WAIVED", "FAILED"].map((s) => `<option value="${s}" ${it.status === s ? "selected" : ""}>${s}</option>`).join("")}</select>
+                <input class="inp" style="flex:1;min-width:160px" data-dd-note="${it.id}" value="${esc(it.evidence_note || "")}" placeholder="Catatan bukti Data Room / KJPP / Legal…" />
+                <button class="btn sm ok" data-dd-save="${it.id}" ${canEdit ? "" : "disabled"}>Simpan</button>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>`;
+    $("panel-dd").querySelectorAll("[data-sel-deal]").forEach((tr) => tr.onclick = () => { S.selDealId = tr.dataset.selDeal; renderDD(); });
+    $("panel-dd").querySelectorAll("[data-dd-save]").forEach((btn) => btn.onclick = async () => {
+      const id = btn.dataset.ddSave;
+      try { await apiFetch("/dd/item", { method: "POST", body: JSON.stringify({ id, status: $("panel-dd").querySelector(`[data-dd-st="${id}"]`).value, evidence_note: $("panel-dd").querySelector(`[data-dd-note="${id}"]`).value }) }); toast("Status DD diperbarui."); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    });
+  }
+  function renderIC() {
+    const memos = S.data.ic_memos || [], votes = S.data.ic_votes || [], assets = (S.data.assets || []).filter((a) => !a.is_blacklisted), canEdit = Boolean(S.data.authenticated);
+    $("panel-ic").innerHTML = `
+      <div class="g2">
+        <div class="card">
+          <div class="card-h"><h2>Dewan Komite Investasi — IC Memo &amp; Voting Kuorum (${memos.length})</h2><span class="pill info">Wajib untuk ≥ Rp 500 jt atau Risk Tier 4–5</span></div>
+          ${memos.map((m) => {
+            const mv = votes.filter((v) => v.memo_id === m.id);
+            return `<div style="border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:10px;background:#0b152a">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div><b>${esc(m.memo_code)}</b> · <span class="pill info">${esc(m.asset_code)}</span> · <b>${esc(m.title)}</b></div><div>${statusBadge(m.decision_status)} <span class="pill">${m.approvals_count}/${m.quorum_required} Kuorum</span></div></div>
+              <div style="font-size:11.5px;color:#cbd5e1;margin-top:6px"><b>Nominal:</b> ${rp(m.proposed_amount_idr)} (${esc(m.action_type)}) · <b>Sumber Dana:</b> ${esc(m.funding_source)}</div>
+              <div style="font-size:11.5px;color:var(--mut);margin-top:4px"><b>Tesis:</b> ${esc(m.thesis)}</div>
+              <div style="font-size:11.5px;color:var(--mut);margin-top:2px"><b>Risiko &amp; Mitigasi:</b> ${esc(m.key_risks)} → ${esc(m.mitigations)}</div>
+              <div style="font-size:11.5px;color:#7dd3fc;margin-top:2px"><b>Rencana Exit:</b> ${esc(m.exit_plan)} ${m.conditions_precedent ? `· <b>CP:</b> ${esc(m.conditions_precedent)}` : ""}</div>
+              <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px"><b>Riwayat Suara (${mv.length}):</b>${mv.map((v) => `<div style="margin-top:3px">• <b>${esc(v.voter_name)}</b> (${esc(v.voter_role)}) → ${statusBadge(v.vote)}: ${esc(v.rationale)}${v.conditions ? ` <small style="color:#fbbf24">[Syarat: ${esc(v.conditions)}]</small>` : ""}</div>`).join("") || "<span style='color:var(--mut)'>Belum ada suara.</span>"}</div>
+              <div class="frow" style="margin-top:8px">
+                <select class="sel" style="width:155px" data-v-role="${m.id}"><option value="CIO_FOUNDER">Komisaris Utama / CEO</option><option value="CFO">CFO</option><option value="HEAD_OF_RISK_LEGAL">Head of Risk/Legal</option><option value="HEAD_OF_DESK">Head of Desk</option><option value="PORTFOLIO_STRATEGIST">Portfolio Strategist</option></select>
+                <select class="sel" style="width:145px" data-v-vote="${m.id}"><option value="APPROVE">APPROVE</option><option value="APPROVE_WITH_CP">APPROVE + CP</option><option value="REJECT">REJECT / VETO</option><option value="ABSTAIN">ABSTAIN</option></select>
+                <input class="inp" style="flex:1;min-width:160px" data-v-rat="${m.id}" placeholder="Alasan / dissenting opinion / syarat CP…" />
+                <button class="btn sm prim" data-v-cast="${m.id}" ${canEdit ? "" : "disabled"}>🗳️ Kirim Suara IC</button>
+              </div>
+            </div>`;
+          }).join("")}
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Ajukan IC Memo 1-Halaman Baru</h3></div>
+          <div class="g2e" style="gap:8px">
+            <div><label class="lbl">Kode Aset</label><select id="ic-code" class="sel">${assets.map((a) => `<option value="${a.code}">${a.code} — ${esc(a.name.slice(0, 34))}</option>`).join("")}</select></div>
+            <div><label class="lbl">Jenis Aksi</label><select id="ic-act" class="sel"><option value="BUY_NEW">BUY_NEW</option><option value="ADD_POSITION">ADD_POSITION</option><option value="TRIM">TRIM</option><option value="FULL_EXIT">FULL_EXIT</option><option value="ROLLOVER">ROLLOVER</option></select></div>
+            <div><label class="lbl">Nominal Usulan (IDR)</label><input id="ic-amt" class="inp" type="number" value="750000000" /></div>
+            <div><label class="lbl">Sumber Pendanaan</label><input id="ic-fund" class="inp" value="Rebalancing Deposito A-03 / Kas Holding" /></div>
+          </div>
+          <label class="lbl" style="margin-top:7px">Judul IC Memo</label><input id="ic-title" class="inp" placeholder="Mis. Tambah Alokasi SBN Ritel / Akuisisi Unit Produktif…" />
+          <label class="lbl" style="margin-top:7px">Tesis Investasi</label><textarea id="ic-thesis" class="txt" rows="2"></textarea>
+          <label class="lbl" style="margin-top:7px">Risiko Utama</label><textarea id="ic-risks" class="txt" rows="2"></textarea>
+          <label class="lbl" style="margin-top:7px">Mitigasi &amp; Pengamanan</label><textarea id="ic-mit" class="txt" rows="2"></textarea>
+          <label class="lbl" style="margin-top:7px">Rencana Exit &amp; Conditions Precedent</label><textarea id="ic-exit" class="txt" rows="2"></textarea>
+          <button class="btn prim" id="btn-create-ic" style="margin-top:9px;width:100%" ${canEdit ? "" : "disabled"}>📄 Terbitkan IC Memo untuk Voting Kuorum</button>
+        </div>
+      </div>`;
+    $("panel-ic").querySelectorAll("[data-v-cast]").forEach((btn) => btn.onclick = async () => {
+      const id = btn.dataset.vCast;
+      try {
+        const out = await apiFetch("/ic/vote", { method: "POST", body: JSON.stringify({ memo_id: id, voter_role: $("panel-ic").querySelector(`[data-v-role="${id}"]`).value, vote: $("panel-ic").querySelector(`[data-v-vote="${id}"]`).value, rationale: $("panel-ic").querySelector(`[data-v-rat="${id}"]`).value || "Disetujui sesuai kebijakan IPS GIO910." }) });
+        toast(`Suara IC tercatat! Status Memo: ${out.decision_status} (${out.approvals} setuju)`); await loadAll();
+      } catch (e) { toast("Gagal: " + e.message); }
+    });
+    $("btn-create-ic").onclick = async () => {
+      try { await apiFetch("/ic/memo", { method: "POST", body: JSON.stringify({ asset_code: $("ic-code").value, action_type: $("ic-act").value, proposed_amount_idr: Number($("ic-amt").value), funding_source: $("ic-fund").value, title: $("ic-title").value, thesis: $("ic-thesis").value, key_risks: $("ic-risks").value, mitigations: $("ic-mit").value, exit_plan: $("ic-exit").value }) }); toast("IC Memo baru diterbitkan."); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    };
+  }
+  function renderTrade() {
+    const assets = S.data.assets || [], recon = S.data.nav_gl_reconciliation || [], txs = S.data.transactions || [], approvedMemos = (S.data.ic_memos || []).filter((m) => ["APPROVED", "APPROVED_WITH_CP"].includes(m.decision_status)), canEdit = Boolean(S.data.authenticated);
+    $("panel-trade").innerHTML = `
+      <div class="g2">
+        <div class="card">
+          <div class="card-h"><h2>Konsol Eksekusi Trade (IPS Guardrail + Mandatory Auto-GL)</h2><span class="pill ok">Auto-Jurnal COA 1401–1407 Wajib</span></div>
+          <div class="g2e" style="gap:8px">
+            <div><label class="lbl">Pilih Aset (termasuk uji Blacklist N-07..09)</label><select id="tr-code" class="sel">${assets.map((a) => `<option value="${a.code}">${a.code} — ${esc(a.name.slice(0, 34))} ${a.is_blacklisted ? "[🚫 BLACKLIST]" : "[T" + a.risk_tier + "]"}</option>`).join("")}</select></div>
+            <div><label class="lbl">Jenis Transaksi</label><select id="tr-type" class="sel"><option>Beli / Tambah Posisi</option><option>Jual / Realisasi</option><option>Dividen / Kupon Masuk</option></select></div>
+            <div><label class="lbl">Unit</label><input id="tr-units" class="inp" type="number" step="any" value="1" /></div>
+            <div><label class="lbl">Harga per Unit (IDR)</label><input id="tr-price" class="inp" type="number" value="100000000" /></div>
+            <div><label class="lbl">IC Memo Disetujui (jika melewati IC Gate)</label><select id="tr-memo" class="sel"><option value="">— Tanpa IC Memo (otomatis Pending IC jika ≥ Rp 500 jt / Tier 4–5) —</option>${approvedMemos.map((m) => `<option value="${m.id}">${esc(m.memo_code)} · ${esc(m.asset_code)} (${rp(m.proposed_amount_idr)})</option>`).join("")}</select></div>
+            <div><label class="lbl">Counterparty / Kustodian</label><input id="tr-cp" class="inp" value="KSEI / Bank Kustodian Terdaftar" /></div>
+          </div>
+          <label class="lbl" style="margin-top:7px">Catatan Eksekusi</label><input id="tr-note" class="inp" placeholder="Referensi broker / giro / instruksi settlement…" />
+          <div id="tr-guard-preview" class="alert-box alert-ok" style="margin-top:9px"></div>
+          <button class="btn prim" id="btn-exec-trade" style="width:100%" ${canEdit ? "" : "disabled"}>⚡ Eksekusi Transaksi &amp; Posting Jurnal GL Otomatis</button>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>Rekonsiliasi PSAK 71: Portofolio NAV ↔ Buku Besar COA 1401–1407</h2></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Entitas PT</th><th class="num">Basis Biaya</th><th class="num">NAV Portofolio</th><th class="num">Eliminasi IC</th><th class="num">Saldo GL 14xx</th><th class="num">Selisih</th></tr></thead>
+            <tbody>${recon.map((r) => `
+              <tr>
+                <td><b>${esc(r.entity_code)}</b><br><small style="color:var(--mut)">${esc(r.entity_name)}</small></td>
+                <td class="num">${rp(r.portfolio_cost_idr)}</td>
+                <td class="num"><b>${rp(r.portfolio_nav_idr)}</b></td>
+                <td class="num">${Number(r.intercompany_elimination_idr) > 0 ? `<span class="pill warn">-${rp(r.intercompany_elimination_idr)}</span>` : "Rp 0"}</td>
+                <td class="num"><b>${rp(r.gl_coa_14xx_idr)}</b></td>
+                <td class="num">${statusBadge(r.status)}<br><small>${rp(r.variance_idr)}</small></td>
+              </tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h3>Riwayat Transaksi Holding &amp; Tautan Jurnal GL (${txs.length})</h3></div>
+        <div class="tbl-wrap" style="max-height:260px"><table>
+          <thead><tr><th>Kode Tx</th><th>Aset &amp; Entitas</th><th>Jenis</th><th class="num">Total IDR</th><th>IC Gate</th><th>Journal ID</th><th>Status</th></tr></thead>
+          <tbody>${txs.map((t) => `
+            <tr>
+              <td><b>${esc(t.tx_code)}</b></td>
+              <td>${esc(t.asset_code)} · ${esc(t.asset_name)}<br><small style="color:var(--mut)">${esc(t.entity_code || t.entity_name)} · ${esc(t.counterparty || "-")}</small></td>
+              <td>${esc(t.tx_type)}</td>
+              <td class="num"><b>${rp(t.total_idr)}</b></td>
+              <td>${t.ic_gate_required ? '<span class="pill warn">IC GATE</span>' : '<span class="pill">Langsung</span>'}</td>
+              <td>${t.journal_id ? `<span class="pill ok">GL #${t.journal_id}</span>` : `<span class="pill err">Belum</span>`}</td>
+              <td>${statusBadge(t.status)}</td>
+            </tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    const updGuard = () => {
+      const code = $("tr-code").value, a = assets.find((x) => x.code === code), tot = Number($("tr-units").value || 0) * Number($("tr-price").value || 0), box = $("tr-guard-preview");
+      if (!a) return;
+      if (a.is_blacklisted) { box.className = "alert-box alert-err"; box.innerHTML = `<b>🚫 DIBLOKIR KERAS OLEH IPS &amp; TRIGGER POSTGRES:</b> ${esc(a.blacklist_reason)}`; }
+      else if (tot >= 500000000 || Number(a.risk_tier) >= 4 || a.ic_required_always) { box.className = "alert-box alert-warn"; box.innerHTML = `<b>⚖️ IC GATE AKTIF (${rp(tot)} · Risk Tier ${a.risk_tier}):</b> Memerlukan IC Memo <b>APPROVED</b>. Jika belum dipilih, transaksi masuk antrean <i>Pending IC</i> &amp; otomatis menerbitkan IC Memo. Jurnal target: <b>Dr COA ${esc(a.coa_code)} / Cr 1101</b> (${esc(a.entity_code)}).`; }
+      else { box.className = "alert-box alert-ok"; box.innerHTML = `<b>✓ LOLOS PRE-TRADE IPS (${rp(tot)}):</b> Siap eksekusi &amp; auto-posting jurnal seimbang <b>Dr COA ${esc(a.coa_code)} / Cr 1101</b> pada <b>${esc(a.entity_code)}</b>.`; }
+    };
+    ["tr-code", "tr-units", "tr-price"].forEach((id) => $(id).oninput = updGuard);
+    updGuard();
+    $("btn-exec-trade").onclick = async () => {
+      try { const out = await apiFetch("/trade/execute", { method: "POST", body: JSON.stringify({ asset_code: $("tr-code").value, tx_type: $("tr-type").value, units: Number($("tr-units").value), price_idr: Number($("tr-price").value), ic_memo_id: $("tr-memo").value || null, counterparty: $("tr-cp").value, notes: $("tr-note").value }) }); toast(out.message || `Transaksi ${out.tx_code} ${out.status} (GL #${out.journal_id || "-"})`); await loadAll(); }
+      catch (e) { toast("DIBLOKIR: " + e.message); }
+    };
+  }
+  function renderRisk() {
+    const breaches = S.data.risk_breaches || [], pos = S.data.positions || [], runs = S.data.agent_runs || [], latestRunByAgent = {};
+    runs.forEach((r) => { if (!latestRunByAgent[r.agent_id]) latestRunByAgent[r.agent_id] = r; });
+    const keyAgents = ["AG-02", "AG-03", "AG-04", "AG-05", "AG-10", "AG-12", "AG-13", "AG-14"], canEdit = Boolean(S.data.authenticated);
+    $("panel-risk").innerHTML = `
+      <div class="g2e">
+        <div class="card">
+          <div class="card-h"><h2>Guardrails Batas Risiko IPS (Editable oleh Komisaris Utama / CEO)</h2></div>
+          <div class="tbl-wrap" style="max-height:360px"><table>
+            <thead><tr><th>Kebijakan IPS</th><th class="num">Aktual</th><th class="num">Batas</th><th>Status</th><th>Ubah</th></tr></thead>
+            <tbody>${breaches.map((b) => `
+              <tr>
+                <td><b>${esc(b.title)}</b><br><small style="color:var(--mut)">${esc(b.policy_key)} · ${esc(b.enforcement)}</small></td>
+                <td class="num"><b>${b.unit === "IDR" ? rp(b.actual_value) : b.actual_value + " " + b.unit}</b></td>
+                <td class="num"><input class="inp" style="width:92px;text-align:right" type="number" step="0.5" data-pol-val="${esc(b.policy_key)}" value="${b.limit_value}" /></td>
+                <td>${statusBadge(b.compliance_status)}</td>
+                <td><button class="btn sm ok" data-pol-save="${esc(b.policy_key)}" ${canEdit ? "" : "disabled"}>Simpan</button></td>
+              </tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>8 Agent AI Investasi Nyata (Domain-Specific SQL)</h2><button class="btn prim sm" id="btn-run-8-agents" ${canEdit ? "" : "disabled"}>⚡ Jalankan 8 Agent Inti</button></div>
+          <div class="tbl-wrap" style="max-height:360px"><table>
+            <thead><tr><th>Agent</th><th>Temuan &amp; analisa tercatat</th><th>Status</th></tr></thead>
+            <tbody>${keyAgents.map((id) => { const r = latestRunByAgent[id]; return `<tr><td><b>${id}</b></td><td>${r ? `${esc(r.summary)}<br><small style="color:var(--mut)">${esc(r.executed_by)} · ${r.duration_ms}ms</small>` : "<span style='color:var(--mut)'>Belum dijalankan</span>"}</td><td>${r ? statusBadge(r.findings_count > 0 ? `${r.findings_count} Temuan` : "BERSIH") : "-"}</td></tr>`; }).join("")}</tbody>
+          </table></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Leaderboard Kinerja Posisi: MOIC, DPI, Cash Yield, Target Exit &amp; Quarterly Review (${pos.length})</h2></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Posisi &amp; Aset</th><th class="num">Basis Biaya</th><th class="num">Nilai Pasar (%)</th><th class="num">Cash Yield</th><th class="num">Total Return / MOIC</th><th class="num">Target Exit / Stop-Loss</th><th>Review</th></tr></thead>
+          <tbody>${pos.map((p) => `
+            <tr>
+              <td><b>${esc(p.position_code)}</b> · ${esc(p.asset_code)} ${p.is_intercompany ? '<span class="pill warn">IC Eliminasi</span>' : ""}<br><small style="color:var(--mut)">${esc(p.asset_name)} · ${esc(p.entity_code)}</small></td>
+              <td class="num">${rp(p.cost_basis_idr)}</td>
+              <td class="num"><b>${rp(p.market_value_idr)}</b><br><small style="color:${p.weight_breach ? "#f87171" : "#38bdf8"}">${pct(p.nav_weight_pct, 2)} (Cap ${pct(p.max_weight_pct, 0)})</small></td>
+              <td class="num" style="color:#4ade80"><b>${rp(p.cumulative_cash_yield_idr)}</b><br><small>DPI ${p.dpi}x</small></td>
+              <td class="num"><b style="color:#38bdf8">${p.tvpi_moic}x MOIC</b><br><small style="color:${Number(p.total_return_pct) >= 0 ? "#4ade80" : "#f87171"}">${Number(p.total_return_pct) >= 0 ? "+" : ""}${pct(p.total_return_pct, 2)}</small></td>
+              <td class="num"><small style="color:#4ade80">TP: ${rp(p.target_exit_price_idr)}</small><br><small style="color:#fca5a5">SL: ${rp(p.stop_loss_price_idr)}</small></td>
+              <td>${statusBadge(p.latest_review_decision)}<br><small style="color:var(--mut)">Next: ${esc(p.next_review_date || "-")}</small></td>
+            </tr>`).join("")}</tbody>
+        </table></div>
+      </div>
+      <div class="g2e">
+        <div class="card">
+          <h3 style="margin:0 0 8px">Catat Arus Kas Posisi (Kupon / Dividen / Sewa + Auto-GL)</h3>
+          <div class="g2e" style="gap:8px">
+            <div><label class="lbl">Posisi</label><select id="cf-pos" class="sel">${pos.map((p) => `<option value="${p.position_id}">${p.position_code} (${p.asset_code})</option>`).join("")}</select></div>
+            <div><label class="lbl">Jenis Arus Kas</label><select id="cf-type" class="sel"><option value="COUPON">COUPON</option><option value="DIVIDEND">DIVIDEND</option><option value="RENT_NET">RENT_NET</option><option value="HARVEST_NET">HARVEST_NET</option><option value="PARTIAL_EXIT">PARTIAL_EXIT</option></select></div>
+            <div><label class="lbl">Bruto (IDR)</label><input id="cf-gross" class="inp" type="number" value="25000000" /></div>
+            <div><label class="lbl">Pajak PPh Dipotong (IDR)</label><input id="cf-tax" class="inp" type="number" value="2500000" /></div>
+          </div>
+          <button class="btn ok" id="btn-save-cf" style="margin-top:8px;width:100%" ${canEdit ? "" : "disabled"}>💰 Catat Cashflow &amp; Auto-Jurnal GL 4201</button>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px">Quarterly Review &amp; Rencana Exit (Hold / Add / Trim / Exit)</h3>
+          <div class="g2e" style="gap:8px">
+            <div><label class="lbl">Posisi</label><select id="rv-pos" class="sel">${pos.map((p) => `<option value="${p.position_id}">${p.position_code} (${p.asset_code})</option>`).join("")}</select></div>
+            <div><label class="lbl">Keputusan Review</label><select id="rv-dec" class="sel"><option value="HOLD">HOLD</option><option value="ADD">ADD</option><option value="TRIM">TRIM</option><option value="EXIT">EXIT</option><option value="IMPAIRMENT_WATCH">IMPAIRMENT_WATCH</option></select></div>
+            <div><label class="lbl">Periode</label><input id="rv-per" class="inp" value="2026-Q4" /></div>
+            <div><label class="lbl">Review Berikutnya</label><input id="rv-next" class="inp" type="date" value="2027-03-31" /></div>
+          </div>
+          <label class="lbl" style="margin-top:6px">Rencana Aksi / Alasan</label><input id="rv-plan" class="inp" placeholder="Evaluasi tesis, rebalancing, atau exit trigger…" />
+          <button class="btn prim" id="btn-save-rv" style="margin-top:8px;width:100%" ${canEdit ? "" : "disabled"}>📋 Simpan Quarterly Asset Review</button>
+        </div>
+      </div>`;
+    $("panel-risk").querySelectorAll("[data-pol-save]").forEach((btn) => btn.onclick = async () => {
+      const k = btn.dataset.polSave;
+      try { await apiFetch("/ips/policy", { method: "POST", body: JSON.stringify({ policy_key: k, limit_value: Number($("panel-risk").querySelector(`[data-pol-val="${k}"]`).value) }) }); toast(`Kebijakan IPS ${k} diperbarui.`); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    });
+    $("btn-run-8-agents").onclick = async () => {
+      try { toast("Menjalankan 8 Agent AI domain investasi…"); await apiFetch("/agents/run", { method: "POST", body: JSON.stringify({ agent_ids: keyAgents }) }); toast("8 Agent AI investasi selesai menganalisa data live!"); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    };
+    $("btn-save-cf").onclick = async () => {
+      try { const out = await apiFetch("/cashflow/record", { method: "POST", body: JSON.stringify({ position_id: $("cf-pos").value, cf_type: $("cf-type").value, gross_amount_idr: Number($("cf-gross").value), tax_withheld_idr: Number($("cf-tax").value) }) }); toast(`Cashflow dicatat & auto-jurnal GL #${out.journal_id}!`); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    };
+    $("btn-save-rv").onclick = async () => {
+      try { await apiFetch("/review/record", { method: "POST", body: JSON.stringify({ position_id: $("rv-pos").value, decision: $("rv-dec").value, review_period: $("rv-per").value, next_review_date: $("rv-next").value, action_plan: $("rv-plan").value || "Sesuai mandat IPS GIO910." }) }); toast("Quarterly Asset Review tersimpan."); await loadAll(); }
+      catch (e) { toast("Gagal: " + e.message); }
+    };
+  }
+  function renderAll() { renderTop(); renderCatalog(); renderValuation(); renderDD(); renderIC(); renderTrade(); renderRisk(); }
+  function switchTab(t) { S.tab = t; $("main-tabs").querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === t)); ["catalog", "valuation", "dd", "ic", "trade", "risk"].forEach((p) => $("panel-" + p).classList.toggle("hidden", p !== t)); }
+  async function loadAll() { try { S.data = await apiFetch("/workspace"); renderAll(); } catch (e) { toast("Gagal memuat Investment OS: " + e.message); } }
+  $("main-tabs").querySelectorAll(".tab").forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
+  $("btn-reload").onclick = loadAll;
+  $("btn-refresh-feeds").onclick = async () => {
+    try { toast("Menyegarkan live market feeds (FX, Crypto, Gold, IHSG, S&P500)…"); const out = await apiFetch("/feeds/refresh", { method: "POST" }); toast(`Feed diperbarui: ${out.feeds_updated} simbol · ${out.positions_repriced} posisi MTM + Auto-GL OCI!`); await loadAll(); }
+    catch (e) { toast("Perlu login untuk refresh feed: " + e.message); }
+  };
+  $("dossier-modal").onclick = (e) => { if (e.target === $("dossier-modal")) $("dossier-modal").classList.remove("open"); };
+  const openInvAuth = () => { $("inv-auth-err").textContent = ""; $("inv-auth-modal").classList.add("open"); };
+  const closeInvAuth = () => $("inv-auth-modal").classList.remove("open");
+  $("btn-inv-login").addEventListener("click", openInvAuth);
+  $("btn-inv-banner-login").addEventListener("click", openInvAuth);
+  $("actor-pill").addEventListener("click", () => { if (!S.data || !S.data.authenticated) openInvAuth(); });
+  $("inv-auth-close").addEventListener("click", closeInvAuth);
+  $("inv-auth-modal").addEventListener("click", (ev) => { if (ev.target === $("inv-auth-modal")) closeInvAuth(); });
+  $("inv-tab-pwd").addEventListener("click", () => { $("inv-pwd-form").classList.remove("hidden"); $("inv-otp-form").classList.add("hidden"); $("inv-tab-pwd").className = "btn prim sm"; $("inv-tab-otp").className = "btn sm"; $("inv-auth-err").textContent = ""; });
+  $("inv-tab-otp").addEventListener("click", () => { $("inv-otp-form").classList.remove("hidden"); $("inv-pwd-form").classList.add("hidden"); $("inv-tab-otp").className = "btn prim sm"; $("inv-tab-pwd").className = "btn sm"; if ($("inv-id").value && !$("inv-otp-id").value) $("inv-otp-id").value = $("inv-id").value; $("inv-auth-err").textContent = ""; });
+  $("btn-inv-logout").addEventListener("click", () => {
+    const t = getToken();
+    if (t) fetch(AUTH_API + "/logout", { method: "POST", headers: { "X-Session-Token": t } }).catch(() => {});
+    clearInvSession();
+    toast("Keluar dari sesi Investment OS.");
+    loadAll();
+  });
+  $("inv-pwd-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("inv-auth-err").textContent = "";
+    const btn = $("inv-pwd-btn"); btn.disabled = true; btn.textContent = "Memverifikasi...";
+    try {
+      const r = await fetch(AUTH_API + "/login-password", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ identifier: $("inv-id").value.trim(), password: $("inv-pwd").value }) });
+      const d = await r.json();
+      if (!r.ok || !d.token) throw new Error(d.error || "Login gagal");
+      persistInvSession(d.token, d.user || null);
+      closeInvAuth();
+      toast("Login SSO berhasil! Mode Edit Investment OS aktif.");
+      loadAll();
+    } catch (e) { $("inv-auth-err").textContent = e.message; }
+    finally { btn.disabled = false; btn.textContent = "Masuk Sekarang"; }
+  });
+  $("inv-send-otp").addEventListener("click", async () => {
+    $("inv-auth-err").textContent = "";
+    const id = $("inv-otp-id").value.trim() || $("inv-id").value.trim();
+    if (!id) { $("inv-auth-err").textContent = "Masukkan Email atau ID akun (mis. slametsugiono.studio@gmail.com / OWN1)."; return; }
+    const btn = $("inv-send-otp"); btn.disabled = true; btn.textContent = "Mengirim OTP...";
+    try {
+      const r = await fetch(AUTH_API + "/send-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ identifier: id }) });
+      const d = await r.json();
+      if (!r.ok || !d.ok) throw new Error(d.error || "Gagal kirim OTP");
+      const box = $("inv-otp-box"); box.classList.remove("hidden");
+      if (d.previewOtp) { box.innerHTML = `✅ Kode OTP: <strong style="font-size:14px;letter-spacing:2px;color:#fff">${d.previewOtp}</strong> (otomatis terisi)`; $("inv-otp-code").value = d.previewOtp; }
+      else box.textContent = "✅ " + d.message;
+    } catch (e) { $("inv-auth-err").textContent = e.message; }
+    finally { btn.disabled = false; btn.textContent = "📩 Kirim Kode OTP 6 Digit"; }
+  });
+  $("inv-otp-form").addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    $("inv-auth-err").textContent = "";
+    const btn = $("inv-otp-btn"); btn.disabled = true; btn.textContent = "Memverifikasi...";
+    try {
+      const r = await fetch(AUTH_API + "/verify-otp", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ identifier: $("inv-otp-id").value.trim(), code: $("inv-otp-code").value.trim() }) });
+      const d = await r.json();
+      if (!r.ok || !d.token) throw new Error(d.error || "Verifikasi OTP gagal");
+      persistInvSession(d.token, d.user || null);
+      closeInvAuth();
+      toast("Login OTP berhasil! Mode Edit Investment OS aktif.");
+      loadAll();
+    } catch (e) { $("inv-auth-err").textContent = e.message; }
+    finally { btn.disabled = false; btn.textContent = "✅ Verifikasi OTP & Masuk"; }
+  });
+  loadAll();
+})();
+</script>
+<section id="gioDaoEcosystemDock" style="max-width:1280px;margin:28px auto 36px;padding:22px;border-radius:16px;background:linear-gradient(135deg,#0f172a 0%,#172033 100%);border:1px solid rgba(212,175,55,.35);color:#e2e8f0;font-family:system-ui,-apple-system,sans-serif">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+    <div>
+      <span style="display:inline-block;padding:3px 10px;border-radius:999px;background:rgba(212,175,55,.15);color:#facc15;font-size:11px;font-weight:700;letter-spacing:.4px">HYBRID DAO + FULL DAO · ENT-HOLD &amp; 6 ANAK USAHA (PSAK 65 · 60%/40%)</span>
+      <h2 style="margin:6px 0 4px;font-size:20px;color:#fff">Tata Kelola Investasi &amp; Kas Holding (Hybrid + Full DAO)</h2>
+      <p style="margin:0;font-size:13px;color:#94a3b8">Usulkan &amp; ratifikasi alokasi portofolio, Capex anak usaha, dan pencairan kas Timelock secara transparan dengan kendali mayoritas 60% Holding.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <a href="/dao/hybrid/dao-hybrid-widget.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-size:13px;font-weight:600">🗳️ Buka Hybrid DAO (Gratis)</a>
+      <a href="/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:9px 14px;border-radius:10px;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;text-decoration:none;font-size:13px;font-weight:600">⛓️ Buka Full DAO On-Chain</a>
+    </div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:11.5px">
+    <a href="/dao/full/dao-full-console.html?entity=ENT-HOLD" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#facc15;text-decoration:none;border:1px solid #334155">ENT-HOLD · Induk</a>
+    <a href="/dao/full/dao-full-console.html?entity=ENT-GERAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-GERAI · Ritel/F&amp;B</a>
+    <a href="/dao/full/dao-full-console.html?entity=ENT-PROP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-PROP · Properti</a>
+    <a href="/dao/full/dao-full-console.html?entity=ENT-DIGIP" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-DIGIP · Digital/IP</a>
+    <a href="/dao/full/dao-full-console.html?entity=ENT-AGRI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-AGRI · Agri/ESG</a>
+    <a href="/dao/full/dao-full-console.html?entity=ENT-KOLEK" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#cbd5e1;text-decoration:none;border:1px solid #334155">ENT-KOLEK · Kustodian</a>
+    <a href="/dao/hybrid/dao-hybrid-widget.html?entity=ENT-SSKAI" style="padding:4px 10px;border-radius:999px;background:#1e293b;color:#86efac;text-decoration:none;border:1px solid #334155">ENT-SSKAI · Hybrid Only 🔒</a>
+  </div>
+  <div id="gioDaoDockFeed" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;font-size:12.5px">
+    <div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.7);border:1px solid #1e293b;color:#94a3b8">Memuat status live Hybrid &amp; Full DAO…</div>
+  </div>
+</section>
+<script>
+(function(){
+  const box = document.getElementById("gioDaoDockFeed");
+  if (!box) return;
+  const tok = localStorage.getItem("gio910_session_token") || localStorage.getItem("kai_session_token") || localStorage.getItem("rcos_token") || localStorage.getItem("gio_token") || "";
+  const hdr = tok ? { "x-gio-session": tok, "Authorization": "Bearer " + tok } : {};
+  const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+  fetch("/api/dao/proposals", { headers: hdr }).then(async (r) => {
+    if (r.status === 401) {
+      box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#cbd5e1">🔐 Login Biometrik e-KYC terlebih dahulu untuk melihat daftar proposal DAO live &amp; memberikan suara.</div>';
+      return;
+    }
+    const d = await r.json();
+    const list = (d.proposals || []).slice(0, 4);
+    const liveAddr = Number((d.web3Activation && d.web3Activation.addresses_live) || 0);
+    if (!list.length) {
+      box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155">Belum ada proposal aktif. Klik tombol Hybrid DAO atau Full DAO di atas untuk menerbitkan proposal pertama.</div>';
+      return;
+    }
+    box.innerHTML = list.map((p) => `<div style="padding:12px;border-radius:10px;background:rgba(15,23,42,.85);border:1px solid #334155">
+      <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;margin-bottom:4px">
+        <span style="padding:2px 7px;border-radius:999px;background:#1e3a5f;color:#93c5fd;font-size:10.5px;font-weight:700">${esc(p.entity_code || "ENT-HOLD")}</span>
+        <span style="font-size:10.5px;color:${p.mode === "onchain" ? "#d8b4fe" : "#6ee7b7"}">${esc((p.mode || "hybrid").toUpperCase())} · ${esc(p.state || "active")}</span>
+      </div>
+      <div style="font-weight:600;color:#f8fafc;margin-bottom:4px">${esc(p.proposal_code)} · ${esc(p.title)}</div>
+      <div style="font-size:11.5px;color:#94a3b8">Setuju: <b style="color:#6ee7b7">${Number(p.votes_for || 0)}</b> · Tolak: <b>${Number(p.votes_against || 0)}</b> · Kuorum: ${Number(p.quorum || 100)} · On-Chain: ${liveAddr > 0 ? "LIVE" : "Testnet Ready"}</div>
+    </div>`).join("");
+  }).catch(() => {
+    box.innerHTML = '<div style="padding:12px;border-radius:10px;background:rgba(30,41,59,.7);border:1px solid #334155;color:#94a3b8">Akses Konsol Hybrid &amp; Full DAO langsung melalui tombol di atas.</div>';
+  });
+})();
+</script>
+<script src="/aset/assets/kai-config.js?v=20261217fix1"></script>
+<script src="/aset/assets/kai-security-v46.js?v=group49"></script>
+<script src="/aset/assets/kai-kyc-v47.js?v=20261130v846"></script>
+<script src="/aset/assets/kai-enterprise-v49.js?v=20261130v846"></script>
+
+<span hidden data-version="group38"></span><script>(function summary(){
+const $=id=>document.getElementById(id),write=(id,s)=>{if($(id))$(id).textContent=s},time=x=>x&&Number.isFinite(Date.parse(x))?new Date(x).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',dateStyle:'medium',timeStyle:'short'})+' WIB':'tidak tersedia';let serial=0;
+let last49='—';function render49(){for(const x of document.querySelectorAll('[data-rls38]'))if(x.textContent!==last49)x.textContent=last49}new MutationObserver(ms=>{if(ms.some(m=>Array.from(m.addedNodes).some(x=>x.nodeType===1&&(x.matches('[data-rls38]')||x.querySelector('[data-rls38]')))))render49()}).observe(document.documentElement,{childList:true,subtree:true});window.refresh38=async()=>{const ticket=++serial;write('live-pill','Memeriksa sumber…');try{let r=await fetch('https://bhgaryezfehvfrhzlgaa.supabase.co/functions/v1/gio-summary38',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();let d=await r.json();if(ticket!==serial)return;if(!d.checked||![d.coa,d.tables,d.forced,d.entities,d.done,d.roadmap,d.agents,d.classes].every(Number.isInteger)||!d.tables)throw Error();
+write('live-pill','Dibaca '+time(d.checked));if(d.roster&&d.roster!=='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38','Register struktur berubah. Verifikasi ulang bagan sebelum menggunakannya.');write('sec-matrix','FORCE RLS · '+d.forced+' / '+d.tables+' tabel skema public. Ini bukan audit kebijakan akses.');write('gh-status','Sumber: katalog PostgreSQL dan register grup. Waktu server: '+time(d.checked));let t=d.model;
+let desc=t&&d.hold!=null&&d.public!=null?`Skenario induk: keluarga ${+d.hold}%, publik ${+d.public}%. Anak usaha: induk ${+t[0]}%, keluarga langsung ${+t[1]}%, publik ${+t[2]}%. Porsi ekonomi keluarga ${+t[3]}%.`:'Model kepemilikan berbeda per entitas. Periksa register resmi.';if(!d.roster||d.roster==='5f6682c469f4ace733203e0181b0bc243b53235787f0e2fc54372a1e97b92ffc')write('model38',desc+' Bukan konfirmasi status Tbk, IPO atau kendali hukum.');
+if($('score-kpis'))$('score-kpis').innerHTML=[['Entitas',d.entities,'Aktif dalam register'],['Akun buku besar',d.coa,'Bagan akun grup'],['Peta jalan',d.done+' / '+d.roadmap,'Milestone selesai'],['Agen AI',d.agents,'Definisi aktif, bukan jumlah eksekusi']].map(([n,v,t])=>`<div class="card"><small>${n}</small><div class="kpi">${v}</div><small>${t}</small></div>`).join('');
+let age=(x,h)=>{let a=Date.parse(d.checked)-Date.parse(x);return !Number.isFinite(a)||a<0||a>h*3600000?'Perlu verifikasi':'Dalam batas waktu'};(function sync42(d){for(const o of document.querySelectorAll('option[data-unit42]')){const n=d.units?.[o.value];if(typeof n==='string'&&n.startsWith('PT '))o.textContent=o.value+' · '+n+o.dataset.unit42}})(d);write('fresh38',Number.isInteger(d.stale24)&&Number.isInteger(d.completed48)?'Harga pasar: '+d.stale24+' dari '+d.feeds+' sumber perlu diperiksa (24 jam). Pembaruan terbaru: '+time(d.market)+'. Agen dengan pekerjaan selesai dalam 48 jam: '+d.completed48+' dari '+d.agents+' (pemeriksaan SQL tidak dihitung). Terakhir selesai: '+time(d.lastAgent)+'.':'Cakupan harga dan pekerjaan agen belum tersedia.');if($('fresh38')&&Number.isInteger(d.runtime)&&Number.isInteger(d.integrations))$('fresh38').textContent+=' Konektor dengan bukti runtime: '+d.runtime+' dari '+d.integrations+'.';last49=d.forced+'/'+d.tables;render49();}
+catch{if(ticket!==serial)return;for(const id of ['live-pill','score-kpis','fresh38','sec-matrix','gh-status','model38'])write(id,'Sumber belum tersedia. Jangan gunakan angka lama.');last49='—';render49()}};window.refresh38();setInterval(()=>{if(!document.hidden)window.refresh38()},300000)})()</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"68cd89330f2d4eaba04b4a75a0bafe1e","r":1,"spa":2}' crossorigin="anonymous"></script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>
+<!-- align39 -->

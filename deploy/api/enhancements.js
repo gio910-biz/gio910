@@ -10,7 +10,7 @@ const SUPABASE_URL = (
 const SUPABASE_ANON =
   process.env.KAI_SUPABASE_ANON_KEY ||
   "sb_publishable_tcATbDiXr-ZwsrxXRpd4tw_jZC9omdj";
-const LOCAL_ENHANCEMENTS_PATH = path.join(__dirname, "..", "assets", "kai-enhancements.js");
+const LOCAL_ENHANCEMENTS_PATH = path.join(__dirname, "..", "assets", "/berkas/kai-enhancements.js");
 
 module.exports = async function handler(req, res) {
   applyZeroTrustCors(req, res, "GET, OPTIONS");
@@ -114,11 +114,11 @@ module.exports = async function handler(req, res) {
       if (a === "schema") window.open("/api/connectors?sub=stack-file&name=schema.sql", "_blank");
       if (a === "edge") window.open("/api/connectors?sub=stack-file&name=gio910-api.ts", "_blank");
       if (a === "vercel") window.open("/api/connectors?sub=stack-file&name=vercel.toml", "_blank");
-      if (a === "copyhub") window.open("/copy-hub.html", "_blank");
+      if (a === "copyhub") window.open("/halaman/copy-hub/copy-hub.html", "_blank");
       if (a === "conn") {
         wrap.classList.remove("is-open");
         if (window.__KAI_OPEN_CONNECTORS_HUB__) window.__KAI_OPEN_CONNECTORS_HUB__("connectors");
-        else window.open("/ekosistem.html#gio-connectors-mount", "_blank");
+        else window.open("/halaman/ekosistem/ekosistem.html#gio-connectors-mount", "_blank");
       }
     });
   }
@@ -269,19 +269,19 @@ module.exports = async function handler(req, res) {
       if (!window.__KAI_LIVE_FINANCE_MOUNTED__ && !document.getElementById("kai-live-finance-script")) {
         const s = document.createElement("script");
         s.id = "kai-live-finance-script";
-        s.src = "/assets/kai-live-finance.js?v=20261128v46";
+        s.src = "/aset/assets/kai-live-finance.js?v=20261128v46";
         document.body.appendChild(s);
       }
       if (!window.__KAI_CONNECTORS_HUB_MOUNTED__ && !document.getElementById("kai-connectors-hub-script")) {
         const c = document.createElement("script");
         c.id = "kai-connectors-hub-script";
-        c.src = "/assets/kai-connectors-hub.js?v=20261128v46";
+        c.src = "/aset/assets/kai-connectors-hub.js?v=20261128v46";
         document.body.appendChild(c);
       }
       if (!window.__KAI_KYC__ && !document.getElementById("kai-kyc-v47-script")) {
         const k = document.createElement("script");
         k.id = "kai-kyc-v47-script";
-        k.src = "/assets/kai-kyc-v47.js?v=20261128v47";
+        k.src = "/aset/assets/kai-kyc-v47.js?v=20261128v47";
         document.body.appendChild(k);
       }
     }

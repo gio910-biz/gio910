@@ -119,7 +119,7 @@ function buildStackFiles(baseUrl) {
     'source = "/api/health"',
     'destination = "/api/connectors?sub=health"',
     "[[rewrites]]",
-    'source = "/copy-hub.html"',
+    'source = "/halaman/copy-hub/copy-hub.html"',
     'destination = "/api/copy-hub"',
   ].join("\n");
 

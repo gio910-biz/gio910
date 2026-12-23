@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Mode Edit · GIO910</title>
+<style>
+:root{--bg:#071424;--panel:#0d1e33;--line:#22374f;--tx:#ecf4ff;--dim:#9fb4d0;--cy:#72ebc7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 system-ui,sans-serif;min-height:100vh}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+h1 b{color:var(--cy)}
+main{max-width:1180px;margin:0 auto;padding:20px 4% 70px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:12.5px;color:var(--dim);margin:10px 0 4px}
+input,select,textarea,button{font:inherit}
+input,select,textarea{width:100%;background:#091728;border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:9px 11px}
+textarea{min-height:130px;font-family:ui-monospace,monospace;font-size:13.5px}
+button{background:var(--cy);color:#052018;border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--dim);font-weight:500}
+button.warn{background:#ff6b6b;color:#2b0707}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+iframe{width:100%;height:560px;border:1px solid var(--line);border-radius:12px;background:#fff}
+#notice{min-height:22px;font-size:13.5px;color:var(--cy);white-space:pre-wrap}
+#notice.err{color:#ff8b8b}
+.list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow:auto}
+.list button{text-align:left;background:#091728;border:1px solid var(--line);color:var(--dim);font-weight:400;padding:7px 10px;border-radius:7px;font-size:12.5px}
+.list button b{color:var(--tx)}
+.pill{display:inline-block;background:#12314a;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:12px;color:var(--cy)}
+</style>
+</head>
+<body>
+<header>
+  <h1>✎ <b>Mode Edit</b> — Ubah Teks Situs Langsung</h1>
+  <span class="pill">PIN9100</span>
+  <div class="row" style="margin-left:auto">
+    <span id="who" style="font-size:12.5px;color:var(--dim)">belum masuk</span>
+    <button class="ghost" id="logout">Keluar</button>
+  </div>
+</header>
+<main>
+  <!-- LOGIN -->
+  <section class="card" id="loginBox" style="max-width:430px;margin:40px auto">
+    <h2 style="margin-top:0;font-size:16px">Masukkan PIN Mode Edit</h2>
+    <label>PIN (6 digit)</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off">
+    <div id="notice"></div>
+    <button id="enter" style="width:100%;margin-top:8px">Masuk</button>
+    <p style="font-size:12.5px;color:var(--dim)">Edit tersimpan ke database dan tampil di halaman situs. PIN bisa diganti lewat SQL (<code>configurations.gio_edit_pin</code>).</p>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="editor" hidden>
+    <div class="card">
+      <div class="row">
+        <div style="flex:1;min-width:230px">
+          <label>Halaman</label>
+          <select id="page"></select>
+        </div>
+        <div style="flex:1;min-width:200px">
+          <label>Atau ketik path (mis. /gerai.html)</label>
+          <input id="custom" placeholder="/index.html">
+        </div>
+        <button class="ghost" id="reload" style="margin-top:22px">Muat Ulang</button>
+        <button class="ghost" id="pick" style="margin-top:22px">🎯 Pilih Elemen</button>
+      </div>
+      <div id="notice2" style="min-height:20px;font-size:13.5px;color:var(--cy);margin-top:6px"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <label>Selector elemen (otomatis dari picker, bisa edit manual)</label>
+        <input id="sel" placeholder="h2.judul atau #hero">
+        <label>Isi baru (HTML — boleh teks biasa)</label>
+        <textarea id="html" placeholder="<p>Teks baru…</p>"></textarea>
+        <div class="row" style="margin-top:10px">
+          <button id="save">💾 Simpan</button>
+          <button class="warn" id="del">Hapus Override</button>
+        </div>
+        <label>Override aktif di halaman ini</label>
+        <div class="list" id="ovlist"><span style="font-size:13px;color:var(--dim)">— belum ada —</span></div>
+      </div>
+      <div class="card" style="padding:8px">
+        <iframe id="frame" title="pratinjau"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(()=>{const $=x=>document.getElementById(x);
+const API='https://bhgaryezfehvfrhzlgaa.supabase.co/functions/v1/gio-edit';
+const say=(t,e=false)=>{const n=$('notice');n.textContent=t;n.className=e?'err':''};
+const say2=(t,e=false)=>{const n=$('notice2');n.textContent=t;n.style.color=e?'#ff8b8b':'var(--cy)'};
+const PAGES=['/index.html','/halaman/gerai/gerai.html','/halaman/member-buku/member-buku.html','/halaman/kendali/kendali.html','/halaman/login/login.html','/halaman/investasi/investasi.html','/halaman/parameter/parameter.html','/halaman/ekosistem/ekosistem.html','/halaman/info/info.html','/halaman/lokal/lokal.html','/halaman/analisa/analisa.html','/pages/ringkas.html','/pages/org.html','/pages/tugas.html','/pages/aset.html','/pages/dokumen.html','/pages/alur.html'];
+
+$('enter').onclick=async()=>{const pin=$('pin').value.trim();if(!pin)return say('Isi PIN dulu.',true);
+  say('Memeriksa…');
+  try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({pin,op:'ping',page:'/index.html',selector:'-',html:''})});
+    const d=await r.json();
+    if(!r.ok){say(d.error||'Gagal',true);return}
+    sessionStorage.setItem('gio.edit.pin',pin);show();
+  }catch(e){say('Jaringan gagal.',true)}};
+$('pin').onkeydown=e=>{if(e.key==='Enter')$('enter').click()};
+$('logout').onclick=()=>{sessionStorage.removeItem('gio.edit.pin');location.reload()};
+
+function pin(){return sessionStorage.getItem('gio.edit.pin')}
+function show(){
+  $('loginBox').hidden=true;$('editor').hidden=false;
+  $('who').textContent='mode edit aktif';
+  const sel=$('page');sel.innerHTML='';
+  for(const p of PAGES){const o=document.createElement('option');o.value=p;o.textContent=p;sel.append(o)}
+  sel.onchange=()=>{$('custom').value='';load()};
+  load();
+}
+const cur=()=>($('custom').value.trim()||$('page').value||'/index.html');
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({...body,pin:pin()})});
+  const d=await r.json();if(!r.ok)throw Error(d.error||'Gagal');return d}
+function load(){
+  const p=cur();
+  $('frame').src=p+(p.includes('?')?'&':'?')+'_edit='+Date.now();
+  refreshList();
+}
+async function refreshList(){
+  try{const r=await fetch(API+'?page='+encodeURIComponent(cur()));const d=await r.json();
+    const box=$('ovlist');box.innerHTML='';
+    if(!d.overrides?.length){box.innerHTML='<span style="font-size:13px;color:var(--dim)">— belum ada —</span>';return}
+    for(const o of d.overrides){const b=document.createElement('button');
+      b.innerHTML='<b>'+o.selector+'</b><br>'+String(o.html).replace(/<[^>]+>/g,' ').slice(0,70);
+      b.onclick=()=>{$('sel').value=o.selector;$('html').value=o.html};
+      box.append(b)}
+  }catch(e){}
+}
+$('reload').onclick=load;
+$('save').onclick=async()=>{
+  const page=cur(),selector=$('sel').value.trim(),html=$('html').value;
+  if(!selector||!html){say2('Selector dan isi wajib diisi.',true);return}
+  say2('Menyimpan…');
+  try{await api({op:'set',page,selector,html});say2('Tersimpan ✓ — muat ulang halaman untuk melihatnya.');refreshList();load()}
+  catch(e){say2(e.message,true)}
+};
+$('del').onclick=async()=>{
+  const page=cur(),selector=$('sel').value.trim();
+  if(!selector){say2('Pilih override dulu (klik dari daftar).',true);return}
+  try{await api({op:'clear',page,selector});say2('Dihapus ✓');$('sel').value='';$('html').value='';refreshList();load()}
+  catch(e){say2(e.message,true)}
+};
+$('pick').onclick=()=>{const f=$('frame');const on=!f.dataset.pick;
+  f.dataset.pick=on?'1':'';
+  $('pick').textContent=on?'✖ Selesai Pilih':'🎯 Pilih Elemen';
+  say2(on?'Klik elemen di pratinjau…':'');
+  try{
+    const w=f.contentWindow,d=f.contentDocument;
+    if(!w||!d){say2('Pratinjau belum siap.',true);return}
+    if(on){
+      d.documentElement.dataset._prevOutline=d.documentElement.style.outline;
+      w.__gioPick=(e)=>{
+        e.preventDefault();e.stopPropagation();
+        const el=e.target;
+        w.__gioSel&&w.__gioSel.style&&(w.__gioSel.style.outline=w.__gioPrev||'');
+        const sel=selectorFor(el);
+        w.__gioSel=el;w.__gioPrev=el.style.outline||'';
+        el.style.outline='3px solid #72ebc7';
+        $('sel').value=sel;
+        $('html').value=el.innerHTML;
+        say2('Terpilih: '+sel+' — ubah isi lalu Simpan.');
+      };
+      w.__gioMove=(e)=>{const el=e.target;if(el&&el.style){el.style.outline='2px dashed #72ebc7';setTimeout(()=>{if(w.__gioSel!==el)el.style.outline=''},600)}};
+      d.addEventListener('click',w.__gioPick,true);
+      d.addEventListener('mousemove',w.__gioMove,{capture:true,passive:true});
+    }else if(w.__gioPick){
+      d.removeEventListener('click',w.__gioPick,true);
+      w.__gioMove&&d.removeEventListener('mousemove',w.__gioMove,{capture:true});
+      if(w.__gioSel)w.__gioSel.style.outline=w.__gioPrev||'';
+    }
+  }catch(e){say2('Gagal memasang pemilih.',true)}
+};
+function selectorFor(el){
+  if(el.id)return '#'+CSS.escape(el.id);
+  const parts=[];let n=el;
+  while(n&&n.nodeType===1&&n!==n.ownerDocument.documentElement){
+    let part=n.tagName.toLowerCase();
+    if(n.id){parts.unshift('#'+CSS.escape(n.id));break}
+    const cls=[...n.classList].slice(0,2).map(c=>'.'+CSS.escape(c)).join('');
+    if(cls)part+=cls;
+    const sib=n.parentElement?[...n.parentElement.children].filter(c=>c.tagName===n.tagName):[];
+    if(sib.length>1)part+=':nth-of-type('+(sib.indexOf(n)+1)+')';
+    parts.unshift(part);
+    if(parts.join('>').length>120)break;
+    n=n.parentElement;
+  }
+  return parts.join('>');
+}
+// start — SETELAH semua fungsi/konstanta dideklarasasi (hindari TDZ)
+if(sessionStorage.getItem('gio.edit.pin'))show();
+})();
+</script>
+<script src="/aset/assets/gio-edit.js" defer></script>
+</body>
+</html>
