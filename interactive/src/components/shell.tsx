@@ -4,6 +4,7 @@ import { AGEN, LANTAI, ORANG, ruangDari } from "../data";
 import { ASET, SUMBER } from "./data";
 import { useAbsensi } from "../lib/absensi";
 import { useSesi } from "../lib/sesi";
+import { bolehNav } from "../lib/hak";
 import { ModalKeamanan } from "../components/ModalKeamanan";
 import ModeEdit from "../components/ModeEdit";
 import { db } from "../lib/db";
@@ -191,6 +192,9 @@ export function Shell({ rute, children }: { rute: string; children: ReactNode })
     return () => removeEventListener("gio-brand", f);
   }, [setBrand]);
   const aktif = RUTE[rute];
+  // Gerbang nav: hanya tampilkan rute yang berhak dibuka (tier + job desk dari server).
+  const hak = useSesi((s) => s.hak);
+  const login = useSesi((s) => !!s.tokenServer);
 
   return (
     <>
@@ -213,7 +217,9 @@ export function Shell({ rute, children }: { rute: string; children: ReactNode })
           }))).map((g) => (
             <div key={g.grp + g.judul}>
               <h4>{g.judul}</h4>
-              {g.items.map((it) => {
+              {g.items
+                .filter((it) => bolehNav(targetDari(it.href), hak, login))
+                .map((it) => {
                 const t = targetDari(it.href);
                 const aktif = t.startsWith("ext:") ? false : t === rute || (t.startsWith("tampil=") && rute === "tampil");
                 const Ikon = IKON_GRP[g.grp] ?? Users;

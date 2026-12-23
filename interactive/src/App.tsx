@@ -1,4 +1,6 @@
 import { Shell, useRute } from "./components/shell";
+import { useSesi } from "./lib/sesi";
+import { keputusanRute } from "./lib/hak";
 import { HalamanKantor } from "./halaman/kantor/HalamanKantor";
 import { Ringkas } from "./halaman/ringkas/Ringkas";
 import Absen from "./halaman/absen/Absen";
@@ -68,7 +70,52 @@ function Halaman({ rute }: { rute: string }) {
   }
 }
 
+/** Layar kunci: tertutup default — hanya terbuka bila sesi + hak (tier & job desk) mencakup. */
+function LayarKunci({ rute }: { rute: string }) {
+  const hak = useSesi((s) => s.hak);
+  const login = useSesi((s) => !!s.tokenServer);
+  const u = keputusanRute(rute, hak, login);
+  if (!u) return null;
+  const memeriksaSesi = login && !hak;
+  return (
+    <main className="portal-page">
+      <div className="portal-wrap" style={{ maxWidth: 620, textAlign: "center", padding: "72px 20px" }}>
+        <div style={{ fontSize: 46 }}>{u.tombolMasuk ? "🔒" : "⛔"}</div>
+        <h1 style={{ marginTop: 10 }}>{memeriksaSesi ? "Memeriksa sesi…" : u.judul}</h1>
+        <p style={{ opacity: 0.78, lineHeight: 1.65 }}>
+          {memeriksaSesi ? "Menyegarkan hak akses dari server." : u.pesan}
+        </p>
+        {u.tombolMasuk && !memeriksaSesi && (
+          <button
+            type="button"
+            onClick={() => useSesi.getState().bukaModal({ mode: "masuk" })}
+            style={{
+              marginTop: 18, padding: "11px 26px", borderRadius: 10,
+              border: "1px solid rgba(255,255,255,.28)", background: "rgba(255,255,255,.09)",
+              color: "inherit", cursor: "pointer", fontSize: 15.5, fontWeight: 600,
+            }}
+          >
+            Masuk dengan akun
+          </button>
+        )}
+        {hak && !u.tombolMasuk && !memeriksaSesi && (
+          <p style={{ marginTop: 16, fontSize: 13, opacity: 0.62 }}>
+            Sesi Anda: {hak.jabatan || "-"} · {hak.unit || "-"} · tier {hak.tier || "-"}
+          </p>
+        )}
+      </div>
+    </main>
+  );
+}
+
 export default function App() {
   const rute = useRute();
-  return <Shell rute={rute}><Halaman rute={rute} /></Shell>;
+  const hak = useSesi((s) => s.hak);
+  const login = useSesi((s) => !!s.tokenServer);
+  const terkunci = keputusanRute(rute, hak, login) !== null;
+  return (
+    <Shell rute={rute}>
+      {terkunci ? <LayarKunci rute={rute} /> : <Halaman rute={rute} />}
+    </Shell>
+  );
 }

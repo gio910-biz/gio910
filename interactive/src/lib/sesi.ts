@@ -36,6 +36,14 @@ export interface ProfilKYC {
   diperbarui: string;
 }
 
+/** Hak akses dari server (gio_sesi): tier + job desk + modul yang boleh dibuka. */
+export interface HakSesi {
+  tier: string;
+  jabatan: string;
+  unit: string;
+  akses: string[];
+}
+
 export interface LogAuditKantor {
   id: string;
   jam: string;
@@ -76,6 +84,8 @@ interface KeadaanSesi {
 
   /** Token sesi server (gio_masuk) — sumber identitas login yang sesungguhnya. */
   tokenServer: string | null;
+  /** null = belum ada hak dari server → semua halaman non-publik tertutup. */
+  hak: HakSesi | null;
   /** Hasil absensi terakhir ke server (gio_complete_entry / fn_clock_out) — dilaporkan apa adanya. */
   hasilAbsenServer: { ok: boolean; pesan: string } | null;
   masukServer: (email: string, sandi: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
@@ -249,6 +259,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
     try { return localStorage.getItem(KUNCI_TOKEN); } catch { return null; }
   })(),
   hasilAbsenServer: null,
+  hak: null,
   kycById: kycAwal(),
   sandiHash: (() => {
     try { return JSON.parse(localStorage.getItem(KUNCI_SANDI) ?? "{}") || {}; } catch { return {}; }
@@ -458,9 +469,11 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
         return { ok: false, error: r?.error || r?.message || "Server tidak merespons. Coba lagi." };
       }
       try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
-      set({ tokenServer: r.token, hasilAbsenServer: null });
+      set({ tokenServer: r.token, hasilAbsenServer: null, hak: null });
       const u = r.user as { email?: string; role?: string; entity?: string } | undefined;
       get().catatAudit(`Login server terverifikasi (${u?.email ?? email}${u?.role ? ` · ${u.role}` : ""})`, "SSO Server");
+      // Ambil hak (tier + job desk + modul) dari gio_sesi supaya gerbang terbuka sesuai peran.
+      void get().periksaSesiServer();
       return { ok: true, uid: u?.entity };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
@@ -471,13 +484,24 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
     const t = get().tokenServer;
     if (!t) return false;
     try {
-      const r = (await db.rpc("gio_sesi", { p_token: t })) as { ok?: boolean };
-      if (r?.ok === true) return true;
+      const r = (await db.rpc("gio_sesi", { p_token: t })) as {
+        ok?: boolean;
+        hak?: { tier?: string; jabatan?: string; unit?: string; akses?: string[] };
+      };
+      if (r?.ok === true) {
+        const h = r.hak;
+        set({
+          hak: h
+            ? { tier: h.tier ?? "", jabatan: h.jabatan ?? "", unit: h.unit ?? "", akses: h.akses ?? [] }
+            : null,
+        });
+        return true;
+      }
     } catch { /* jatuh ke pembuangan di bawah */ }
     // Token ditolak server (kedaluwarsa/dicabut) → buang, jangan percaya lokal.
     try { localStorage.removeItem(KUNCI_TOKEN); } catch { /* abaikan */ }
     const adaSesi = !!get().sesi;
-    set({ tokenServer: null, hasilAbsenServer: null });
+    set({ tokenServer: null, hasilAbsenServer: null, hak: null });
     if (adaSesi) {
       try { localStorage.removeItem(KUNCI_SESI); } catch { /* abaikan */ }
       sessionStorage.removeItem("hi_session_v1");
@@ -492,7 +516,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
   keluarServer: async () => {
     const t = get().tokenServer;
     try { localStorage.removeItem(KUNCI_TOKEN); } catch { /* abaikan */ }
-    set({ tokenServer: null, hasilAbsenServer: null });
+    set({ tokenServer: null, hasilAbsenServer: null, hak: null });
     if (t) {
       try { await db.rpc("gio_keluar", { p_token: t }); } catch { /* abaikan */ }
     }
