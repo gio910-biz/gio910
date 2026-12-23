@@ -1,6 +1,6 @@
 import { Shell, useRute } from "./components/shell";
 import { useSesi } from "./lib/sesi";
-import { keputusanRute } from "./lib/hak";
+import { keputusanRute, ruteGerbangTampil } from "./lib/hak";
 import { HalamanKantor } from "./halaman/kantor/HalamanKantor";
 import { Ringkas } from "./halaman/ringkas/Ringkas";
 import Absen from "./halaman/absen/Absen";
@@ -112,10 +112,13 @@ export default function App() {
   const rute = useRute();
   const hak = useSesi((s) => s.hak);
   const login = useSesi((s) => !!s.tokenServer);
-  const terkunci = keputusanRute(rute, hak, login) !== null;
+  // iframe "tampil=file" memakai gerbang rute asal file (edit.html → tier dst.)
+  const ruteGerbang =
+    rute === "tampil" ? ruteGerbangTampil(location.hash) : rute;
+  const terkunci = keputusanRute(ruteGerbang, hak, login) !== null;
   return (
     <Shell rute={rute}>
-      {terkunci ? <LayarKunci rute={rute} /> : <Halaman rute={rute} />}
+      {terkunci ? <LayarKunci rute={ruteGerbang} /> : <Halaman rute={rute} />}
     </Shell>
   );
 }

@@ -4,7 +4,7 @@ import { AGEN, LANTAI, ORANG, ruangDari } from "../data";
 import { ASET, SUMBER } from "./data";
 import { useAbsensi } from "../lib/absensi";
 import { useSesi } from "../lib/sesi";
-import { bolehNav } from "../lib/hak";
+import { bolehNav, keputusanRute } from "../lib/hak";
 import { ModalKeamanan } from "../components/ModalKeamanan";
 import ModeEdit from "../components/ModeEdit";
 import { db } from "../lib/db";
@@ -235,7 +235,8 @@ export function Shell({ rute, children }: { rute: string; children: ReactNode })
         <div className="portal-side-foot"><span>DATA PUBLIK</span><p>Diadopsi dari portal GIO910. Mode lokal — bukan sesi biometrik.</p></div>
       </aside>
       {children}
-      <ModeEdit />
+      {/* Mode Edit = kendali+edit — hanya tier berhak; PIN server bukan pengganti gerbang. */}
+      {keputusanRute("edit", hak, login) === null && <ModeEdit />}
       <ModalKeamanan />
       <Pencarian buka={cmd} tutup={() => setCmd(false)} />
     </>

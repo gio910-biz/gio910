@@ -7,8 +7,40 @@ import { useSesi, type HakSesi } from "./sesi";
  *   tier sama tapi job desk beda → modul/rute yang boleh dibuka bisa berbeda.
  */
 
-/** Selalu terbuka (belum perlu sesi): denah kantor, halaman masuk/absen, info. */
-export const RUTE_PUBLIK = new Set(["kantor", "absen", "info"]);
+/** Selalu terbuka (belum perlu sesi): denah kantor, halaman masuk/absen, info,
+ *  plus area komersial yang memang publik (baca & transaksi tanpa login). */
+export const RUTE_PUBLIK = new Set([
+  "kantor", "absen", "info",
+  // Komersial publik — gerai, vending, dropbox, POS, lelang: baca & transaksi tanpa login
+  "gerai", "vending", "pos", "lelang",
+  // Publik lain: karir, peta layanan, direktori
+  "karir", "peta", "peta-layanan", "direktori",
+  // iframe halaman asli (baca) — file sensitif diarahkan via FILE_KE_RUTE
+  "tampil",
+]);
+
+/** File iframe sensitif → rute asalnya supaya gerbang tier/modul tetap berlaku. */
+export const FILE_KE_RUTE: Record<string, string> = {
+  "edit.html": "edit",
+  "parameter.html": "parameter",
+  "seo-widget.html": "seo",
+  "copy-hub.html": "copy-hub",
+  "copy-hub-v46.html": "copy-hub",
+  "kendali.html": "kendali",
+  "pusat-kendali.html": "kendali",
+  "rcos.html": "rcos",
+  "ekosistem.html": "ekosistem",
+  "organisasi.html": "org",
+  "investasi.html": "investasi",
+  "analisa.html": "analisa",
+  "analisa-pro.html": "analisa-pro",
+};
+
+/** Rute "tampil=xxx.html" → rute gerbang yang berlaku. */
+export function ruteGerbangTampil(hash: string): string {
+  const f = decodeURIComponent(hash.replace(/^#?tampil=/, ""));
+  return FILE_KE_RUTE[f] ?? "tampil";
+}
 
 /** Rute yang menuntut modul tertentu dari job desk (akses[] di gio_job_desk). */
 export const RUTE_MODUL: Record<string, string> = {
@@ -77,7 +109,10 @@ export function keputusanRute(
 
 /** Untuk menyaring nav/pencarian: true = item boleh ditampilkan. */
 export function bolehNav(rute: string, hak: HakSesi | null, login: boolean): boolean {
-  if (rute.startsWith("ext:") || rute.startsWith("tampil=")) return true;
+  if (rute.startsWith("ext:")) return true;
+  if (rute.startsWith("tampil=")) {
+    return keputusanRute(ruteGerbangTampil(rute.replace(/^#?/, "#")), hak, login) === null;
+  }
   return keputusanRute(rute, hak, login) === null;
 }
 

@@ -1,6 +1,60 @@
 import { useEffect, useState } from "react";
 import { Page, pergi } from "./shell";
 
+/**
+ * Setelah restrukturisasi repo, semua halaman pindah ke /halaman/<lokasi>/.
+ * Resolver ini mencegah iframe "halaman tidak ditemukan" (404) — semua
+ * nama file lama dipetakan ke lokasi baru yang benar-benar ada di disk.
+ */
+const PETA_TAMPILAN: Record<string, string> = {
+  "go/index.html": "halaman/go/index.html",
+  "ekosistem.html": "halaman/ekosistem/ekosistem.html",
+  "organisasi.html": "halaman/organisasi/organisasi.html",
+  "rcos.html": "halaman/rcos/rcos.html",
+  "investasi.html": "halaman/investasi/investasi.html",
+  "gerai.html": "halaman/gerai/gerai.html",
+  "pos.html": "halaman/pos/pos.html",
+  "kendali.html": "halaman/kendali/kendali.html",
+  "pusat-kendali.html": "halaman/pusat-kendali/pusat-kendali.html",
+  "parameter.html": "halaman/parameter/parameter.html",
+  "karir.html": "halaman/karir/karir.html",
+  "lokal.html": "halaman/lokal/lokal.html",
+  "lokasi-gio910.html": "halaman/lokasi-gio910/lokasi-gio910.html",
+  "analisa.html": "halaman/analisa/analisa.html",
+  "analisa-pro.html": "halaman/analisa-pro/analisa-pro.html",
+  "info.html": "halaman/info/info.html",
+  "copy-hub.html": "halaman/copy-hub/copy-hub.html",
+  "copy-hub-v46.html": "halaman/copy-hub-v46/copy-hub-v46.html",
+  "dao-full-console.html": "halaman/dao/full/dao-full-console.html",
+  "dao-hybrid-widget.html": "halaman/dao/hybrid/dao-hybrid-widget.html",
+  "dao-ipfs-dapp.html": "halaman/dao-ipfs-dapp/dao-ipfs-dapp.html",
+  "seo-widget.html": "halaman/seo-widget/seo-widget.html",
+  "edit.html": "halaman/edit/edit.html",
+  "layar.html": "halaman/layar/layar.html",
+  "blog/index.html": "halaman/blog/index.html",
+  "seo/widget-ig-freename-kontak.html": "halaman/seo/widget-ig-freename-kontak.html",
+  "pages-unduh.html": "halaman/pages-unduh/pages-unduh.html",
+  "kit-cetak.html": "halaman/kit-cetak/kit-cetak.html",
+  "kit-cetak-layanan.html": "halaman/kit-cetak-layanan/kit-cetak-layanan.html",
+  "member-buku.html": "halaman/member-buku/member-buku.html",
+  "Preview-Ebook.html": "halaman/preview-ebook/Preview-Ebook.html",
+  "zoom.html": "halaman/zoom/zoom.html",
+  "iklan.html": "halaman/iklan/iklan.html",
+  "lelang.html": "halaman/lelang/lelang.html",
+  "vending.html": "halaman/vending/vending.html",
+  "Menu-Kasir-GIO910.html": "halaman/menu-kasir-gio910/Menu-Kasir-GIO910.html",
+  "Gerai-GIO910.html": "halaman/gerai-gio910/Gerai-GIO910.html",
+  "login.html": "halaman/login/login.html",
+};
+
+/** Nama file lama → path ABSOLUT baru (entry & file root tetap di root). */
+export function pathTampilan(file: string): string {
+  const p = PETA_TAMPILAN[file];
+  if (p) return "/" + p;
+  if (file.startsWith("halaman/") || file.startsWith("aset/") || file.startsWith("berkas/")) return "/" + file;
+  return "/" + file;
+}
+
 /** Seluruh halaman asli portal sebelumnya — kini dibuka di dalam portal ini. */
 interface Hal {
   nama: string;
@@ -138,7 +192,7 @@ export function Tampilan({ file }: { file?: string }) {
           <button type="button" className="portal-btn" onClick={() => pergi("asli")}>
             ← Daftar Halaman
           </button>
-          <a className="portal-btn" href={f} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+          <a className="portal-btn" href={pathTampilan(f)} target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
             Tab baru ↗
           </a>
         </>
@@ -146,7 +200,7 @@ export function Tampilan({ file }: { file?: string }) {
     >
       <iframe
         key={f}
-        src={f}
+        src={pathTampilan(f)}
         title={judul}
         style={{
           width: "100%",
