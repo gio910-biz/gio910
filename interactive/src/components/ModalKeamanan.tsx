@@ -9,6 +9,7 @@ import {
   sha256Hex,
   useSesi,
 } from "../lib/sesi";
+import { vektorWajahDariVideo, vektorSuaraDariBuffer, rekamSuara as rekamSuaraBio, lokasiOtomatis } from "../lib/biometrik";
 import { unduh } from "./shell";
 
 const FRASA_SUARA = [
@@ -101,6 +102,50 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
       setSuaraSiap(false);
     }
     setLangkah(1);
+  };
+
+  // ── Jalur UTAMA: login biometrik wajah + suara (tanpa email & sandi) ──
+  const [memuatBio, setMemuatBio] = useState(false);
+  const [pesanBio, setPesanBio] = useState("");
+  const jalankanBio = async () => {
+    setMemuatBio(true);
+    setPesanBio("Memuat model wajah…");
+    try {
+      if (!streamRef.current) await nyalakanKamera();
+      const video = videoRef.current;
+      if (!video) throw new Error("Kamera tidak tersedia di perangkat ini.");
+      await new Promise<void>((r) => {
+        const f = () => (video.readyState >= 2 ? r() : requestAnimationFrame(f));
+        f();
+      });
+      let wajah: number[] | null = null;
+      for (let coba = 0; coba < 5 && !wajah; coba++) {
+        setPesanBio(`Menangkap wajah… (percobaan ${coba + 1}/5) — arahkan wajah ke kamera`);
+        await new Promise((r) => setTimeout(r, 900));
+        wajah = await vektorWajahDariVideo(video);
+      }
+      if (!wajah) throw new Error("Wajah tidak terdeteksi — pastikan wajah jelas, menghadap kamera, dan cukup cahaya.");
+      setPesanBio("Rekam suara 8 detik — ucapkan kalimat dengan jelas…");
+      const buf = await rekamSuaraBio(8);
+      const suara = vektorSuaraDariBuffer(buf);
+      setPesanBio("Lokasi otomatis dari perangkat…");
+      const lok = await lokasiOtomatis();
+      if (lok) {
+        setLat(lok.lat); setLng(lok.lng);
+        setMetodeGps("GPS otomatis perangkat");
+        setCatatanLok("Lokasi terisi otomatis saat masuk biometrik.");
+      }
+      setPesanBio("Cocokkan wajah & suara dengan master e-KYC di server…");
+      const r = await useSesi.getState().masukBio(wajah, suara);
+      if (!r.ok) throw new Error(r.error ?? "Verifikasi biometrik gagal.");
+      if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
+      stopKamera();
+      setLangkah(1);
+    } catch (e) {
+      setPesanBio(e instanceof Error ? e.message : String(e));
+    } finally {
+      setMemuatBio(false);
+    }
   };
 
   const hasilGeo = useMemo(() => cocokkanGeofence(lat, lng), [lat, lng]);
@@ -389,9 +434,32 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
               )}
             </>
           ) : (
-            <div className="portal-form">
+            <>
+            {/* KARTU UTAMA — login biometrik: wajah + suara, tanpa email/sandi */}
+            <div className="portal-form" style={{ border: "1px solid rgba(120,230,160,.4)", borderRadius: 12, padding: 14, marginBottom: 12, background: "rgba(80,200,120,.05)" }}>
+              <div className="bio-step-head">
+                <b>🪪 Masuk dengan Wajah &amp; Suara (e-KYC)</b>
+                <span className="portal-badge ok">Utama</span>
+              </div>
+              <p className="portal-note" style={{ marginTop: 6 }}>
+                Tanpa email, tanpa sandi, tanpa NIK: kamera membaca wajah (128-D) dan mikrofon membaca suara Anda — server mencocokkan ke master e-KYC. Email hanya dipakai untuk OTP, lokasi diambil otomatis dari perangkat.
+              </p>
+              <video
+                ref={videoRef}
+                autoPlay playsInline muted
+                style={{ display: memuatBio ? "block" : "none", width: "100%", maxWidth: 320, borderRadius: 10, marginTop: 8, background: "#000" }}
+              />
+              <div className="portal-actions" style={{ marginTop: 8 }}>
+                <button type="button" className="portal-btn primary" disabled={memuatBio} onClick={() => void jalankanBio()}>
+                  {memuatBio ? "Memverifikasi…" : "▶ Mulai Verifikasi Otomatis (Wajah → Suara → Masuk)"}
+                </button>
+              </div>
+              {pesanBio && <p style={{ marginTop: 6, fontSize: 13, opacity: 0.85 }}>{pesanBio}</p>}
+            </div>
+            {/* CADANGAN — email + sandi */}
+            <div className="portal-form" style={{ opacity: 0.95 }}>
               <label className="portal-field">
-                <span>Email akun</span>
+                <span>Email akun (akses cadangan · juga untuk OTP)</span>
                 <input
                   className="portal-input"
                   type="email"
@@ -423,6 +491,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
                 Sandi diverifikasi di server (hash pgcrypto) — 5 kali salah → akun terkunci 15 menit. Hanya akun yang diaktifkan Pemilik yang dapat masuk; tidak ada pilihan akun bebas.
               </div>
             </div>
+            </>
           )}
         </div>
 

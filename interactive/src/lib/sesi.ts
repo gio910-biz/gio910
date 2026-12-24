@@ -91,6 +91,8 @@ interface KeadaanSesi {
   /** Hasil absensi terakhir ke server (gio_complete_entry / fn_clock_out) — dilaporkan apa adanya. */
   hasilAbsenServer: { ok: boolean; pesan: string } | null;
   masukServer: (email: string, sandi: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
+  /** Login biometrik (wajah128-D + timbre suara16-D) — server yang mencocokkan ke master e-KYC. */
+  masukBio: (wajah: number[], suara: number[]) => Promise<{ ok: boolean; error?: string; uid?: string }>;
   periksaSesiServer: () => Promise<boolean>;
   keluarServer: () => Promise<void>;
   /** Minta kode OTP dikirim ke email terdaftar — kode TIDAK pernah ditampilkan di layar. */
@@ -493,6 +495,27 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
       // Ambil hak (tier + job desk + modul) dari gio_sesi supaya gerbang terbuka sesuai peran.
       void get().periksaSesiServer();
       return { ok: true, uid: u?.entity };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  masukBio: async (wajah, suara) => {
+    try {
+      const r = (await db.rpc("gio_masuk_bio", {
+        p_wajah: wajah,
+        p_suara: suara,
+        p_ua: typeof navigator !== "undefined" ? navigator.userAgent : "",
+      })) as Record<string, unknown> & { ok?: boolean; error?: string; token?: string; user?: { entity?: string } };
+      if (!r || r.ok !== true || typeof r.token !== "string") {
+        return { ok: false, error: r?.error || "Wajah atau suara tidak cocok dengan master e-KYC." };
+      }
+      try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
+      set({ tokenServer: r.token, hasilAbsenServer: null, hak: null, uidLogin: r.user?.entity ?? null });
+      const u = r.user as { email?: string } | undefined;
+      get().catatAudit(`Login biometrik e-KYC terverifikasi (${u?.email ?? r.user?.entity ?? "?"})`, "Biometrik");
+      void get().periksaSesiServer();
+      return { ok: true, uid: r.user?.entity };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }

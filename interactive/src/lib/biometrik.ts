@@ -1,0 +1,100 @@
+/* Biometrik nyata: wajah128-D (face-api) + vektor timbre suara16-D.
+ * Metode suara WAJIB identik dengan saat enroll master (band log16 · DFT langkah8 · frama2048/hop1024). */
+import * as faceapi from "@vladmandic/face-api";
+
+let modelSiap = false;
+
+export async function muatModelWajah(): Promise<void> {
+  if (modelSiap) return;
+  await faceapi.nets.tinyFaceDetector.loadFromUri("/model");
+  await faceapi.nets.faceLandmark68Net.loadFromUri("/model");
+  await faceapi.nets.faceRecognitionNet.loadFromUri("/model");
+  modelSiap = true;
+}
+
+/** Tangkap descriptor wajah terbaik dari frame video (skor deteksi tertinggi). */
+export async function vektorWajahDariVideo(video: HTMLVideoElement): Promise<number[] | null> {
+  await muatModelWajah();
+  const det = await faceapi
+    .detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.3 }))
+    .withFaceLandmarks()
+    .withFaceDescriptors();
+  if (!det.length) return null;
+  det.sort((a, b) => b.detection.score - a.detection.score);
+  return Array.from(det[0].descriptor);
+}
+
+/** Vektor timbre16-D dari AudioBuffer — algoritma identik dengan enroll master. */
+export function vektorSuaraDariBuffer(buf: AudioBuffer): number[] {
+  const ch = buf.getChannelData(0);
+  const N = 2048, HOP = 1024, BAND = 16;
+  const acc = new Array(BAND).fill(0);
+  let frama = 0;
+  for (let off = 0; off + N <= ch.length; off += HOP) {
+    const seg = ch.subarray(off, off + N);
+    let rms = 0;
+    for (let i = 0; i < N; i++) rms += seg[i] * seg[i];
+    rms = Math.sqrt(rms / N);
+    if (rms < 0.005) continue;
+    for (let b = 0; b < BAND; b++) {
+      const f0 = 80 * Math.pow(10000 / 80, b / BAND);
+      const f1 = 80 * Math.pow(10000 / 80, (b + 1) / BAND);
+      const k0 = Math.max(1, Math.round((f0 * N) / buf.sampleRate));
+      const k1 = Math.min(N / 2, Math.round((f1 * N) / buf.sampleRate));
+      let e = 0, cnt = 0;
+      for (let k = k0; k < k1; k++) {
+        let re = 0, im = 0;
+        const step = 8;
+        for (let n = 0; n < N; n += step) {
+          const w = (2 * Math.PI * k * n) / N;
+          re += seg[n] * Math.cos(w) * step;
+          im -= seg[n] * Math.sin(w) * step;
+        }
+        e += Math.sqrt(re * re + im * im);
+        cnt++;
+      }
+      acc[b] += Math.log10(1 + (cnt ? e / cnt : 0));
+    }
+    frama++;
+  }
+  if (!frama) return new Array(BAND).fill(0);
+  return acc.map((v) => Math.round((v / frama) * 1e4) / 1e4);
+}
+
+/** Rekam suara dari mikrofon detik → AudioBuffer ter-decode. */
+export async function rekamSuara(detik = 8): Promise<AudioBuffer> {
+  const st = await navigator.mediaDevices.getUserMedia({ audio: true });
+  try {
+    const rec = new MediaRecorder(st);
+    const potongan: BlobPart[] = [];
+    rec.ondataavailable = (e) => potongan.push(e.data);
+    rec.start();
+    await new Promise((r) => setTimeout(r, detik * 1000));
+    const blob: Blob = await new Promise((resolve) => {
+      rec.onstop = () => resolve(new Blob(potongan, { type: rec.mimeType || "audio/webm" }));
+      rec.stop();
+    });
+    const ab = await blob.arrayBuffer();
+    const ac = new AudioContext();
+    try {
+      return await ac.decodeAudioData(ab);
+    } finally {
+      void ac.close();
+    }
+  } finally {
+    st.getTracks().forEach((t) => t.stop());
+  }
+}
+
+/** Lokasi otomatis dari perangkat (gagal = null, tidak memblokir). */
+export async function lokasiOtomatis(): Promise<{ lat: number; lng: number } | null> {
+  if (!("geolocation" in navigator)) return null;
+  return new Promise((resolve) => {
+    const t = setTimeout(() => resolve(null), 8000);
+    navigator.geolocation.getCurrentPosition(
+      (p) => { clearTimeout(t); resolve({ lat: p.coords.latitude, lng: p.coords.longitude }); },
+      () => { clearTimeout(t); resolve(null); },
+      { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+    );
+  });
+}
