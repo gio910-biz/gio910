@@ -93,6 +93,8 @@ interface KeadaanSesi {
   masukServer: (email: string, sandi: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
   /** Login biometrik (wajah128-D + timbre suara16-D) — server yang mencocokkan ke master e-KYC. */
   masukBio: (wajah: number[], suara: number[]) => Promise<{ ok: boolean; error?: string; uid?: string }>;
+  /** Login OTP: kode6 digit dari email — identifier akun (bukan email yang diketik pengguna). */
+  masukOtp: (identifier: string, kode: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
   periksaSesiServer: () => Promise<boolean>;
   keluarServer: () => Promise<void>;
   /** Minta kode OTP dikirim ke email terdaftar — kode TIDAK pernah ditampilkan di layar. */
@@ -116,7 +118,14 @@ async function panggilAuth(
   body: Record<string, unknown>,
 ): Promise<{ ok?: boolean; error?: string; message?: string; maskedEmail?: string; token?: string }> {
   const coba = async (url: string, hdr: Record<string, string>) => {
-    const r = await fetch(url, { method: "POST", headers: hdr, body: JSON.stringify(body) });
+    const r = await fetch(url, {
+      method: "POST",
+      headers: hdr,
+      body: JSON.stringify(body),
+      signal: typeof AbortSignal !== "undefined" && "timeout" in AbortSignal
+        ? AbortSignal.timeout(15000)
+        : undefined,
+    });
     const t = (await r.json().catch(() => ({}))) as Record<string, unknown>;
     return { status: r.status, t };
   };
@@ -491,6 +500,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
       try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
       const u = r.user as { email?: string; role?: string; entity?: string } | undefined;
       set({ tokenServer: r.token, hasilAbsenServer: null, hak: null, uidLogin: u?.entity ?? null });
+      if (u?.entity) { try { localStorage.setItem("gio_uid_terakhir", u.entity); } catch { /* abaikan */ } }
       get().catatAudit(`Login server terverifikasi (${u?.email ?? email}${u?.role ? ` · ${u.role}` : ""})`, "SSO Server");
       // Ambil hak (tier + job desk + modul) dari gio_sesi supaya gerbang terbuka sesuai peran.
       void get().periksaSesiServer();
@@ -512,10 +522,33 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
       }
       try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
       set({ tokenServer: r.token, hasilAbsenServer: null, hak: null, uidLogin: r.user?.entity ?? null });
+      if (r.user?.entity) { try { localStorage.setItem("gio_uid_terakhir", r.user.entity); } catch { /* abaikan */ } }
       const u = r.user as { email?: string } | undefined;
       get().catatAudit(`Login biometrik e-KYC terverifikasi (${u?.email ?? r.user?.entity ?? "?"})`, "Biometrik");
       void get().periksaSesiServer();
       return { ok: true, uid: r.user?.entity };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  masukOtp: async (identifier, kode) => {
+    try {
+      const r = (await db.rpc("gio_masuk_otp", {
+        p_identifier: identifier,
+        p_kode: kode,
+        p_ua: typeof navigator !== "undefined" ? navigator.userAgent : "",
+      })) as Record<string, unknown> & { ok?: boolean; error?: string; token?: string; user?: { entity?: string } };
+      if (!r || r.ok !== true || typeof r.token !== "string") {
+        return { ok: false, error: r?.error || "Kode OTP tidak sah." };
+      }
+      try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
+      const uid = r.user?.entity ?? null;
+      set({ tokenServer: r.token, hasilAbsenServer: null, hak: null, uidLogin: uid });
+      if (uid) { try { localStorage.setItem("gio_uid_terakhir", uid); } catch { /* abaikan */ } }
+      get().catatAudit(`Login OTP email terverifikasi (${r.user?.entity ?? "?"})`, "OTP");
+      void get().periksaSesiServer();
+      return { ok: true, uid: uid ?? undefined };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }
@@ -565,11 +598,12 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
     }
   },
 
-  kirimOTPNyata: async (email) => {
-    const r = await panggilAuth("send-otp", { email });
+  kirimOTPNyata: async (identifier) => {
+    // identifier = ID akun ATAU email — edge meresolve ke email terdaftar, pengguna tidak mengetik email.
+    const r = await panggilAuth("send-otp", { identifier });
     if (r.ok !== true) return { ok: false, pesan: r.error || r.message || "Gagal mengirim kode OTP." };
-    get().catatAudit(`OTP dikirim ke email terdaftar (${r.maskedEmail ?? email}) — kode tidak ditampilkan di layar`, "OTP");
-    return { ok: true, pesan: r.message || `Kode OTP dikirim ke ${r.maskedEmail ?? email} (berlaku 5 menit).` };
+    get().catatAudit(`OTP dikirim ke email terdaftar (${r.maskedEmail ?? identifier}) — kode tidak ditampilkan di layar`, "OTP");
+    return { ok: true, pesan: r.message || `Kode OTP dikirim ke email terdaftar (berlaku 5 menit).` };
   },
 
   verifikasiOTPNyata: async (email, kode) => {

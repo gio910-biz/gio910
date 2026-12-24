@@ -1,22 +1,34 @@
 /* Biometrik nyata: wajah128-D (face-api) + vektor timbre suara16-D.
  * Metode suara WAJIB identik dengan saat enroll master (band log16 · DFT langkah8 · frama2048/hop1024). */
-import * as faceapi from "@vladmandic/face-api";
-
+/* face-api dimuat sebagai modul statis runtime (/model/face-api.esm.js, self-contained)
+   — TIDAK di-bundle supaya build tetap ringan; hanya diunduh saat fitur biometrik dipakai. */
+type FaceAPI = typeof import("@vladmandic/face-api");
+let faceapi: FaceAPI | null = null;
 let modelSiap = false;
+
+async function muatLibFaceAPI(): Promise<FaceAPI> {
+  if (!faceapi) {
+    const modul = "/model/face-api.esm.js"; // dimuat runtime, di luar bundle
+    faceapi = (await import(/* @vite-ignore */ modul)) as FaceAPI;
+  }
+  return faceapi;
+}
 
 export async function muatModelWajah(): Promise<void> {
   if (modelSiap) return;
-  await faceapi.nets.tinyFaceDetector.loadFromUri("/model");
-  await faceapi.nets.faceLandmark68Net.loadFromUri("/model");
-  await faceapi.nets.faceRecognitionNet.loadFromUri("/model");
+  const api = await muatLibFaceAPI();
+  await api.nets.tinyFaceDetector.loadFromUri("/model");
+  await api.nets.faceLandmark68Net.loadFromUri("/model");
+  await api.nets.faceRecognitionNet.loadFromUri("/model");
   modelSiap = true;
 }
 
 /** Tangkap descriptor wajah terbaik dari frame video (skor deteksi tertinggi). */
 export async function vektorWajahDariVideo(video: HTMLVideoElement): Promise<number[] | null> {
   await muatModelWajah();
-  const det = await faceapi
-    .detectAllFaces(video, new faceapi.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.3 }))
+  const api = await muatLibFaceAPI();
+  const det = await api
+    .detectAllFaces(video, new api.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.3 }))
     .withFaceLandmarks()
     .withFaceDescriptors();
   if (!det.length) return null;

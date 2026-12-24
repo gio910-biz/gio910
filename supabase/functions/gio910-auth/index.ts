@@ -33,15 +33,15 @@ const SMTP_HOST = (Deno.env.get("SMTP_HOST") || "smtp.gmail.com").trim();
 const SMTP_PORT = Number(Deno.env.get("SMTP_PORT") || "465") || 465;
 const SMTP_FROM = (
   Deno.env.get("SMTP_FROM") ||
-  (GMAIL_RAW.includes("<") ? GMAIL_RAW : GMAIL_USER ? `GIO910 Auth <${GMAIL_USER}>` : "GIO910 Auth <noreply@gio910.biz.id>")
+  (GMAIL_RAW.includes("<") ? GMAIL_RAW : GMAIL_USER ? `GIO910 Auth <${GMAIL_USER}>` : "GIO910 Auth <noreply@gio910-biz.vercel.app>")
 ).trim();
 
 const RESEND_API_KEY = (Deno.env.get("RESEND_API_KEY") || "").trim();
-const RESEND_FROM = (Deno.env.get("RESEND_FROM") || "GIO910 Auth <noreply@gio910.biz.id>").trim();
+const RESEND_FROM = (Deno.env.get("RESEND_FROM") || "GIO910 Auth <noreply@gio910-biz.vercel.app>").trim();
 
 const ALLOWED_ORIGINS = new Set([
-  "https://gio910.biz.id",
-  "https://www.gio910.biz.id",
+  "https://gio910-biz.vercel.app",
+  "https://www.gio910-biz.vercel.app",
   "https://gio910-jv38.vercel.app",
   "https://gio910.vercel.app",
   "https://gio910gerai.vercel.app",
@@ -50,7 +50,7 @@ const ALLOWED_ORIGINS = new Set([
 
 function corsHeaders(req: Request): Record<string, string> {
   const origin = req.headers.get("origin") || "";
-  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://gio910.biz.id";
+  const allowOrigin = ALLOWED_ORIGINS.has(origin) ? origin : "https://gio910-biz.vercel.app";
   return {
     "Access-Control-Allow-Origin": allowOrigin,
     "Access-Control-Allow-Methods": "GET,POST,OPTIONS",
@@ -238,7 +238,7 @@ async function sendViaGmailSmtp(toEmail: string, subject: string, textBody: stri
     const greet = await readReply();
     if (greet.code !== 220) throw new Error(`SMTP greeting ${greet.code}`);
 
-    await cmd("EHLO gio910.biz.id", [250]);
+    await cmd("EHLO gio910-biz.vercel.app", [250]);
     await cmd("AUTH LOGIN", [334]);
     await cmd(toBase64Utf8(GMAIL_USER), [334]);
     await cmd(toBase64Utf8(GMAIL_APP_PASSWORD), [235]);
@@ -582,7 +582,7 @@ Deno.serve(async (req: Request) => {
         "Kode ini berlaku selama 5 menit dan hanya dapat digunakan satu kali.",
         "Jangan bagikan kode OTP ini kepada siapa pun, termasuk pihak yang mengaku admin.",
         "",
-        "— Sistem Keamanan Zero-Trust PT GIO910 (https://gio910.biz.id)",
+        "— Sistem Keamanan Zero-Trust PT GIO910 (https://gio910-biz.vercel.app)",
       ].join("\n");
 
       let delivery = "queued";

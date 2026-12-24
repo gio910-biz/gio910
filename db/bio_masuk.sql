@@ -133,3 +133,64 @@ $fn$;
 
 GRANT EXECUTE ON FUNCTION public.gio_masuk_bio(jsonb, jsonb, text) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.gio_simpan_bio(text, jsonb, jsonb) TO anon, authenticated;
+
+-- LOGIN OTP: kode6 digit dari email (kirim via edge gio910-auth /send-otp dengan identifier akun)
+-- → server memverifikasi otp_codes → menerbitkan token sesi. Tanpa mengetik email di sisi klien.
+CREATE OR REPLACE FUNCTION public.gio_masuk_otp(p_identifier text, p_kode text, p_ua text DEFAULT '')
+RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path TO 'public'
+AS $fn$
+DECLARE
+  v_now TIMESTAMPTZ := clock_timestamp();
+  v_u public.users%ROWTYPE;
+  v_o public.otp_codes%ROWTYPE;
+  v_token text;
+BEGIN
+  IF COALESCE(p_identifier, '') = '' OR COALESCE(p_kode, '') = '' THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Akun dan kode OTP wajib diisi.');
+  END IF;
+
+  SELECT * INTO v_u FROM public.users
+  WHERE is_active AND (
+        lower(email) = lower(trim(p_identifier))
+     OR entity_code = trim(p_identifier)
+     OR id::text = trim(p_identifier))
+  LIMIT 1;
+  IF v_u.id IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Akun tidak ditemukan atau tidak aktif.');
+  END IF;
+
+  SELECT * INTO v_o FROM public.otp_codes
+  WHERE lower(email) = lower(v_u.email)
+    AND code = trim(p_kode)
+    AND status = 'pending'
+    AND expires_at > v_now
+  ORDER BY created_at DESC
+  LIMIT 1;
+  IF v_o.id IS NULL THEN
+    RETURN jsonb_build_object('ok', false, 'error', 'Kode OTP tidak cocok atau sudah kedaluwarsa.');
+  END IF;
+
+  UPDATE public.otp_codes SET status = 'used', used_at = v_now WHERE id = v_o.id;
+
+  UPDATE public.sessions SET status = 'revoked' WHERE user_id = v_u.id AND status = 'active';
+  INSERT INTO public.sessions (user_id, token, refresh_token, status, user_agent, device_info, expires_at)
+  VALUES (v_u.id,
+          replace(gen_random_uuid()::text, '-', ''),
+          replace(gen_random_uuid()::text, '-', ''),
+          'active', left(COALESCE(p_ua, ''), 300),
+          '{"metode":"otp-email"}'::jsonb, v_now + interval '12 hours')
+  RETURNING token INTO v_token;
+
+  UPDATE public.users SET last_login_at = v_now, login_attempts = 0, locked_until = NULL
+  WHERE id = v_u.id;
+
+  RETURN jsonb_build_object(
+    'ok', true, 'token', v_token,
+    'user', jsonb_build_object('id', v_u.id, 'email', v_u.email, 'name', v_u.name,
+                               'role', v_u.role, 'entity', v_u.entity_code)
+  );
+END;
+$fn$;
+
+GRANT EXECUTE ON FUNCTION public.gio_masuk_otp(text, text, text) TO anon, authenticated;

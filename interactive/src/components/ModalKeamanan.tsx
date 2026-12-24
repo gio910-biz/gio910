@@ -148,6 +148,35 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
     }
   };
 
+  // ── Cadangan: OTP ke email TANPA mengetik email (akun teringat di perangkat) ──
+  const [uidTeringat] = useState(() => {
+    try { return localStorage.getItem("gio_uid_terakhir") || ""; } catch { return ""; }
+  });
+  const [idManual, setIdManual] = useState("");
+  const [kodeOtp, setKodeOtp] = useState("");
+  const [siapKode, setSiapKode] = useState(false);
+  const [memuatOtp, setMemuatOtp] = useState(false);
+  const [pesanOtp, setPesanOtp] = useState("");
+  // Edge memahami email/UUID — email diambil sistem dari akun teringat (pengguna tidak mengetik).
+  const idOtp = uidTeringat ? emailDariId(uidTeringat) || uidTeringat : idManual.trim();
+  const kirimOtpAwal = async () => {
+    if (!idOtp) { setPesanOtp("Masukkan ID atau email akun (sekali saja untuk perangkat baru)."); return; }
+    setMemuatOtp(true); setPesanOtp(""); setSiapKode(false);
+    const r = await useSesi.getState().kirimOTPNyata(idOtp);
+    setMemuatOtp(false);
+    setPesanOtp(r.pesan);
+    if (r.ok) setSiapKode(true);
+  };
+  const masukDenganOtp = async () => {
+    if (!kodeOtp.trim()) { setPesanOtp("Masukkan kode 6 digit dari email Anda."); return; }
+    setMemuatOtp(true); setPesanOtp("");
+    const r = await useSesi.getState().masukOtp(idOtp, kodeOtp.trim());
+    setMemuatOtp(false);
+    if (!r.ok) { setPesanOtp(r.error ?? "Gagal memverifikasi kode."); return; }
+    if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
+    setLangkah(1);
+  };
+
   const hasilGeo = useMemo(() => cocokkanGeofence(lat, lng), [lat, lng]);
 
   const nyalakanKamera = async () => {
@@ -455,6 +484,44 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
                 </button>
               </div>
               {pesanBio && <p style={{ marginTop: 6, fontSize: 13, opacity: 0.85 }}>{pesanBio}</p>}
+            </div>
+            {/* KARTU OTP — cadangan ke-2: kode ke email, TANPA mengetik email */}
+            <div className="portal-form" style={{ border: "1px dashed rgba(255,200,90,.5)", borderRadius: 12, padding: 14, marginBottom: 12, background: "rgba(255,190,80,.05)" }}>
+              <div className="bio-step-head">
+                <b>📧 Masuk dengan Kode OTP</b>
+                <span className="portal-badge warn">Cadangan</span>
+              </div>
+              <p className="portal-note" style={{ marginTop: 6 }}>
+                Kode 6 digit dikirim otomatis ke email terdaftar akun — Anda tidak perlu mengetik email di awal.
+              </p>
+              {uidTeringat ? (
+                <p style={{ fontSize: 13, opacity: 0.85, marginTop: 4 }}>
+                  Akun teringat di perangkat ini: <b>{emailDariId(uidTeringat) || uidTeringat}</b> ({uidTeringat})
+                </p>
+              ) : (
+                <label className="portal-field">
+                  <span>ID atau email akun (sekali untuk perangkat baru)</span>
+                  <input className="portal-input" value={idManual} onChange={(e) => setIdManual(e.target.value)} placeholder="OWN1 atau nama@holding-investasi.id" />
+                </label>
+              )}
+              {siapKode && (
+                <label className="portal-field">
+                  <span>Kode 6 digit dari email</span>
+                  <input className="portal-input" inputMode="numeric" maxLength={6} value={kodeOtp} onChange={(e) => setKodeOtp(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
+                </label>
+              )}
+              <div className="portal-actions" style={{ marginTop: 8 }}>
+                {!siapKode ? (
+                  <button type="button" className="portal-btn" disabled={memuatOtp || !idOtp} onClick={() => void kirimOtpAwal()}>
+                    {memuatOtp ? "Mengirim…" : "Kirim Kode ke Email"}
+                  </button>
+                ) : (
+                  <button type="button" className="portal-btn primary" disabled={memuatOtp || kodeOtp.length < 6} onClick={() => void masukDenganOtp()}>
+                    {memuatOtp ? "Memverifikasi…" : "Masuk dengan Kode"}
+                  </button>
+                )}
+              </div>
+              {pesanOtp && <p style={{ fontSize: 13, opacity: 0.85, marginTop: 6 }}>{pesanOtp}</p>}
             </div>
             {/* CADANGAN — email + sandi */}
             <div className="portal-form" style={{ opacity: 0.95 }}>
