@@ -9,7 +9,7 @@ Folder `dao/` berisi panduan dan seluruh script siap pakai untuk menjalankan **d
 ## Bagian 1 — Panduan Hybrid DAO (Supabase + Vercel + Snapshot + Safe)
 
 ### Cara Kerja
-1. **Operasional Harian Tetap di Portal Vercel + Supabase (`gio910gerai.io` / `gio910-jv38.vercel.app`):**
+1. **Operasional Harian Tetap di Portal Vercel + Supabase (`gio910-biz.vercel.app`):**
    - Staf, Manajer, Finance, Auditor, dan Pemilik tetap login memakai **OTP Email / PIN** di Supabase Postgres (`gio910-api`) dan bekerja seperti biasa di portal.
 2. **Keputusan Besar di Snapshot (`gio910gerai.eth`):**
    - Proposal strategis/pencairan kas diputuskan lewat voting di **Snapshot** (gratis tanpa gas fee, hanya tanda tangan dompet Web3).

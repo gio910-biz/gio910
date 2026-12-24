@@ -152,7 +152,7 @@ export const SALURAN_RESMI = [
   { label: "Freename Web3 & Custom TLD (.gio910)", url: "https://freename.com/home?ref=workshops-stored-textiles", kat: "Web3" },
   { label: "WordPress Publikasi Resmi", url: "https://gio910gerai.wordpress.com/", kat: "Media" },
   { label: "Gerai Storefront Mandiri", url: "https://gio910-biz.vercel.app/#gerai", kat: "Niaga" },
-  { label: "Preview Game · Ruang Pasar 183 Level", url: "https://gio910-game.vercel.app/", kat: "Edukasi" },
+  { label: "Preview Game · Ruang Pasar 183 Level", url: "/halaman/analisa/", kat: "Edukasi" },
   { label: "Bagan Organisasi 183 Resmi", url: "https://gio910-biz.vercel.app/#org", kat: "Korporat" },
   { label: "Pusat Ekosistem Terpadu", url: "https://gio910-biz.vercel.app/#ekosistem", kat: "Korporat" },
   { label: "GIO910 Investment OS", url: "https://gio910-biz.vercel.app/#investasi", kat: "Enterprise" },

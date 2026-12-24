@@ -185,7 +185,7 @@ export function Gerai() {
           <Card title="🔥 Pilihan Unggulan & Pratinjau Gratis" className="portal-mt">
             <div className="portal-actions">
               <button type="button" className="portal-btn primary" onClick={() => setTab("katalog")}>Buka Katalog Lengkap 22 Produk →</button>
-              <a className="portal-btn ok" href="https://gio910-game.vercel.app/" target="_blank" rel="noreferrer">▶ Preview Game Ruang Pasar (Gratis) ↗</a>
+              <a className="portal-btn ok" href="/halaman/analisa/" target="_blank" rel="noreferrer">▶ Preview Game Ruang Pasar (Gratis) ↗</a>
               <button type="button" className="portal-btn" onClick={() => pergi("karir")}>🎯 Karir &amp; Rotasi Divisi GIO910 →</button>
             </div>
           </Card>
@@ -543,7 +543,7 @@ TOTAL                  59.940
 Tunai                  100.000
 Kembali                40.060
 ${"=".repeat(30)}
-Terima kasih · gio910.biz.id`}
+Terima kasih · GIO910`}
               </pre>
               <p className="portal-note portal-mt">Buka shift untuk mencetak struk sesungguhnya.</p>
             </Card>

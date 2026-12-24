@@ -56,7 +56,7 @@ export type ItemNav = { label: string; href: string; judul: string; id?: string 
 const PETA: Record<string, string> = {
   "/": "kantor", "/ekosistem": "ekosistem", "/organisasi": "org", "/karir": "karir",
   "/absen": "absen", "/direktori": "direktori", "/unduh": "unduh",
-  "/cermin": "ext:https://gio910-portal-cermin-xi.vercel.app/",
+  "/cermin": "ext:https://gio910-portal-cermin.vercel.app/",
   "/gerai": "gerai", "/afiliasi": "gerai", "/pesanan": "gerai",
   "/vending": "vending", "/lokal": "lokal", "/panduan": "vending",
   "/lokasi": "tampil=lokasi-gio910.html", "/kasir": "tampil=Menu-Kasir-GIO910.html",

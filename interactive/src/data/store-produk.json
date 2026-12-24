@@ -362,11 +362,11 @@
   "description": "Radar pasar BEI, penyaring saham, analisis dan notifikasi simulasi. Portofolio pribadi tetap gratis. Data dapat tertunda. Bukan rekomendasi investasi.",
   "specifications": {
    "plan": "terminal_pro",
-   "order_url": "https://analisa.gio910.biz.id/pro.html",
+   "order_url": "/halaman/analisa-pro/analisa-pro.html",
    "auto_debit": false,
    "status_rilis": "Langganan manual melalui Terminal Pro",
    "period_months": 1,
-   "free_portfolio": "https://analisa.gio910.biz.id/?portofolio=1",
+   "free_portfolio": "/halaman/analisa/",
    "payment_method": "manual_bank_transfer",
    "checkout_enabled": false
   },
@@ -388,11 +388,11 @@
   "description": "Radar pasar BEI, penyaring saham, analisis dan notifikasi simulasi. Portofolio pribadi tetap gratis. Data dapat tertunda. Bukan rekomendasi investasi.",
   "specifications": {
    "plan": "terminal_pro",
-   "order_url": "https://analisa.gio910.biz.id/pro.html",
+   "order_url": "/halaman/analisa-pro/analisa-pro.html",
    "auto_debit": false,
    "status_rilis": "Langganan manual melalui Terminal Pro",
    "period_months": 12,
-   "free_portfolio": "https://analisa.gio910.biz.id/?portofolio=1",
+   "free_portfolio": "/halaman/analisa/",
    "payment_method": "manual_bank_transfer",
    "checkout_enabled": false
   },
