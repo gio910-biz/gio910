@@ -16,7 +16,6 @@ const ALLOWED_ORIGINS = new Set([
   '',
   'https://www.',
   'https://gio910-biz.vercel.app',
-  'https://gio910.biz.id',
 ]);
 
 function setHeaders(req, res) {

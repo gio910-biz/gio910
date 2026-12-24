@@ -391,7 +391,7 @@ export function Gerai() {
         <Modal title={detail.nama} tutup={() => setDetail(null)}>
           {(() => {
             const s = STORE[detail.sku];
-            // Semua foto diarahkan ke path lokal (gio910.biz.id diblokir pendaftar; file ada di deploy/)
+            // Semua foto diarahkan ke path lokal (domain lama diblokir pendaftar; file ada di deploy/)
             const foto = [...new Set([...(s?.images ?? []).map(lokalGambar), ...kandidatGambar(detail)])]
               .filter((f) => !f.startsWith("http") || f.includes("gio910-biz.vercel.app"))
               .slice(0, 6);

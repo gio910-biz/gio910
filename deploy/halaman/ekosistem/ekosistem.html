@@ -319,7 +319,7 @@ table, pre, code {
     async function loadTelemetry(){const tb=document.getElementById('conn-tbody');try{let r=await fetch('/api/ops/public/scorecard',{signal:AbortSignal.timeout(9000)});if(!r.ok)throw Error();let j=await r.json();if(!Array.isArray(j.connectors)||!j.connectors.length)throw Error();tb.replaceChildren();for(const x of j.connectors){let tr=tb.insertRow();for(let v of [x.name,x.category,x.arena_status,x.runtime_mode,x.summary])tr.insertCell().textContent=v??'—'}}catch{tb.innerHTML='<tr><td colspan="5">Rincian konektor tidak tersedia untuk sesi ini.</td></tr>'}}
     (function setupCrossDomainSso(){
       const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-      const GIO_HOSTS=new Set(["gio910-portal-cermin.vercel.app","salimslametin.vercel.app","gio910-biz.vercel.app","www.gio910-biz.vercel.app","gio910-biz.vercel.app/kendali.html","gio910.biz.id","www.gio910.biz.id"]);
+      const GIO_HOSTS=new Set(["gio910-portal-cermin.vercel.app","salimslametin.vercel.app","gio910-biz.vercel.app","www.gio910-biz.vercel.app","gio910-biz.vercel.app/kendali.html"]);
       function getTok(){
         try{const h=JSON.parse(sessionStorage.getItem("hi_session_v1")||"null");if(h&&h.token&&UUID_RE.test(h.token))return h.token;}catch(_){}
         try{const m=JSON.parse(sessionStorage.getItem("kai_supa_sessions_v1")||"{}");const k=Object.keys(m);if(k.length&&UUID_RE.test(k[k.length-1]))return k[k.length-1];}catch(_){}

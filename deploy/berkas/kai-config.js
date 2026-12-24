@@ -73,7 +73,7 @@ window.__KAI_RCOS_FLAGS__ = {
   careerPortalPath: '/halaman/karir/karir.html',
   parameterHubPath: '/halaman/parameter/parameter.html',
   primaryDomain: 'https://gio910-biz.vercel.app',
-  fleetDomains: ['', 'https://gio910-biz.vercel.app', 'https://gio910.biz.id'],
+  fleetDomains: ['', 'https://gio910-biz.vercel.app'],
   wordpressSites: {
     gerai: 'https://gio910gerai.wordpress.com',
     restApiGerai: 'https://public-api.wordpress.com/wp/v2/sites/gio910gerai.wordpress.com/posts'

@@ -148,7 +148,6 @@ module.exports = async function handler(req, res) {
     fleet_domains: [
       "",
       "https://gio910-biz.vercel.app",
-      "https://gio910.biz.id",
     ],
     time_wib: nowWibIso(),
   });
