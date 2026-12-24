@@ -4,6 +4,14 @@ import "./index.css";
 import App from "./App";
 import { useSesi } from "./lib/sesi";
 
+// Lapisan proteksi konten (satu sumber: /aset/proteksi.js) — blokir salinan tak sah.
+(() => {
+  const el = document.createElement("script");
+  el.src = "/aset/proteksi.js";
+  el.defer = true;
+  document.head.appendChild(el);
+})();
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
