@@ -108,6 +108,55 @@ function LayarKunci({ rute }: { rute: string }) {
   );
 }
 
+/** Layar wajib e-KYC: tier pengendali (Pemilik/Direktur/Manajemen) harus terverifikasi dulu.
+ *  Penyetuju sementara = Pemilik (Konsol Review e-KYC) — HR belum berakses, jadi tidak ada antrean HR. */
+function LayarWajibKYC() {
+  const hak = useSesi((s) => s.hak);
+  const uid = useSesi((s) => s.uidLogin);
+  const kyc = useSesi((s) => (uid ? s.kycById[uid] : undefined));
+  const status = kyc?.status ?? "belum";
+  const gayaTombol = {
+    marginTop: 14, padding: "11px 26px", borderRadius: 10,
+    border: "1px solid rgba(255,255,255,.28)", background: "rgba(255,255,255,.09)",
+    color: "inherit", cursor: "pointer", fontSize: 15.5, fontWeight: 600, marginLeft: 10,
+  } as const;
+  return (
+    <main className="portal-page">
+      <div className="portal-wrap" style={{ maxWidth: 640, textAlign: "center", padding: "72px 20px" }}>
+        <div style={{ fontSize: 46 }}>🪪</div>
+        <h1 style={{ marginTop: 10 }}>e-KYC wajib untuk akses ini</h1>
+        <p style={{ opacity: 0.78, lineHeight: 1.65 }}>
+          {status === "belum" &&
+            "Akun tier pengendali harus terverifikasi e-KYC (wajah, suara, & dokumen identitas) sebelum membuka halaman internal. Daftarkan sekarang — butuh beberapa menit."}
+          {status === "menunggu_hr" &&
+            "Dokumen Anda sudah masuk dan menunggu persetujuan PEMILIK. Pemilik menyetujui lewat Konsol Review e-KYC — tidak ada antrean HR (akun HR belum berakses)."}
+          {status === "ditolak" &&
+            "Dokumen e-KYC Anda ditolak. Periksa kembali data & dokumen, lalu ajukan ulang."}
+        </p>
+        <p style={{ fontSize: 13, opacity: 0.62, marginTop: 4 }}>
+          Sesi Anda: {hak?.jabatan || "-"} · {hak?.unit || "-"} · tier {hak?.tier || "-"} · status e-KYC: <b>{status}</b>
+        </p>
+        <div>
+          <button
+            type="button"
+            onClick={() => useSesi.getState().bukaModal({ mode: "kyc" })}
+            style={{ ...gayaTombol, background: "rgba(80,200,120,.16)", border: "1px solid rgba(120,230,160,.5)" }}
+          >
+            {status === "menunggu_hr" ? "Buka e-KYC & pantau status" : status === "ditolak" ? "Perbaiki & ajukan ulang" : "Daftar e-KYC sekarang"}
+          </button>
+          <button
+            type="button"
+            onClick={() => void useSesi.getState().keluarServer()}
+            style={gayaTombol}
+          >
+            Keluar
+          </button>
+        </div>
+      </div>
+    </main>
+  );
+}
+
 export default function App() {
   const rute = useRute();
   const hak = useSesi((s) => s.hak);
@@ -116,9 +165,17 @@ export default function App() {
   const ruteGerbang =
     rute === "tampil" ? ruteGerbangTampil(location.hash) : rute;
   const terkunci = keputusanRute(ruteGerbang, hak, login) !== null;
+  // Rute publik = bisa dibuka tanpa login sama sekali → tidak kena gate e-KYC.
+  const publik = keputusanRute(ruteGerbang, null, false) === null;
+  const uid = useSesi((s) => s.uidLogin);
+  const kycStatus = useSesi((s) => (uid ? s.kycById[uid]?.status : undefined)) ?? "belum";
+  const tierTinggi = ["Pemilik", "Direktur", "Manajemen"].includes(hak?.tier ?? "");
+  const memeriksaSesi = login && !hak;
+  const wajibKYC =
+    !publik && login && !!hak && !memeriksaSesi && tierTinggi && kycStatus !== "terverifikasi";
   return (
     <Shell rute={rute}>
-      {terkunci ? <LayarKunci rute={ruteGerbang} /> : <Halaman rute={rute} />}
+      {terkunci ? <LayarKunci rute={ruteGerbang} /> : wajibKYC ? <LayarWajibKYC /> : <Halaman rute={rute} />}
     </Shell>
   );
 }

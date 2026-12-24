@@ -84,6 +84,8 @@ interface KeadaanSesi {
 
   /** Token sesi server (gio_masuk) — sumber identitas login yang sesungguhnya. */
   tokenServer: string | null;
+  /** uid (entity) pemilik sesi server — dasar pengecekan e-KYC wajib tier tinggi. */
+  uidLogin: string | null;
   /** null = belum ada hak dari server → semua halaman non-publik tertutup. */
   hak: HakSesi | null;
   /** Hasil absensi terakhir ke server (gio_complete_entry / fn_clock_out) — dilaporkan apa adanya. */
@@ -145,11 +147,16 @@ async function panggilAuth(
 }
 
 function kycAwal(): Record<string, ProfilKYC> {
+  let map: Record<string, ProfilKYC> = {};
+  let dariLokal = false;
   try {
     const tersimpan = JSON.parse(localStorage.getItem(KUNCI_KYC) ?? "null");
-    if (tersimpan && typeof tersimpan === "object") return tersimpan;
+    if (tersimpan && typeof tersimpan === "object" && Object.keys(tersimpan).length > 0) {
+      map = tersimpan;
+      dariLokal = true;
+    }
   } catch { /* abaikan */ }
-  const map: Record<string, ProfilKYC> = {};
+  if (!dariLokal) {
   ORANG.forEach((o, idx) => {
     const terverifikasi = idx < 38 || ["OWN1", "CLEVEL1", "CLEVEL2", "CLEVEL3", "ST-24"].includes(o.id);
     const menunggu = !terverifikasi && idx % 9 === 0;
@@ -167,6 +174,16 @@ function kycAwal(): Record<string, ProfilKYC> {
       diperbarui: "2026-12-22T07:15:00.000Z",
     };
   });
+  }
+  // Pemilik (OWN1) telah menyerahkan dokumen KYC & mengesahkan sendiri → selalu terverifikasi,
+  // termasuk bila data lama di localStorage menyimpan status lain.
+  if (map["OWN1"]) {
+    map["OWN1"].status = "terverifikasi";
+    map["OWN1"].jenisDok = "KTP";
+    map["OWN1"].wajahTerdaftar = true;
+    map["OWN1"].suaraTerdaftar = true;
+    map["OWN1"].sampelSuara = 2;
+  }
   return map;
 }
 
@@ -261,6 +278,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
   hasilAbsenServer: null,
   hak: null,
   kycById: kycAwal(),
+  uidLogin: null,
   sandiHash: (() => {
     try { return JSON.parse(localStorage.getItem(KUNCI_SANDI) ?? "{}") || {}; } catch { return {}; }
   })(),
@@ -469,8 +487,8 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
         return { ok: false, error: r?.error || r?.message || "Server tidak merespons. Coba lagi." };
       }
       try { localStorage.setItem(KUNCI_TOKEN, r.token); } catch { /* mode privat */ }
-      set({ tokenServer: r.token, hasilAbsenServer: null, hak: null });
       const u = r.user as { email?: string; role?: string; entity?: string } | undefined;
+      set({ tokenServer: r.token, hasilAbsenServer: null, hak: null, uidLogin: u?.entity ?? null });
       get().catatAudit(`Login server terverifikasi (${u?.email ?? email}${u?.role ? ` · ${u.role}` : ""})`, "SSO Server");
       // Ambil hak (tier + job desk + modul) dari gio_sesi supaya gerbang terbuka sesuai peran.
       void get().periksaSesiServer();
@@ -486,6 +504,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
     try {
       const r = (await db.rpc("gio_sesi", { p_token: t })) as {
         ok?: boolean;
+        user?: { entity?: string };
         hak?: { tier?: string; jabatan?: string; unit?: string; akses?: string[] };
       };
       if (r?.ok === true) {
@@ -494,6 +513,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
           hak: h
             ? { tier: h.tier ?? "", jabatan: h.jabatan ?? "", unit: h.unit ?? "", akses: h.akses ?? [] }
             : null,
+          uidLogin: r.user?.entity ?? get().uidLogin,
         });
         return true;
       }
@@ -501,7 +521,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
     // Token ditolak server (kedaluwarsa/dicabut) → buang, jangan percaya lokal.
     try { localStorage.removeItem(KUNCI_TOKEN); } catch { /* abaikan */ }
     const adaSesi = !!get().sesi;
-    set({ tokenServer: null, hasilAbsenServer: null, hak: null });
+    set({ tokenServer: null, hasilAbsenServer: null, hak: null, uidLogin: null });
     if (adaSesi) {
       try { localStorage.removeItem(KUNCI_SESI); } catch { /* abaikan */ }
       sessionStorage.removeItem("hi_session_v1");
@@ -516,7 +536,7 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
   keluarServer: async () => {
     const t = get().tokenServer;
     try { localStorage.removeItem(KUNCI_TOKEN); } catch { /* abaikan */ }
-    set({ tokenServer: null, hasilAbsenServer: null, hak: null });
+    set({ tokenServer: null, hasilAbsenServer: null, hak: null, uidLogin: null });
     if (t) {
       try { await db.rpc("gio_keluar", { p_token: t }); } catch { /* abaikan */ }
     }

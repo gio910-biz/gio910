@@ -637,9 +637,9 @@ function WizardKYC({ tabAwal = "wajah" }: { tabAwal?: "wajah" | "suara" | "dokum
     <div className="portal-modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && tutupModal()}>
       <section className="portal-modal bio-modal" role="dialog" aria-modal="true" aria-label="Pendaftaran e-KYC dan Biometrik">
         <button type="button" className="portal-modal-close" aria-label="Tutup" onClick={tutupModal}><X size={18} /></button>
-        <h2>🪪 Pendaftaran Biometrik e-KYC &amp; Konsol Review HR</h2>
+        <h2>🪪 Pendaftaran Biometrik e-KYC &amp; Konsol Review Pemilik</h2>
         <p className="portal-muted" style={{ fontSize: 12 }}>
-          Kelola vektor wajah 128-D, rekaman 2 frasa voiceprint, dokumen identitas bermasking privasi, serta persetujuan HR untuk 183 posisi SDM.
+          Kelola vektor wajah 128-D, rekaman 2 frasa voiceprint, dokumen identitas bermasking privasi, serta persetujuan PEMILIK (HR menyusul setelah akun HR aktif & terverifikasi e-KYC).
         </p>
 
         <div className="portal-form-row" style={{ marginTop: 10 }}>
@@ -663,7 +663,7 @@ function WizardKYC({ tabAwal = "wajah" }: { tabAwal?: "wajah" | "suara" | "dokum
           <button type="button" aria-current={tab === "wajah" || undefined} onClick={() => setTab("wajah")}>1 · Wajah 128-D</button>
           <button type="button" aria-current={tab === "suara" || undefined} onClick={() => setTab("suara")}>2 · Voiceprint (2x)</button>
           <button type="button" aria-current={tab === "dokumen" || undefined} onClick={() => setTab("dokumen")}>3 · KTP / KIA / Paspor</button>
-          <button type="button" aria-current={tab === "hr" || undefined} onClick={() => setTab("hr")}>4 · Review HR ({Object.values(kycById).filter((k) => k.status === "menunggu_hr").length})</button>
+          <button type="button" aria-current={tab === "hr" || undefined} onClick={() => setTab("hr")}>4 · Review Pemilik ({Object.values(kycById).filter((k) => k.status === "menunggu_hr").length})</button>
         </div>
 
         {tab === "wajah" && (
@@ -729,18 +729,24 @@ function WizardKYC({ tabAwal = "wajah" }: { tabAwal?: "wajah" | "suara" | "dokum
                 type="button"
                 className="portal-btn"
                 onClick={() => {
+                  const tier = useSesi.getState().hak?.tier;
+                  const langsung = tier === "Pemilik"; // Pemilik = penyetuju → tidak mengantre sendiri
                   simpanKYC(uid, {
                     jenisDok,
                     nomorMask: maskNomorIdentitas(nomor || "3174000012340001"),
                     kewarganegaraan: kwn,
                     wajahTerdaftar: true,
                     skorWajah: 97.9,
-                    status: "menunggu_hr",
+                    status: langsung ? "terverifikasi" : "menunggu_hr",
                   });
-                  setInfo(`Dokumen ${jenisDok} ${uid} masuk ke antrean Review HR.`);
+                  setInfo(
+                    langsung
+                      ? `✓ e-KYC ${uid} disahkan langsung oleh Pemilik & siap dipakai.`
+                      : `Dokumen ${jenisDok} ${uid} masuk ke antrean Review Pemilik.`
+                  );
                 }}
               >
-                Ajukan ke Review HR
+                {useSesi.getState().hak?.tier === "Pemilik" ? "Sahkan & Aktifkan (Pemilik)" : "Ajukan ke Review Pemilik"}
               </button>
               <button
                 type="button"
@@ -771,7 +777,7 @@ function WizardKYC({ tabAwal = "wajah" }: { tabAwal?: "wajah" | "suara" | "dokum
               <input className="portal-input" style={{ maxWidth: 260 }} value={cariHR} onChange={(e) => setCariHR(e.target.value)} placeholder="Cari personel…" />
               <select className="portal-select" style={{ maxWidth: 180 }} value={saringHR} onChange={(e) => setSaringHR(e.target.value)}>
                 <option value="semua">Semua status (183)</option>
-                <option value="menunggu_hr">Menunggu HR</option>
+                <option value="menunggu_hr">Menunggu Pemilik</option>
                 <option value="terverifikasi">Terverifikasi</option>
                 <option value="belum">Belum daftar</option>
                 <option value="ditolak">Ditolak</option>
@@ -779,7 +785,7 @@ function WizardKYC({ tabAwal = "wajah" }: { tabAwal?: "wajah" | "suara" | "dokum
             </div>
             <div className="portal-table-wrap portal-scroll" style={{ maxHeight: 280 }}>
               <table className="portal-table">
-                <thead><tr><th>ID</th><th>Nama</th><th>Dokumen</th><th>Status</th><th>Tindakan HR</th></tr></thead>
+                <thead><tr><th>ID</th><th>Nama</th><th>Dokumen</th><th>Status</th><th>Tindakan Pemilik</th></tr></thead>
                 <tbody>
                   {daftarHR.slice(0, 45).map((o) => {
                     const k = kycById[o.id];
