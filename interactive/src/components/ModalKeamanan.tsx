@@ -9,7 +9,7 @@ import {
   sha256Hex,
   useSesi,
 } from "../lib/sesi";
-import { vektorWajahDariVideo, vektorSuaraDariBuffer, rekamSuara as rekamSuaraBio, lokasiOtomatis } from "../lib/biometrik";
+import { vektorWajahDariVideo, muatModelWajah, vektorSuaraDariBuffer, rekamSuara as rekamSuaraBio, lokasiOtomatis } from "../lib/biometrik";
 import { unduh } from "./shell";
 
 const FRASA_SUARA = [
@@ -138,6 +138,8 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
   const pindaiWajah = async () => {
     setMemuatWiz(true); setPesanWiz("Memuat model wajah…");
     try {
+      // Model dimuat dulu SEBELUM kamera menyala — memori tidak menumpuk bersamaan (penyebab force-close di HP).
+      await muatModelWajah();
       if (!streamRef.current) await nyalakanKameraWiz();
       const video = videoWizRef.current;
       if (!video) throw new Error("Kamera tidak dapat diakses — izinkan akses kamera lalu coba lagi.");
@@ -146,8 +148,8 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
         f();
       });
       let wajah: number[] | null = null;
-      for (let coba = 0; coba < 5 && !wajah; coba++) {
-        setPesanWiz(`Menangkap wajah… (percobaan ${coba + 1}/5) — arahkan wajah ke kamera`);
+      for (let coba = 0; coba < 3 && !wajah; coba++) {
+        setPesanWiz(`Menangkap wajah… (percobaan ${coba + 1}/3) — arahkan wajah ke kamera`);
         await new Promise((r) => setTimeout(r, 900));
         wajah = await vektorWajahDariVideo(video);
       }

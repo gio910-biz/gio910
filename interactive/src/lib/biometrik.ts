@@ -16,10 +16,14 @@ async function muatLibFaceAPI(): Promise<FaceAPI> {
 
 export async function muatModelWajah(): Promise<void> {
   if (modelSiap) return;
-  const api = await muatLibFaceAPI();
-  await api.nets.tinyFaceDetector.loadFromUri("/model");
-  await api.nets.faceLandmark68Net.loadFromUri("/model");
-  await api.nets.faceRecognitionNet.loadFromUri("/model");
+  try {
+    const api = await muatLibFaceAPI();
+    await api.nets.tinyFaceDetector.loadFromUri("/model");
+    await api.nets.faceLandmark68Net.loadFromUri("/model");
+    await api.nets.faceRecognitionNet.loadFromUri("/model");
+  } catch {
+    throw new Error("Gagal memuat model wajah — tutup tab/aplikasi lain untuk bebaskan memori, lalu coba lagi.");
+  }
   modelSiap = true;
 }
 
@@ -28,7 +32,7 @@ export async function vektorWajahDariVideo(video: HTMLVideoElement): Promise<num
   await muatModelWajah();
   const api = await muatLibFaceAPI();
   const det = await api
-    .detectAllFaces(video, new api.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 }))
+    .detectAllFaces(video, new api.TinyFaceDetectorOptions({ inputSize: 160, scoreThreshold: 0.4 }))
     .withFaceLandmarks()
     .withFaceDescriptors();
   if (!det.length) return null;
