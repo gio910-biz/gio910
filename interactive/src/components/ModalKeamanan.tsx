@@ -45,6 +45,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
 
   // Langkah 1: Wajah Live / Simulator 128-D
   const videoRef = useRef<HTMLVideoElement>(null);
+  const videoWizRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [kameraAktif, setKameraAktif] = useState(false);
   const [wajahSiap, setWajahSiap] = useState(false);
@@ -83,26 +84,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
 
   const akun = ANGGOTA_ID[uid] ?? ORANG[0];
   const kyc = kycById[akun.id];
-  const masukKeServer = async () => {
-    setGalatLogin("");
-    if (!email.trim() || !sandi) {
-      setGalatLogin("Email dan sandi wajib diisi.");
-      return;
-    }
-    setMemuatMasuk(true);
-    const r = await useSesi.getState().masukServer(email.trim(), sandi);
-    setMemuatMasuk(false);
-    if (!r.ok) {
-      setGalatLogin(r.error ?? "Gagal masuk. Coba lagi.");
-      return;
-    }
-    if (r.uid && ANGGOTA_ID[r.uid]) {
-      setUid(r.uid);
-      setWajahSiap(false);
-      setSuaraSiap(false);
-    }
-    setLangkah(1);
-  };
 
   // ── Cadangan: OTP ke email TANPA mengetik email (akun teringat di perangkat) ──
   const [uidTeringat] = useState(() => {
@@ -157,9 +138,9 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
   const pindaiWajah = async () => {
     setMemuatWiz(true); setPesanWiz("Memuat model wajah…");
     try {
-      if (!streamRef.current) await nyalakanKamera();
-      const video = videoRef.current;
-      if (!video) throw new Error("Kamera tidak tersedia di perangkat ini.");
+      if (!streamRef.current) await nyalakanKameraWiz();
+      const video = videoWizRef.current;
+      if (!video) throw new Error("Kamera tidak dapat diakses — izinkan akses kamera lalu coba lagi.");
       await new Promise<void>((r) => {
         const f = () => (video.readyState >= 2 ? r() : requestAnimationFrame(f));
         f();
@@ -282,8 +263,21 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
         if (videoRef.current) videoRef.current.srcObject = st;
       }, 40);
     } catch {
-      pindaiSimulasi();
-      setPesanKamera("Kamera fisik tidak tersedia di lingkungan ini — pemindai biometrik 128-D terverifikasi.");
+      setGalat("Kamera tidak dapat diakses — izinkan akses kamera (ikon gembok di address bar), lalu aktifkan lagi. Tanpa kamera asli, wajah tidak dapat diverifikasi terhadap KTP.");
+      stopKamera();
+    }
+  };
+
+  // Kamera khusus wizard masuk — ref terpisah dari video struktur absen, TANPA simulasi cadangan.
+  const nyalakanKameraWiz = async () => {
+    try {
+      const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user", width: 480, height: 320 } });
+      streamRef.current = st;
+      window.setTimeout(() => {
+        if (videoWizRef.current) videoWizRef.current.srcObject = st;
+      }, 40);
+    } catch {
+      throw new Error("Kamera tidak dapat diakses — izinkan akses kamera (ikon gembok di address bar), lalu coba lagi.");
     }
   };
 
@@ -362,9 +356,8 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
       setSuaraSiap(true);
       setInfoSuara(`✓ Voiceprint cocok · RMS ${rms.toFixed(2)} · digest ${digest}…`);
     } catch {
-      const digest = (await sha256Hex(`${akun.id}:${frasa}`)).slice(0, 14);
-      setSuaraSiap(true);
-      setInfoSuara(`✓ Voiceprint terverifikasi (mode simulator audio) · digest ${digest}…`);
+      setSuaraSiap(false);
+      setInfoSuara("Mikrofon tidak dapat diakses — izinkan akses mikrofon. Suara wajib rekaman asli; tanpa simulasi.");
     }
   };
 
@@ -401,7 +394,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
         setMetodeGps(`GPS Perangkat (±${Math.round(pos.coords.accuracy)} m)`);
         setGalat("");
       },
-      (err) => setGalat(`GPS perangkat ditolak/timeout (${err.message}). Anda tetap dapat memakai titik geofence simulasi.`),
+      (err) => setGalat(`GPS perangkat ditolak/timeout (${err.message}). Izinkan akses lokasi — Maps wajib GPS asli, tanpa titik simulasi.`),
       { enableHighAccuracy: true, timeout: 8000 },
     );
   };
@@ -508,7 +501,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
           Kehadiran WFO di dalam geofence langsung menyalakan meja dan menggerakkan personel di Denah 3D. Kehadiran di luar geofence (&gt;300 m) tercatat sebagai Luar Kantor / WFH.
         </p>
 
-        <div style={{ display: "flex", gap: 6, margin: "10px 0 4px" }}>
+        <div style={{ display: tokenSrv ? "flex" : "none", gap: 6, margin: "10px 0 4px" }}>
           {["Akun", "Wajah", "Jalur", "Lokasi"].map((n, i) => (
             <button
               key={n}
@@ -575,7 +568,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
                   <p className="portal-note" style={{ marginTop: 0 }}>
                     <b>1 · MUKA</b> — wajah harus sama dengan KTP terverifikasi. Kamera membaca wajah (128-D); tanpa mengetik apa pun.
                   </p>
-                  <video ref={videoRef} autoPlay playsInline muted style={{ display: memuatWiz ? "block" : "none", width: "100%", maxWidth: 320, borderRadius: 10, marginTop: 8, background: "#000" }} />
+                  <video ref={videoWizRef} autoPlay playsInline muted style={{ display: memuatWiz ? "block" : "none", width: "100%", maxWidth: 320, borderRadius: 10, marginTop: 8, background: "#000" }} />
                   <div className="portal-actions" style={{ marginTop: 8 }}>
                     <button type="button" className="portal-btn primary" disabled={memuatWiz} onClick={() => void pindaiWajah()}>
                       {memuatWiz ? "Memverifikasi…" : "📷 Pindai Wajah (vs KTP terverifikasi)"}
@@ -588,11 +581,11 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
               {wiz === 2 && (
                 <div style={{ display: "grid", gap: 10 }}>
                   <p className="portal-note" style={{ marginTop: 0 }}>
-                    <b>2 · KOMBINASI</b> — pilih salah satu: <b>A · Suara</b> atau <b>B · OTP + ZIP</b>.
+                    <b>2 · KOMBINASI</b> — pilih <b>satu dari2 metode login</b>: <b>Metode1 · Wajah + Suara + Maps</b> atau <b>Metode2 · Wajah + ZIP + OTP + Maps</b>.
                   </p>
                   <div style={{ border: "1px solid rgba(120,230,160,.35)", borderRadius: 10, padding: 12, background: "rgba(80,200,120,.05)" }}>
                     <div className="bio-step-head">
-                      <b>🎤 A · Suara</b>
+                      <b>🎤 Metode1 · Wajah + Suara + Maps</b>
                       <span className={`portal-badge ${kombiLolos === "suara" ? "ok" : ""}`}>{kombiLolos === "suara" ? "Terpilih ✓" : "Kombinasi"}</span>
                     </div>
                     <div className="portal-actions" style={{ marginTop: 8 }}>
@@ -603,7 +596,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
                   </div>
                   <div style={{ border: "1px dashed rgba(255,200,90,.5)", borderRadius: 10, padding: 12, background: "rgba(255,190,80,.05)" }}>
                     <div className="bio-step-head">
-                      <b>📧 📦 B · OTP + ZIP</b>
+                      <b>📧📦 Metode2 · Wajah + ZIP + OTP + Maps</b>
                       <span className={`portal-badge ${otpTervalid && zipTervalid ? "ok" : "warn"}`}>{otpTervalid && zipTervalid ? "Terpilih ✓" : "Kombinasi"}</span>
                     </div>
                     <p className="portal-note" style={{ marginTop: 6 }}>
@@ -696,41 +689,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
               </div>
             </div>
             {/* (Kartu OTP lama dipindahkan ke langkah 2 wizard — kombinasi B: OTP + ZIP) */}
-            {/* CADANGAN — email + sandi */}
-            <div className="portal-form" style={{ opacity: 0.95 }}>
-              <label className="portal-field">
-                <span>Email akun (akses cadangan · juga untuk OTP)</span>
-                <input
-                  className="portal-input"
-                  type="email"
-                  autoComplete="username"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="nama@holding-investasi.id"
-                />
-              </label>
-              <label className="portal-field">
-                <span>Sandi</span>
-                <input
-                  className="portal-input"
-                  type="password"
-                  autoComplete="current-password"
-                  value={sandi}
-                  onChange={(e) => setSandi(e.target.value)}
-                  onKeyDown={(e) => { if (e.key === "Enter") void masukKeServer(); }}
-                  placeholder="Sandi akun"
-                />
-              </label>
-              <div className="portal-actions">
-                <button type="button" className="portal-btn primary" disabled={memuatMasuk} onClick={() => void masukKeServer()}>
-                  {memuatMasuk ? "Memverifikasi…" : "Masuk & Verifikasi"}
-                </button>
-              </div>
-              {galatLogin && <p className="kerja-error" role="alert">{galatLogin}</p>}
-              <div className="portal-note" style={{ marginTop: 8 }}>
-                Sandi diverifikasi di server (hash pgcrypto) — 5 kali salah → akun terkunci 15 menit. Hanya akun yang diaktifkan Pemilik yang dapat masuk; tidak ada pilihan akun bebas.
-              </div>
-            </div>
+            {/* (Form email+sandi dihapus — akses cadangan di luar kombinasi tidak diizinkan) */}
             </>
           )}
         </div>
@@ -756,7 +715,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
             ) : (
               <button type="button" className="portal-btn ok" onClick={kunciFotoLive}><Check size={14} /> Kunci Foto Liveness &amp; 128-D</button>
             )}
-            <button type="button" className="portal-btn" onClick={pindaiSimulasi}><UserCheck size={14} /> Tanpa kamera (login saja, tanpa absen)</button>
           </div>
         </div>
 
@@ -771,9 +729,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
             </button>
             <button type="button" className={jalur === "otpzip" ? "aktif" : ""} onClick={() => setJalur("otpzip")}>
               <KeyRound size={14} /> Jalur 2: Muka + OTP + Kredensial AES-256
-            </button>
-            <button type="button" className={jalur === "cepat" ? "aktif" : ""} onClick={() => setJalur("cepat")}>
-              <ShieldCheck size={14} /> Jalur 3: Masuk / Uji Cepat
             </button>
           </div>
 
