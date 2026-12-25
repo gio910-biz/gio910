@@ -55,7 +55,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
   const [fotoLive, setFotoLive] = useState<string | null>(null);
 
   // Langkah 2: Jalur verifikasi
-  const [jalur, setJalur] = useState<"suara" | "otpzip" | "cepat">("suara");
+  const [jalur, setJalur] = useState<"suara" | "otpzip">("suara");
   const [frasa] = useState(() => FRASA_SUARA[Math.floor(Math.random() * FRASA_SUARA.length)]);
   const [suaraSiap, setSuaraSiap] = useState(false);
   const [infoSuara, setInfoSuara] = useState("Belum direkam.");
@@ -417,7 +417,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
       setLangkah(1);
       return;
     }
-    if (jalur !== "cepat" && perluFoto && !wajahSiap) {
+    if (perluFoto && !wajahSiap) {
       setGalat("Selesaikan langkah 1 (Kunci Foto Wajah Live) terlebih dahulu.");
       return;
     }
@@ -795,13 +795,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
             </div>
           )}
 
-          {jalur === "cepat" && (
-            <div className="bio-subbox">
-              <p className="portal-muted" style={{ fontSize: 11.5 }}>
-                Mode uji cepat memungkinkan Anda masuk atau mencatat absen ke Denah 3D dalam satu klik untuk menguji perpindahan 183 personel lintas lantai dan geofence.
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Langkah 3: Lokasi Maps & Geofence */}
@@ -813,17 +806,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
             </a>
           </div>
           <div className="portal-form-row">
-            <select className="portal-select" value={pilihanLok} onChange={(e) => pilihLokasiPreset(e.target.value)}>
-              <optgroup label="Di Dalam Geofence Kantor (Tampil Duduk di Denah 3D)">
-                {GEOFENCE_RESMI.map((g) => (
-                  <option key={g.kode} value={g.kode}>{g.kode} · {g.nama} (≤{g.radius} m)</option>
-                ))}
-              </optgroup>
-              <optgroup label="Di Luar Geofence Kantor (WFH / Dinas Luar)">
-                <option value="LUAR-WFH">LOC-REMOTE · WFH / Rumah (Luar Geofence &gt;300 m)</option>
-                <option value="LUAR-DINAS">LOC-FIELD · Kunjungan Mitra / Dinas Lapangan</option>
-              </optgroup>
-            </select>
+            {/* (Preset lokasi manual dihapus — Maps wajib GPS asli perangkat) */}
             <button type="button" className="portal-btn" onClick={deteksiGPSNyata}><MapPin size={14} /> Deteksi GPS Perangkat</button>
           </div>
           <input
