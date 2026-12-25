@@ -242,7 +242,9 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
       }
       stopKamera();
       setPesanWiz("✓ Berhasil masuk.");
-      setLangkah(1);
+      // Mode masuk → kembali ke ringkasan "Sesi terverifikasi" (jangan suruh verifikasi ulang);
+      // mode absen → lanjut ke langkah absen.
+      setLangkah(mode === "masuk" ? 0 : 1);
     } catch (e) {
       setPesanWiz(e instanceof Error ? e.message : String(e));
     } finally {
