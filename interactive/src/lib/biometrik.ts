@@ -28,7 +28,7 @@ export async function vektorWajahDariVideo(video: HTMLVideoElement): Promise<num
   await muatModelWajah();
   const api = await muatLibFaceAPI();
   const det = await api
-    .detectAllFaces(video, new api.TinyFaceDetectorOptions({ inputSize: 512, scoreThreshold: 0.3 }))
+    .detectAllFaces(video, new api.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.4 }))
     .withFaceLandmarks()
     .withFaceDescriptors();
   if (!det.length) return null;
@@ -39,7 +39,27 @@ export async function vektorWajahDariVideo(video: HTMLVideoElement): Promise<num
 /** Vektor timbre16-D dari AudioBuffer — algoritma identik dengan enroll master. */
 export function vektorSuaraDariBuffer(buf: AudioBuffer): number[] {
   const ch = buf.getChannelData(0);
-  const N = 2048, HOP = 1024, BAND = 16;
+  const N = 2048, HOP = 1024, BAND = 16, STEP = 8;
+  const nCount = N / STEP; //256 langkah
+  // Tabel cos/sin per-k (lazily) — nilai IDENTIK dengan hitungan inline,
+  // tapi menghilangkan puluhan juta panggilan Math.cos/sin dari main thread
+  // (penyebab freeze/force-close di HP).
+  const tabelK = new Map<number, { c: Float64Array; s: Float64Array }>();
+  const tabel = (k: number) => {
+    let t = tabelK.get(k);
+    if (!t) {
+      const c = new Float64Array(nCount);
+      const s2 = new Float64Array(nCount);
+      for (let ni = 0; ni < nCount; ni++) {
+        const w = (2 * Math.PI * k * (ni * STEP)) / N;
+        c[ni] = Math.cos(w);
+        s2[ni] = Math.sin(w);
+      }
+      t = { c, s: s2 };
+      tabelK.set(k, t);
+    }
+    return t;
+  };
   const acc = new Array(BAND).fill(0);
   let frama = 0;
   for (let off = 0; off + N <= ch.length; off += HOP) {
@@ -55,12 +75,11 @@ export function vektorSuaraDariBuffer(buf: AudioBuffer): number[] {
       const k1 = Math.min(N / 2, Math.round((f1 * N) / buf.sampleRate));
       let e = 0, cnt = 0;
       for (let k = k0; k < k1; k++) {
+        const t = tabel(k);
         let re = 0, im = 0;
-        const step = 8;
-        for (let n = 0; n < N; n += step) {
-          const w = (2 * Math.PI * k * n) / N;
-          re += seg[n] * Math.cos(w) * step;
-          im -= seg[n] * Math.sin(w) * step;
+        for (let ni = 0; ni < nCount; ni++) {
+          re += seg[ni * STEP] * t.c[ni] * STEP;
+          im -= seg[ni * STEP] * t.s[ni] * STEP;
         }
         e += Math.sqrt(re * re + im * im);
         cnt++;
