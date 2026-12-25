@@ -95,6 +95,10 @@ interface KeadaanSesi {
   masukBio: (wajah: number[], suara: number[]) => Promise<{ ok: boolean; error?: string; uid?: string }>;
   /** Login OTP: kode6 digit dari email — identifier akun (bukan email yang diketik pengguna). */
   masukOtp: (identifier: string, kode: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
+  cekWajah: (wajah: number[]) => Promise<{ ok: boolean; error?: string; uid?: string }>;
+  cekSuara: (suara: number[]) => Promise<{ ok: boolean; error?: string; uid?: string }>;
+  cekOtp: (identifier: string, kode: string) => Promise<{ ok: boolean; error?: string; email?: string; uid?: string }>;
+  cekZip: (uid: string, sha256: string) => Promise<{ ok: boolean; error?: string; uid?: string }>;
   periksaSesiServer: () => Promise<boolean>;
   keluarServer: () => Promise<void>;
   /** Minta kode OTP dikirim ke email terdaftar — kode TIDAK pernah ditampilkan di layar. */
@@ -549,6 +553,46 @@ export const useSesi = create<KeadaanSesi>()((set, get) => ({
       get().catatAudit(`Login OTP email terverifikasi (${r.user?.entity ?? "?"})`, "OTP");
       void get().periksaSesiServer();
       return { ok: true, uid: uid ?? undefined };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  cekWajah: async (wajah) => {
+    try {
+      const r = (await db.rpc("gio_cek_wajah", { p_wajah: wajah })) as Record<string, unknown> & { ok?: boolean; error?: string; uid?: string };
+      if (!r || r.ok !== true) return { ok: false, error: r?.error || "Wajah tidak cocok dengan KTP terverifikasi." };
+      return { ok: true, uid: r.uid };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  cekSuara: async (suara) => {
+    try {
+      const r = (await db.rpc("gio_cek_suara", { p_suara: suara })) as Record<string, unknown> & { ok?: boolean; error?: string; uid?: string };
+      if (!r || r.ok !== true) return { ok: false, error: r?.error || "Suara tidak cocok dengan master e-KYC." };
+      return { ok: true, uid: r.uid };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  cekOtp: async (identifier, kode) => {
+    try {
+      const r = (await db.rpc("gio_cek_otp", { p_identifier: identifier, p_kode: kode })) as Record<string, unknown> & { ok?: boolean; error?: string; email?: string; uid?: string };
+      if (!r || r.ok !== true) return { ok: false, error: r?.error || "Kode OTP tidak sah." };
+      return { ok: true, email: r.email, uid: r.uid };
+    } catch (e) {
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+
+  cekZip: async (uid, sha256) => {
+    try {
+      const r = (await db.rpc("gio_cek_zip", { p_uid: uid, p_sha256: sha256 })) as Record<string, unknown> & { ok?: boolean; error?: string; uid?: string };
+      if (!r || r.ok !== true) return { ok: false, error: r?.error || "File ZIP tidak cocok dengan arsip terdaftar." };
+      return { ok: true, uid: r.uid };
     } catch (e) {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }

@@ -104,50 +104,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
     setLangkah(1);
   };
 
-  // ── Jalur UTAMA: login biometrik wajah + suara (tanpa email & sandi) ──
-  const [memuatBio, setMemuatBio] = useState(false);
-  const [pesanBio, setPesanBio] = useState("");
-  const jalankanBio = async () => {
-    setMemuatBio(true);
-    setPesanBio("Memuat model wajah…");
-    try {
-      if (!streamRef.current) await nyalakanKamera();
-      const video = videoRef.current;
-      if (!video) throw new Error("Kamera tidak tersedia di perangkat ini.");
-      await new Promise<void>((r) => {
-        const f = () => (video.readyState >= 2 ? r() : requestAnimationFrame(f));
-        f();
-      });
-      let wajah: number[] | null = null;
-      for (let coba = 0; coba < 5 && !wajah; coba++) {
-        setPesanBio(`Menangkap wajah… (percobaan ${coba + 1}/5) — arahkan wajah ke kamera`);
-        await new Promise((r) => setTimeout(r, 900));
-        wajah = await vektorWajahDariVideo(video);
-      }
-      if (!wajah) throw new Error("Wajah tidak terdeteksi — pastikan wajah jelas, menghadap kamera, dan cukup cahaya.");
-      setPesanBio("Rekam suara 8 detik — ucapkan kalimat dengan jelas…");
-      const buf = await rekamSuaraBio(8);
-      const suara = vektorSuaraDariBuffer(buf);
-      setPesanBio("Lokasi otomatis dari perangkat…");
-      const lok = await lokasiOtomatis();
-      if (lok) {
-        setLat(lok.lat); setLng(lok.lng);
-        setMetodeGps("GPS otomatis perangkat");
-        setCatatanLok("Lokasi terisi otomatis saat masuk biometrik.");
-      }
-      setPesanBio("Cocokkan wajah & suara dengan master e-KYC di server…");
-      const r = await useSesi.getState().masukBio(wajah, suara);
-      if (!r.ok) throw new Error(r.error ?? "Verifikasi biometrik gagal.");
-      if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
-      stopKamera();
-      setLangkah(1);
-    } catch (e) {
-      setPesanBio(e instanceof Error ? e.message : String(e));
-    } finally {
-      setMemuatBio(false);
-    }
-  };
-
   // ── Cadangan: OTP ke email TANPA mengetik email (akun teringat di perangkat) ──
   const [uidTeringat] = useState(() => {
     try { return localStorage.getItem("gio_uid_terakhir") || ""; } catch { return ""; }
@@ -167,14 +123,150 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
     setPesanOtp(r.pesan);
     if (r.ok) setSiapKode(true);
   };
+  // Verifikasi kode OTP sebagai BUKTI langkah2 (tanpa menerbitkan token — final di langkah3 Maps).
   const masukDenganOtp = async () => {
     if (!kodeOtp.trim()) { setPesanOtp("Masukkan kode 6 digit dari email Anda."); return; }
     setMemuatOtp(true); setPesanOtp("");
-    const r = await useSesi.getState().masukOtp(idOtp, kodeOtp.trim());
+    const r = await useSesi.getState().cekOtp(idOtp, kodeOtp.trim());
     setMemuatOtp(false);
     if (!r.ok) { setPesanOtp(r.error ?? "Gagal memverifikasi kode."); return; }
-    if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
-    setLangkah(1);
+    setOtpTervalid(true);
+    setKombiLolos("otpzip");
+    setPesanOtp("✓ Kode cocok — OTP selesai. Tinggal file ZIP.");
+  };
+
+  // ── WIZARD MASUK — urutan yang diminta: 1 Muka → 2 Kombinasi (Suara ATAU OTP+ZIP) → 3 Maps ──
+  const [wiz, setWiz] = useState<1 | 2 | 3>(1);
+  const [wajahKu, setWajahKu] = useState<number[] | null>(null);
+  const [uidWajah, setUidWajah] = useState("");
+  const [suaraKu, setSuaraKu] = useState<number[] | null>(null);
+  const [kombiLolos, setKombiLolos] = useState<"" | "suara" | "otpzip">("");
+  const [otpTervalid, setOtpTervalid] = useState(false);
+  const [zipTervalid, setZipTervalid] = useState(false);
+  const [memuatWiz, setMemuatWiz] = useState(false);
+  const [pesanWiz, setPesanWiz] = useState("");
+  const [lokWiz, setLokWiz] = useState<{ lat: number; lng: number } | null>(null);
+
+  const sha256File = async (f: File): Promise<string> => {
+    const buf = await f.arrayBuffer();
+    const d = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(d)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  };
+
+  // Langkah 1 · MUKA — wajah harus sama dengan KTP terverifikasi, tanpa mengetik apa pun.
+  const pindaiWajah = async () => {
+    setMemuatWiz(true); setPesanWiz("Memuat model wajah…");
+    try {
+      if (!streamRef.current) await nyalakanKamera();
+      const video = videoRef.current;
+      if (!video) throw new Error("Kamera tidak tersedia di perangkat ini.");
+      await new Promise<void>((r) => {
+        const f = () => (video.readyState >= 2 ? r() : requestAnimationFrame(f));
+        f();
+      });
+      let wajah: number[] | null = null;
+      for (let coba = 0; coba < 5 && !wajah; coba++) {
+        setPesanWiz(`Menangkap wajah… (percobaan ${coba + 1}/5) — arahkan wajah ke kamera`);
+        await new Promise((r) => setTimeout(r, 900));
+        wajah = await vektorWajahDariVideo(video);
+      }
+      if (!wajah) throw new Error("Wajah tidak terdeteksi — pastikan wajah jelas, menghadap kamera, dan cukup cahaya.");
+      setPesanWiz("Cocokkan wajah dengan KTP terverifikasi di server…");
+      const r = await useSesi.getState().cekWajah(wajah);
+      if (!r.ok) throw new Error(r.error ?? "Wajah tidak cocok dengan KTP terverifikasi.");
+      setWajahKu(wajah);
+      setUidWajah(r.uid ?? "");
+      // Email OTP diambil dari akun hasil deteksi wajah — pengguna tidak mengetik email.
+      if (r.uid && !uidTeringat) setIdManual(r.uid);
+      setPesanWiz("✓ Wajah sama dengan KTP terverifikasi — lanjut ke kombinasi.");
+      setWiz(2);
+    } catch (e) {
+      setPesanWiz(e instanceof Error ? e.message : String(e));
+    } finally {
+      setMemuatWiz(false);
+    }
+  };
+
+  // Langkah 2 · Kombinasi A — SUARA
+  const verifikasiSuara = async () => {
+    setMemuatWiz(true); setPesanWiz("Rekam suara 8 detik — ucapkan kalimat dengan jelas…");
+    try {
+      const buf = await rekamSuaraBio(8);
+      const suara = vektorSuaraDariBuffer(buf);
+      setPesanWiz("Cocokkan suara dengan master e-KYC di server…");
+      const r = await useSesi.getState().cekSuara(suara);
+      if (!r.ok) throw new Error(r.error ?? "Suara tidak cocok dengan master e-KYC.");
+      setSuaraKu(suara);
+      setKombiLolos("suara");
+      setPesanWiz("✓ Suara terverifikasi — kombinasi A selesai. Lanjut ke Maps.");
+    } catch (e) {
+      setPesanWiz(e instanceof Error ? e.message : String(e));
+    } finally {
+      setMemuatWiz(false);
+    }
+  };
+
+  // Langkah 2 · Kombinasi B — cek file transkrip.zip terhadap arsip terdaftar (sha256).
+  const cekZipKombi = async (f: File | null) => {
+    if (!f) return;
+    setMemuatWiz(true); setPesanOtp("Memeriksa file ZIP…");
+    try {
+      const uid = uidWajah || uidTeringat || idManual.trim();
+      if (!uid) throw new Error("Selesaikan pindai wajah dulu agar akun dikenali.");
+      const sha = await sha256File(f);
+      const r = await useSesi.getState().cekZip(uid, sha);
+      if (!r.ok) throw new Error(r.error ?? "File ZIP tidak cocok dengan arsip terdaftar.");
+      setZipTervalid(true);
+      setKombiLolos("otpzip");
+      setPesanOtp("✓ File ZIP cocok dengan arsip terdaftar — kombinasi B selesai.");
+    } catch (e) {
+      setZipTervalid(false);
+      setPesanOtp(e instanceof Error ? e.message : String(e));
+    } finally {
+      setMemuatWiz(false);
+    }
+  };
+
+  // Langkah 3 · MAPS — lokasi diambil otomatis dari perangkat.
+  const bukaMaps = async () => {
+    if (!kombiLolos) { setPesanWiz("Selesaikan salah satu kombinasi (Suara ATAU OTP+ZIP) terlebih dahulu."); return; }
+    setMemuatWiz(true); setPesanWiz("Lokasi otomatis dari perangkat…");
+    try {
+      const lok = await lokasiOtomatis();
+      if (lok) {
+        setLokWiz(lok); setLat(lok.lat); setLng(lok.lng);
+        setMetodeGps("GPS otomatis perangkat");
+      }
+      setPesanWiz("");
+      setWiz(3);
+    } finally {
+      setMemuatWiz(false);
+    }
+  };
+
+  // Final — terbitkan token sesi setelah3 langkah lolos.
+  const wizMasukFinal = async () => {
+    setMemuatWiz(true); setPesanWiz("Menerbitkan sesi masuk…");
+    try {
+      if (kombiLolos === "suara" && wajahKu && suaraKu) {
+        const r = await useSesi.getState().masukBio(wajahKu, suaraKu);
+        if (!r.ok) throw new Error(r.error ?? "Verifikasi biometrik gagal.");
+        if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
+      } else if (otpTervalid && kodeOtp.trim()) {
+        const r = await useSesi.getState().masukOtp(idOtp, kodeOtp.trim());
+        if (!r.ok) throw new Error(r.error ?? "Gagal memverifikasi kode OTP.");
+        if (r.uid && ANGGOTA_ID[r.uid]) setUid(r.uid);
+      } else {
+        throw new Error("Selesaikan kombinasi (Suara ATAU OTP+ZIP) terlebih dahulu.");
+      }
+      stopKamera();
+      setPesanWiz("✓ Berhasil masuk.");
+      setLangkah(1);
+    } catch (e) {
+      setPesanWiz(e instanceof Error ? e.message : String(e));
+    } finally {
+      setMemuatWiz(false);
+    }
   };
 
   const hasilGeo = useMemo(() => cocokkanGeofence(lat, lng), [lat, lng]);
@@ -464,65 +556,146 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
             </>
           ) : (
             <>
-            {/* KARTU UTAMA — login biometrik: wajah + suara, tanpa email/sandi */}
+            {/* WIZARD MASUK â urutan diminta: 1 Muka â 2 Kombinasi (Suara ATAU OTP+ZIP) â 3 Maps */}
             <div className="portal-form" style={{ border: "1px solid rgba(120,230,160,.4)", borderRadius: 12, padding: 14, marginBottom: 12, background: "rgba(80,200,120,.05)" }}>
               <div className="bio-step-head">
-                <b>🪪 Masuk dengan Wajah &amp; Suara (e-KYC)</b>
+                <b>🛡️ Masuk â 3 langkah · tanpa mengetik email/sandi</b>
                 <span className="portal-badge ok">Utama</span>
               </div>
-              <p className="portal-note" style={{ marginTop: 6 }}>
-                Tanpa email, tanpa sandi, tanpa NIK: kamera membaca wajah (128-D) dan mikrofon membaca suara Anda — server mencocokkan ke master e-KYC. Email hanya dipakai untuk OTP, lokasi diambil otomatis dari perangkat.
-              </p>
-              <video
-                ref={videoRef}
-                autoPlay playsInline muted
-                style={{ display: memuatBio ? "block" : "none", width: "100%", maxWidth: 320, borderRadius: 10, marginTop: 8, background: "#000" }}
-              />
-              <div className="portal-actions" style={{ marginTop: 8 }}>
-                <button type="button" className="portal-btn primary" disabled={memuatBio} onClick={() => void jalankanBio()}>
-                  {memuatBio ? "Memverifikasi…" : "▶ Mulai Verifikasi Otomatis (Wajah → Suara → Masuk)"}
-                </button>
+              <div style={{ display: "flex", gap: 6, margin: "8px 0" }}>
+                {(["Muka", "Kombinasi", "Maps"] as const).map((n, i) => (
+                  <div key={n} style={{ flex: 1, textAlign: "center", fontSize: 11, padding: "5px 2px", borderRadius: 6, fontWeight: wiz === i + 1 ? 700 : 500, background: wiz === i + 1 ? "#2563eb" : wiz > i + 1 ? "rgba(34,197,94,.22)" : "rgba(255,255,255,.08)", color: wiz === i + 1 ? "#fff" : "#9fb0d0" }}>
+                    {i + 1} · {n}{(i === 0 && wajahKu) || (i === 1 && kombiLolos) || (i === 2 && lokWiz) ? " ✓" : ""}
+                  </div>
+                ))}
               </div>
-              {pesanBio && <p style={{ marginTop: 6, fontSize: 13, opacity: 0.85 }}>{pesanBio}</p>}
-            </div>
-            {/* KARTU OTP — cadangan ke-2: kode ke email, TANPA mengetik email */}
-            <div className="portal-form" style={{ border: "1px dashed rgba(255,200,90,.5)", borderRadius: 12, padding: 14, marginBottom: 12, background: "rgba(255,190,80,.05)" }}>
-              <div className="bio-step-head">
-                <b>📧 Masuk dengan Kode OTP</b>
-                <span className="portal-badge warn">Cadangan</span>
-              </div>
-              <p className="portal-note" style={{ marginTop: 6 }}>
-                Kode 6 digit dikirim otomatis ke email terdaftar akun — Anda tidak perlu mengetik email di awal.
-              </p>
-              {uidTeringat ? (
-                <p style={{ fontSize: 13, opacity: 0.85, marginTop: 4 }}>
-                  Akun teringat di perangkat ini: <b>{emailDariId(uidTeringat) || uidTeringat}</b> ({uidTeringat})
-                </p>
-              ) : (
-                <label className="portal-field">
-                  <span>ID atau email akun (sekali untuk perangkat baru)</span>
-                  <input className="portal-input" value={idManual} onChange={(e) => setIdManual(e.target.value)} placeholder="OWN1 atau nama@holding-investasi.id" />
-                </label>
+
+              {wiz === 1 && (
+                <div>
+                  <p className="portal-note" style={{ marginTop: 0 }}>
+                    <b>1 · MUKA</b> — wajah harus sama dengan KTP terverifikasi. Kamera membaca wajah (128-D); tanpa mengetik apa pun.
+                  </p>
+                  <video ref={videoRef} autoPlay playsInline muted style={{ display: memuatWiz ? "block" : "none", width: "100%", maxWidth: 320, borderRadius: 10, marginTop: 8, background: "#000" }} />
+                  <div className="portal-actions" style={{ marginTop: 8 }}>
+                    <button type="button" className="portal-btn primary" disabled={memuatWiz} onClick={() => void pindaiWajah()}>
+                      {memuatWiz ? "Memverifikasi…" : "📷 Pindai Wajah (vs KTP terverifikasi)"}
+                    </button>
+                  </div>
+                  {wajahKu && <p style={{ fontSize: 13, marginTop: 6 }}>✓ Wajah terverifikasi — lanjut ke langkah 2.</p>}
+                </div>
               )}
-              {siapKode && (
-                <label className="portal-field">
-                  <span>Kode 6 digit dari email</span>
-                  <input className="portal-input" inputMode="numeric" maxLength={6} value={kodeOtp} onChange={(e) => setKodeOtp(e.target.value.replace(/\D/g, ""))} placeholder="123456" />
-                </label>
+
+              {wiz === 2 && (
+                <div style={{ display: "grid", gap: 10 }}>
+                  <p className="portal-note" style={{ marginTop: 0 }}>
+                    <b>2 · KOMBINASI</b> — pilih salah satu: <b>A · Suara</b> atau <b>B · OTP + ZIP</b>.
+                  </p>
+                  <div style={{ border: "1px solid rgba(120,230,160,.35)", borderRadius: 10, padding: 12, background: "rgba(80,200,120,.05)" }}>
+                    <div className="bio-step-head">
+                      <b>🎤 A · Suara</b>
+                      <span className={`portal-badge ${kombiLolos === "suara" ? "ok" : ""}`}>{kombiLolos === "suara" ? "Terpilih ✓" : "Kombinasi"}</span>
+                    </div>
+                    <div className="portal-actions" style={{ marginTop: 8 }}>
+                      <button type="button" className="portal-btn primary" disabled={memuatWiz || kombiLolos === "suara"} onClick={() => void verifikasiSuara()}>
+                        {kombiLolos === "suara" ? "✓ Suara terverifikasi" : "🎤 Rekam & Verifikasi Suara (8 detik)"}
+                      </button>
+                    </div>
+                  </div>
+                  <div style={{ border: "1px dashed rgba(255,200,90,.5)", borderRadius: 10, padding: 12, background: "rgba(255,190,80,.05)" }}>
+                    <div className="bio-step-head">
+                      <b>📧 📦 B · OTP + ZIP</b>
+                      <span className={`portal-badge ${otpTervalid && zipTervalid ? "ok" : "warn"}`}>{otpTervalid && zipTervalid ? "Terpilih ✓" : "Kombinasi"}</span>
+                    </div>
+                    <p className="portal-note" style={{ marginTop: 6 }}>
+                      Kode 6 digit dikirim ke email terdaftar — <b>tanpa mengetik email</b> — plus file <b>transkrip.zip</b> arsip Anda.
+                    </p>
+                    {uidTeringat && !akunLain ? (
+                      <p style={{ fontSize: 13, opacity: 0.9, marginTop: 4 }}>
+                        Kode dikirim ke email terdaftar:{" "}
+                        <b style={{ color: "#38bdf8" }}>
+                          {(emailDariId(uidTeringat) || uidTeringat).replace(/^(.).*(@.*)$/, "$1•••$2")}
+                        </b>{" "}
+                        — Anda tidak mengetik apa pun.{" "}
+                        <button type="button" onClick={() => setAkunLain(true)} style={{ background: "none", border: "none", color: "#94a3b8", textDecoration: "underline", cursor: "pointer", fontSize: 12, padding: 0 }}>
+                          perangkat baru / akun lain
+                        </button>
+                      </p>
+                    ) : (
+                      <label className="portal-field">
+                        <span>ID atau email akun (perangkat baru)</span>
+                        <input className="portal-input" value={idManual} onChange={(e) => setIdManual(e.target.value)} placeholder="OWN1 atau nama@holding-investasi.id" />
+                        {uidTeringat && (
+                          <button type="button" onClick={() => { setAkunLain(false); setIdManual(""); }} style={{ background: "none", border: "none", color: "#94a3b8", textDecoration: "underline", cursor: "pointer", fontSize: 12, padding: "4px 0 0", textAlign: "left" }}>
+                            ✕ kembali ke akun teringat
+                          </button>
+                        )}
+                      </label>
+                    )}
+                    <div className="portal-actions" style={{ marginTop: 8 }}>
+                      {!siapKode ? (
+                        <button type="button" className="portal-btn" disabled={memuatOtp || !idOtp} onClick={() => void kirimOtpAwal()}>
+                          {memuatOtp ? "Mengirim…" : "Kirim Kode ke Email"}
+                        </button>
+                      ) : (
+                        <span style={{ fontSize: 12, opacity: 0.85 }}>✓ Kode terkirim — masukkan 6 digit:</span>
+                      )}
+                    </div>
+                    {siapKode && (
+                      <label className="portal-field">
+                        <span>Kode 6 digit dari email {otpTervalid ? "· ✓ terverifikasi" : ""}</span>
+                        <input className="portal-input" inputMode="numeric" maxLength={6} value={kodeOtp} onChange={(e) => setKodeOtp(e.target.value.replace(/\D/g, ""))} placeholder="123456" disabled={otpTervalid} />
+                      </label>
+                    )}
+                    {siapKode && !otpTervalid && (
+                      <div className="portal-actions">
+                        <button type="button" className="portal-btn primary" disabled={memuatOtp || kodeOtp.length < 6} onClick={() => void masukDenganOtp()}>
+                          {memuatOtp ? "Memverifikasi…" : "✓ Verifikasi Kode"}
+                        </button>
+                      </div>
+                    )}
+                    <label className="portal-field" style={{ marginTop: 8 }}>
+                      <span>File transkrip.zip {zipTervalid ? "· ✓ terverifikasi" : ""}</span>
+                      <input type="file" accept=".zip,application/zip" style={{ fontSize: 12 }} onChange={(e) => void cekZipKombi(e.target.files?.[0] ?? null)} />
+                    </label>
+                    {pesanOtp && <p style={{ fontSize: 13, opacity: 0.85, marginTop: 6 }}>{pesanOtp}</p>}
+                  </div>
+                  <div className="portal-actions">
+                    <button type="button" className="portal-btn primary" disabled={!kombiLolos || memuatWiz} onClick={() => void bukaMaps()}>
+                      {kombiLolos ? "Lanjut → Maps" : "Selesaikan salah satu kombinasi dulu"}
+                    </button>
+                  </div>
+                </div>
               )}
+
+              {wiz === 3 && (
+                <div>
+                  <p className="portal-note" style={{ marginTop: 0 }}>
+                    <b>3 · MAPS</b> — lokasi diambil otomatis dari perangkat (tanpa mengetik).
+                  </p>
+                  <div style={{ fontSize: 13, marginTop: 6 }}>
+                    {lokWiz ? (
+                      <>📍 <b>{lokWiz.lat.toFixed(5)}, {lokWiz.lng.toFixed(5)}</b> — {hasilGeo.nama} ({hasilGeo.jarak >= 1000 ? `${(hasilGeo.jarak / 1000).toFixed(2)} km` : `${hasilGeo.jarak} m`} · {hasilGeo.diDalam ? "dalam geofence ✓" : "luar geofence → WFH"})</>
+                    ) : (
+                      "Lokasi belum terbaca — GPS diambil otomatis saat tombol Maps ditekan."
+                    )}
+                  </div>
+                  <div className="portal-actions" style={{ marginTop: 10 }}>
+                    <button type="button" className="portal-btn primary" disabled={memuatWiz || !kombiLolos} onClick={() => void wizMasukFinal()}>
+                      {memuatWiz ? "Memproses…" : "✅ MASUK — selesaikan verifikasi"}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {pesanWiz && <p style={{ fontSize: 13, opacity: 0.85, marginTop: 8 }}>{pesanWiz}</p>}
+
               <div className="portal-actions" style={{ marginTop: 8 }}>
-                {!siapKode ? (
-                  <button type="button" className="portal-btn" disabled={memuatOtp || !idOtp} onClick={() => void kirimOtpAwal()}>
-                    {memuatOtp ? "Mengirim…" : "Kirim Kode ke Email"}
-                  </button>
-                ) : (
-                  <button type="button" className="portal-btn primary" disabled={memuatOtp || kodeOtp.length < 6} onClick={() => void masukDenganOtp()}>
-                    {memuatOtp ? "Memverifikasi…" : "Masuk dengan Kode"}
-                  </button>
+                {wiz > 1 && (
+                  <button type="button" className="portal-btn" disabled={memuatWiz} onClick={() => setWiz((w) => (w - 1) as 1 | 2 | 3)}>← Kembali</button>
                 )}
               </div>
-              {pesanOtp && <p style={{ fontSize: 13, opacity: 0.85, marginTop: 6 }}>{pesanOtp}</p>}
             </div>
+            {/* (Kartu OTP lama dipindahkan ke langkah 2 wizard — kombinasi B: OTP + ZIP) */}
             {/* CADANGAN — email + sandi */}
             <div className="portal-form" style={{ opacity: 0.95 }}>
               <label className="portal-field">
