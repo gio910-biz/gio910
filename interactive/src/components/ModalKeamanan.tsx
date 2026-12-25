@@ -43,7 +43,7 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
   const [uid, setUid] = useState(() => targetId ?? sesi?.id ?? "OWN1");
   const [ikutAbsen, setIkutAbsen] = useState(true);
 
-  // Langkah 1: Wajah Live / Simulator 128-D
+  // Langkah 1: Wajah Live (kamera asli — tanpa simulator)
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoWizRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -325,14 +325,6 @@ function ModalBiometrikAbsen({ mode, targetId }: { mode: "masuk" | "absen-masuk"
     setLiveness(skor);
     setWajahSiap(true);
     setPesanKamera(`✓ Foto live terkunci · skor gerak ${skor} · siap dikirim ke server absensi.`);
-  };
-
-  const pindaiSimulasi = () => {
-    stopKamera();
-    setFotoLive(null);
-    setLiveness(0);
-    setWajahSiap(false);
-    setPesanKamera("Tanpa kamera live, absen server tidak dapat dicatat (server menuntut foto kamera asli). Login tetap dapat dilanjutkan tanpa absen.");
   };
 
   const rekamSuara = async () => {
